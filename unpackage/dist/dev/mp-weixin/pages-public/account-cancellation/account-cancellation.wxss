@@ -1,0 +1,143 @@
+@charset "UTF-8";
+/* 水平间距 */
+/* 水平间距 */
+.container.data-v-50803f60 {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+.content.data-v-50803f60 {
+  padding: 30rpx 30rpx 60rpx;
+}
+/* 通用样式 */
+.section-title.data-v-50803f60 {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+/* 注销须知区域 */
+.notice-section.data-v-50803f60 {
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 40rpx;
+  box-shadow: 0 2rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+.notice-content.data-v-50803f60 {
+  color: #666;
+  font-size: 28rpx;
+  line-height: 48rpx;
+}
+.notice-content ._p.data-v-50803f60 {
+  margin-bottom: 24rpx;
+  text-align: justify;
+}
+/* 协议勾选区域 */
+.agreement.data-v-50803f60 {
+  margin-top: 60rpx;
+  text-align: center;
+}
+.checkbox-wrapper.data-v-50803f60 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 28rpx;
+}
+.checkbox.data-v-50803f60 {
+  width: 32rpx;
+  height: 32rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 6rpx;
+  margin-right: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.checkbox.checked.data-v-50803f60 {
+  background-color: #3A40FF;
+  border-color: #3A40FF;
+}
+/* 验证区域 */
+.verification-section.data-v-50803f60 {
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 40rpx;
+  box-shadow: 0 2rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+.phone-info.data-v-50803f60 {
+  color: #666;
+  font-size: 28rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+.verification-code.data-v-50803f60 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f5f7fa;
+  border-radius: 8rpx;
+  height: 88rpx;
+  padding: 0 24rpx;
+}
+.code-input.data-v-50803f60 {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  background-color: transparent;
+  border: none;
+  outline: none;
+}
+.code-input.data-v-50803f60::-webkit-input-placeholder {
+  color: #bbb;
+}
+.code-input.data-v-50803f60::placeholder {
+  color: #bbb;
+}
+.get-code-btn.data-v-50803f60 {
+  color: #3A40FF;
+  font-size: 28rpx;
+  padding: 12rpx 0;
+  min-width: 160rpx;
+  text-align: right;
+}
+.get-code-btn.disabled.data-v-50803f60 {
+  color: #bbb;
+}
+/* 按钮区域 */
+.btn-section.data-v-50803f60 {
+  margin-top: 60rpx;
+  padding: 0 30rpx;
+}
+.action-btn.data-v-50803f60 {
+  width: 100%;
+  height: 96rpx;
+  line-height: 96rpx;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 500;
+  background-image: linear-gradient(-90deg, #3A40FF 0%, #32C7FF 100%);
+  border-radius: 48rpx;
+  border: none;
+  box-shadow: 0 8rpx 20rpx rgba(58, 64, 255, 0.2);
+  transition: all 0.3s ease;
+}
+.action-btn.data-v-50803f60::after {
+  border: none;
+}
+.action-btn.disabled.data-v-50803f60 {
+  background-image: linear-gradient(-90deg, rgba(58, 64, 255, 0.5) 0%, rgba(50, 199, 255, 0.5) 100%);
+  box-shadow: none;
+}
+.action-btn.data-v-50803f60:active {
+  -webkit-transform: translateY(2rpx);
+          transform: translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(58, 64, 255, 0.3);
+}
+.action-btn.disabled.data-v-50803f60:active {
+  -webkit-transform: none;
+          transform: none;
+  box-shadow: none;
+}
+

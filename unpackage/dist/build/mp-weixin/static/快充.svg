@@ -1,0 +1,8 @@
+<svg 
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ width="30px" height="30px">
+<path fill-rule="evenodd"  fill="rgb(238, 0, 25)"
+ d="M3.997,-0.003 L26.000,-0.003 C28.209,-0.003 30.000,1.788 30.000,3.997 L30.000,26.000 C30.000,28.209 28.209,30.000 26.000,30.000 L3.997,30.000 C1.788,30.000 -0.003,28.209 -0.003,26.000 L-0.003,3.997 C-0.003,1.788 1.788,-0.003 3.997,-0.003 Z"/>
+<text kerning="auto" font-family="Adobe Heiti Std" fill="rgb(0, 0, 0)" transform="matrix( 0.68187658238339, 0, 0, 0.68187658238339,4.61278955544094, 22.1597041150258)" font-size="30px"><tspan font-size="30px" font-family="Microsoft YaHei" fill="#FFFFFF">&#24555;</tspan></text>
+</svg>

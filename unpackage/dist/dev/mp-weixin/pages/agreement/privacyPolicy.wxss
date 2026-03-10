@@ -1,0 +1,138 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 基础样式同服务协议页面，新增表格样式 */
+.table.data-v-4129d2ac {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20rpx 0 40rpx;
+  font-size: 24rpx;
+}
+.table-row.data-v-4129d2ac {
+  display: flex;
+  border-bottom: 1rpx solid #eee;
+}
+.table-row.header.data-v-4129d2ac {
+  background-color: #f5f7fa;
+  font-weight: bold;
+}
+.table-cell.data-v-4129d2ac {
+  flex: 1;
+  padding: 15rpx 10rpx;
+  text-align: center;
+  word-break: break-all;
+}
+/* 其他样式复用serviceAgreement.vue的样式 */
+.agreement-container.data-v-4129d2ac {
+  min-height: 100vh;
+  background-color: #fff;
+  padding-top: 100rpx; /* 为导航栏留出空间 */
+}
+.content.data-v-4129d2ac {
+  height: calc(100vh - 100rpx);
+  box-sizing: border-box;
+}
+.agreement-content.data-v-4129d2ac {
+  padding: 30rpx;
+}
+.heading.data-v-4129d2ac {
+  display: block;
+  margin: 50rpx 0 20rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+.paragraph.data-v-4129d2ac {
+  display: block;
+  margin-bottom: 20rpx;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.8;
+}
+.update-info.data-v-4129d2ac {
+  display: block;
+  margin-top: 60rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+}
+

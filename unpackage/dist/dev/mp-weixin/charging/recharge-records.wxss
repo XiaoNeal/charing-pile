@@ -1,0 +1,94 @@
+
+.container.data-v-3f243e5c {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+.content.data-v-3f243e5c {
+  padding: 10px;
+  margin-top: 91px;
+  flex: 1;
+}
+.record-list.data-v-3f243e5c {
+  margin-bottom: 20px;
+}
+.record-item.data-v-3f243e5c {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+}
+.record-time.data-v-3f243e5c {
+  font-size: 12px;
+  color: #999999;
+  display: block;
+  margin-bottom: 12px;
+}
+.record-detail.data-v-3f243e5c {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.record-type.data-v-3f243e5c {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333333;
+}
+.record-amount.data-v-3f243e5c {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ff7e00;
+}
+.record-amount.refund.data-v-3f243e5c {
+  color: #ff4d4f;
+}
+.record-type.refund.data-v-3f243e5c {
+  color: #ff4d4f;
+}
+.record-balance.data-v-3f243e5c {
+  font-size: 14px;
+  color: #999999;
+}
+.no-record.data-v-3f243e5c {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+}
+.no-record image.data-v-3f243e5c {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 15px;
+  opacity: 0.5;
+}
+.no-record text.data-v-3f243e5c {
+  color: #999;
+  font-size: 14px;
+}
+.loading.data-v-3f243e5c {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #666;
+}
+.load-more.data-v-3f243e5c {
+  text-align: center;
+  padding: 15px;
+  color: #666;
+  font-size: 14px;
+}
+.no-more-data.data-v-3f243e5c {
+  text-align: center;
+  padding: 20px;
+  color: #999;
+  font-size: 14px;
+  background-color: #fafafa;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+

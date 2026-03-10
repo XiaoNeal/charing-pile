@@ -1,0 +1,42 @@
+@charset "UTF-8";
+/* 水平间距 */
+/* 水平间距 */
+.faq-container.data-v-156a1dc7 {
+  padding: 20rpx 30rpx;
+}
+.faq-container .question-list.data-v-156a1dc7 {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+}
+.faq-container .question-item.data-v-156a1dc7 {
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+.faq-container .question-item.data-v-156a1dc7:last-child {
+  border-bottom: none;
+}
+.faq-container .question-header.data-v-156a1dc7 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-container .question-title.data-v-156a1dc7 {
+  font-size: 30rpx;
+  color: #333;
+  flex: 1;
+}
+.faq-container .answer-content.data-v-156a1dc7 {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  font-size: 28rpx;
+  color: #666;
+  padding-left: 20rpx;
+  margin-top: 10rpx;
+}
+.faq-container .answer-content.active.data-v-156a1dc7 {
+  max-height: 300rpx;
+  padding: 20rpx 0 10rpx 20rpx;
+}
+

@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "我的车辆",
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "uni-icons": "/uni_modules/uni-icons/components/uni-icons/uni-icons",
+    "uni-popup": "/uni_modules/uni-popup/components/uni-popup/uni-popup",
+    "uni-datetime-picker": "/uni_modules/uni-datetime-picker/components/uni-datetime-picker/uni-datetime-picker",
+    "custom-nav-bar": "/charging/components/custom-nav-bar",
+    "uni-date-time-picker": "/uni_modules/uni-datetime-picker/components/uni-datetime-picker/uni-datetime-picker",
+    "car-plate-edit": "/charging/components/car-plate-edit"
+  }
+}

@@ -1,0 +1,14 @@
+<svg 
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ width="752px" height="319px">
+<defs>
+<linearGradient id="PSgrad_0" x1="0%" x2="96.593%" y1="25.882%" y2="0%">
+  <stop offset="0%" stop-color="rgb(196,222,255)" stop-opacity="0.99608" />
+  <stop offset="100%" stop-color="rgb(68,136,251)" stop-opacity="1" />
+</linearGradient>
+
+</defs>
+<path fill-rule="evenodd"  fill="url(#PSgrad_0)"
+ d="M752.000,265.086 C653.318,299.083 533.580,319.000 404.500,319.000 C249.405,319.000 107.800,290.245 -0.000,242.861 L-0.000,-0.000 L752.000,-0.000 L752.000,265.086 Z"/>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "充值记录",
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "custom-nav-bar": "/charging/components/custom-nav-bar"
+  }
+}

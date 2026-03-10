@@ -1,0 +1,193 @@
+
+.container.data-v-7faed1e4 {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #c4deff, #ffffff);
+}
+.main-content.data-v-7faed1e4 {
+    margin-top: 91px;
+    padding: 20rpx;
+}
+.device-info-section.data-v-7faed1e4 {
+    background: #f5f9ff;
+    border-radius: 12rpx;
+    padding: 24rpx;
+    margin-bottom: 32rpx;
+    box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+.connection-status-section.data-v-7faed1e4 {
+    background: #fff;
+    border-radius: 12rpx;
+    padding: 24rpx;
+    margin-bottom: 32rpx;
+    box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-around;
+}
+.status-item.data-v-7faed1e4 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.status-label.data-v-7faed1e4 {
+    font-size: 24rpx;
+    color: #999;
+    margin-bottom: 8rpx;
+}
+.status-value.data-v-7faed1e4 {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #666;
+}
+.status-value.connected.data-v-7faed1e4 {
+    color: #52c41a;
+}
+.status-value.idle.data-v-7faed1e4 {
+    color: #52c41a;
+}
+.device-name.data-v-7faed1e4 {
+    display: block;
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 16rpx;
+}
+.time-info.data-v-7faed1e4 {
+    display: block;
+    font-size: 24rpx;
+    color: #666;
+    margin-bottom: 8rpx;
+}
+.discharge-price.data-v-7faed1e4 {
+    display: block;
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #ff6b00;
+}
+.profit-info-section.data-v-7faed1e4 {
+    background: #fff;
+    border-radius: 16rpx;
+    padding: 32rpx;
+    margin-bottom: 32rpx;
+    box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+.profit-header.data-v-7faed1e4 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24rpx;
+}
+.profit-label.data-v-7faed1e4 {
+    font-size: 28rpx;
+    color: #333;
+}
+.profit-value.data-v-7faed1e4 {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #4488fb;
+}
+.profit-details.data-v-7faed1e4 {
+    display: flex;
+    justify-content: space-between;
+    gap: 24rpx;
+}
+.profit-item.data-v-7faed1e4 {
+    flex: 1;
+    background: #f5f9ff;
+    border-radius: 12rpx;
+    padding: 24rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.profit-icon.data-v-7faed1e4 {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16rpx;
+}
+.clock-icon.data-v-7faed1e4 {
+    background: #e6f0ff;
+}
+.power-icon.data-v-7faed1e4 {
+    background: #e6f0ff;
+}
+.profit-item-label.data-v-7faed1e4 {
+    font-size: 24rpx;
+    color: #666;
+    margin-bottom: 8rpx;
+}
+.profit-item-value.data-v-7faed1e4 {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+}
+.settings-section.data-v-7faed1e4 {
+    background: #fff;
+    border-radius: 16rpx;
+    padding: 32rpx;
+    margin-bottom: 32rpx;
+    box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+.settings-item.data-v-7faed1e4 {
+    padding: 24rpx 0;
+    border-bottom: 1rpx solid #f0f0f0;
+}
+.settings-item.data-v-7faed1e4:last-child {
+    border-bottom: none;
+}
+.settings-label.data-v-7faed1e4 {
+    display: block;
+    font-size: 28rpx;
+    color: #333;
+    margin-bottom: 16rpx;
+}
+.slider-container.data-v-7faed1e4 {
+    margin-top: 16rpx;
+}
+.slider-value.data-v-7faed1e4 {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #4488fb;
+    margin-bottom: 16rpx;
+    text-align: center;
+}
+.slider-labels.data-v-7faed1e4 {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12rpx;
+}
+.slider-labels text.data-v-7faed1e4 {
+    font-size: 22rpx;
+    color: #999;
+}
+.start-v2g-section.data-v-7faed1e4 {
+    padding: 20rpx;
+}
+.start-v2g-button.data-v-7faed1e4 {
+    background: linear-gradient(135deg, #4488fb, #60a5fa);
+    border-radius: 12rpx;
+    padding: 32rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4rpx 16rpx rgba(68, 136, 251, 0.3);
+}
+.start-v2g-button.data-v-7faed1e4:hover {
+    opacity: 0.9;
+    -webkit-transform: translateY(-2rpx);
+            transform: translateY(-2rpx);
+}
+.start-v2g-button uni-icons.data-v-7faed1e4 {
+    margin-right: 16rpx;
+}
+

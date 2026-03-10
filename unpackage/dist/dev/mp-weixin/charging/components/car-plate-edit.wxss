@@ -1,0 +1,113 @@
+@charset "UTF-8";
+/* 水平间距 */
+/* 水平间距 */
+.plate.data-v-7a537f83 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.plate > view.data-v-7a537f83:first-child {
+  width: 104rpx;
+  height: 104rpx;
+}
+.plate .item.data-v-7a537f83 {
+  width: 68rpx;
+  height: 104rpx;
+  background-color: #f5f5f5;
+  border-radius: 6rpx;
+  display: flex;
+  align-items: center;
+  line-height: 104rpx;
+  justify-content: center;
+  color: #000;
+  font-size: 36rpx;
+  font-weight: 500;
+}
+.plate .item.column.data-v-7a537f83 {
+  flex-direction: column;
+}
+.plate .item.active.data-v-7a537f83 {
+  border: 3rpx solid #3686FF;
+}
+.point.data-v-7a537f83 {
+  width: 12rpx;
+  height: 24rpx;
+  border-radius: 6rpx;
+  background: #3686FF;
+}
+.panel.data-v-7a537f83 {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  bottom: 0;
+  z-index: 999;
+  margin-bottom: 10rpx;
+  box-sizing: border-box;
+  background-color: #cfd0d5;
+  transition: all 0.3s ease;
+  -webkit-transform: translateY(100%);
+          transform: translateY(100%);
+}
+.panel .p24.data-v-7a537f83 {
+  padding: 24rpx;
+}
+.panel.show.data-v-7a537f83 {
+  -webkit-transform: translateX(0);
+          transform: translateX(0);
+}
+.panel .header.data-v-7a537f83 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80rpx;
+  border-top: 1px solid #c9cacd;
+  border-bottom: 1px solid #c9cacd;
+}
+.panel .panelList.data-v-7a537f83 {
+  padding-top: 20rpx;
+  padding-left: 16rpx;
+  text-align: center;
+}
+.panel .panelList .item.data-v-7a537f83 {
+  float: left;
+  width: 62rpx;
+  height: 84rpx;
+  background: #fff;
+  border-radius: 10rpx;
+  line-height: 84rpx;
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 0 8px 1px #e5e5e5;
+  position: relative;
+}
+.panel .backspace.data-v-7a537f83 {
+  position: absolute;
+  bottom: 10rpx;
+  right: 22rpx;
+  width: 62rpx;
+  height: 84rpx;
+  background-color: #adb2bc;
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon.data-v-7a537f83 {
+  width: 10rpx;
+  height: 10rpx;
+  position: absolute;
+  bottom: 8rpx;
+  right: 8rpx;
+}
+.clearfix.data-v-7a537f83::before,
+.clearfix.data-v-7a537f83::after {
+  content: ' ';
+  display: table;
+  height: 0;
+  line-height: 0;
+  visibility: hidden;
+  clear: both;
+}
+

@@ -1,0 +1,937 @@
+(global["webpackJsonp"] = global["webpackJsonp"] || []).push([["pages/home"],{
+
+/***/ 401:
+/*!**************************************!*\
+  !*** D:/charine-pile/pages/home.vue ***!
+  \**************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _home_vue_vue_type_template_id_86d91950_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./home.vue?vue&type=template&id=86d91950&scoped=true& */ 402);
+/* harmony import */ var _home_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./home.vue?vue&type=script&lang=js& */ 404);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _home_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _home_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _home_vue_vue_type_style_index_0_id_86d91950_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./home.vue?vue&type=style&index=0&id=86d91950&lang=scss&scoped=true& */ 406);
+/* harmony import */ var _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/runtime/componentNormalizer.js */ 133);
+
+var renderjs
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _home_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _home_vue_vue_type_template_id_86d91950_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _home_vue_vue_type_template_id_86d91950_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "86d91950",
+  null,
+  false,
+  _home_vue_vue_type_template_id_86d91950_scoped_true___WEBPACK_IMPORTED_MODULE_0__["components"],
+  renderjs
+)
+
+component.options.__file = "pages/home.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ 402:
+/*!*********************************************************************************!*\
+  !*** D:/charine-pile/pages/home.vue?vue&type=template&id=86d91950&scoped=true& ***!
+  \*********************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_template_id_86d91950_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./home.vue?vue&type=template&id=86d91950&scoped=true& */ 403);
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_template_id_86d91950_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_template_id_86d91950_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_template_id_86d91950_scoped_true___WEBPACK_IMPORTED_MODULE_0__["recyclableRender"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "components", function() { return _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_template_id_86d91950_scoped_true___WEBPACK_IMPORTED_MODULE_0__["components"]; });
+
+
+
+/***/ }),
+
+/***/ 403:
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/charine-pile/pages/home.vue?vue&type=template&id=86d91950&scoped=true& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns, recyclableRender, components */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return recyclableRender; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "components", function() { return components; });
+var components
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  var l0 = !_vm.loading
+    ? _vm.__map(_vm.chargeList, function (item, index) {
+        var $orig = _vm.__get_orig(item)
+        var m0 = _vm.getCurrentTimeRange(item.consumptionElectricityPrices)
+        return {
+          $orig: $orig,
+          m0: m0,
+        }
+      })
+    : null
+  if (!_vm._isMounted) {
+    _vm.e0 = function ($event) {
+      _vm.showInnerTestPopup = true
+    }
+    _vm.e1 = function ($event) {
+      _vm.showInnerTestPopup = false
+    }
+  }
+  _vm.$mp.data = Object.assign(
+    {},
+    {
+      $root: {
+        l0: l0,
+      },
+    }
+  )
+}
+var recyclableRender = false
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ 404:
+/*!***************************************************************!*\
+  !*** D:/charine-pile/pages/home.vue?vue&type=script&lang=js& ***!
+  \***************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/babel-loader/lib!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--13-1!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./home.vue?vue&type=script&lang=js& */ 405);
+/* harmony import */ var _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_13_1_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 405:
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--13-1!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/charine-pile/pages/home.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(wx, uni) {
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
+var _typeof = __webpack_require__(/*! @babel/runtime/helpers/typeof */ 13);
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _regenerator = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/regenerator */ 30));
+var _slicedToArray2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/slicedToArray */ 5));
+var _asyncToGenerator2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/asyncToGenerator */ 32));
+var _defineProperty2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/defineProperty */ 11));
+var _devices = __webpack_require__(/*! @/api/devices */ 71);
+var _user = __webpack_require__(/*! @/api/user.js */ 87);
+function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
+function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || _typeof(obj) !== "object" && typeof obj !== "function") { return { default: obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj.default = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
+function _createForOfIteratorHelper(o, allowArrayLike) { var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"]; if (!it) { if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; var F = function F() {}; return { s: F, n: function n() { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }, e: function e(_e) { throw _e; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var normalCompletion = true, didErr = false, err; return { s: function s() { it = it.call(o); }, n: function n() { var step = it.next(); normalCompletion = step.done; return step; }, e: function e(_e2) { didErr = true; err = _e2; }, f: function f() { try { if (!normalCompletion && it.return != null) it.return(); } finally { if (didErr) throw err; } } }; }
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { (0, _defineProperty2.default)(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
+// 页面配置常量
+var PAGE_CONFIG = {
+  navBarTitle: '直流柔性智能桩',
+  navBarBgColor: '#fff',
+  navBarTextColor: '#000'
+};
+var _default = {
+  name: "ChargeIndex",
+  components: {},
+  data: function data() {
+    return _objectSpread(_objectSpread({}, PAGE_CONFIG), {}, {
+      // 加载状态
+      loading: true,
+      // 充电桩列表数据
+      chargeList: [],
+      // 充电桩状态监听相关
+      priceTimer: null,
+      // 充电中提示
+      showChargingNotice: false,
+      chargingNoticeText: '--',
+      lastChargingNotificationTime: 0,
+      // 导航栏高度相关
+      statusBarHeight: 0,
+      navBarHeight: 0,
+      contentHeight: 44,
+      // 内侧体验弹窗
+      showInnerTestPopup: false,
+      // 微信客服二维码URL
+      wechatQrCodeUrl: ''
+    });
+  },
+  // 页面首次加载时获取数据
+  onLoad: function onLoad() {
+    // 添加应用显示事件监听
+    this.addAppShowListener();
+  },
+  created: function created() {
+    var _this = this;
+    // 获取窗口信息 (替代废弃的getSystemInfoSync)
+    try {
+      // 优先使用新API
+      var windowInfo = wx.getWindowInfo();
+      this.statusBarHeight = windowInfo.statusBarHeight || 0;
+    } catch (e) {
+      // 兼容旧版本
+      var systemInfo = uni.getSystemInfoSync();
+      this.statusBarHeight = systemInfo.statusBarHeight || 0;
+    }
+
+    // 计算导航栏总高度 (状态栏高度 + 内容区域高度)
+    this.navBarHeight = this.statusBarHeight + this.contentHeight;
+
+    // this.loadChargeList();
+    // console.log(111111111111111111111111)
+    // 从API获取充电桩列表数据
+    this.loadChargeList();
+
+    // 添加应用显示事件监听
+    this.addAppShowListener();
+    // 加载充电数据
+    this.loadChargingData();
+
+    // 初始化定时器，每分钟检查一次时间变化
+    this.initPriceTimer();
+
+    // 获取微信客服二维码
+    this.getWechatCustomerServiceQrCode();
+    // 监听充电桩状态通知事件
+    uni.$off('onlineNotification');
+    uni.$on('onlineNotification', function (data) {
+      _this.handleChargingStatusNotification(data);
+    });
+
+    // 监听充电状态通知事件
+    uni.$off('chargingStatusNotification');
+    uni.$on('chargingStatusNotification', function (data) {
+      var _this$userInfo, _this$userInfo2;
+      // 当用户有充电中的订单时，显示充电通知
+      if (data.isCharging == 1 && data.userId && data.userId == ((_this$userInfo = _this.userInfo) === null || _this$userInfo === void 0 ? void 0 : _this$userInfo.userId)) {
+        // 检查是否在短时间内已经显示过提示，避免重复提示
+        var now = Date.now();
+        var lastNotificationTime = _this.lastChargingNotificationTime || 0;
+        var notificationInterval = 5000; // 5秒内不重复显示
+
+        if (now - lastNotificationTime > notificationInterval) {
+          // 记录本次提示时间
+          _this.lastChargingNotificationTime = now;
+          _this.chargingNoticeText = '检测到您有进行中的充电订单';
+          _this.showChargingNotice = true;
+        }
+      }
+      // 当用户充电已停止时，先显示"订单已结束"，然后延迟消失
+      else if (data.isCharging == 0 && data.userId && data.userId == ((_this$userInfo2 = _this.userInfo) === null || _this$userInfo2 === void 0 ? void 0 : _this$userInfo2.userId)) {
+        _this.chargingNoticeText = '订单已结束';
+        _this.showChargingNotice = true;
+        // 延迟2秒后隐藏通知
+        setTimeout(function () {
+          _this.showChargingNotice = false;
+        }, 2000);
+      }
+    });
+  },
+  // 在onShow钩子函数中调用loadChargeList方法
+  onShow: function onShow() {
+    console.log("home On show-----");
+    // 从API获取充电桩列表数据
+    this.loadChargeList();
+  },
+  // 页面卸载时清除定时器和事件监听器
+  onUnload: function onUnload() {
+    if (this.priceTimer) {
+      clearInterval(this.priceTimer);
+    }
+    console.log('页面卸载时清除定时器和事件监听器');
+    // 移除充电桩状态通知事件监听器
+    uni.$off('onlineNotification');
+  },
+  // 添加loadChargeList方法
+  methods: {
+    loadChargeList: function loadChargeList() {
+      var _this2 = this;
+      return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee() {
+        var cachedData, result, newChargeList;
+        return _regenerator.default.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                // 先尝试从缓存加载数据
+                try {
+                  cachedData = uni.getStorageSync('chargeListCache');
+                  if (cachedData && cachedData.length > 0) {
+                    _this2.chargeList = cachedData;
+                    _this2.loading = false; // 立即显示缓存数据
+                  }
+                } catch (error) {
+                  console.error('读取缓存失败:', error);
+                }
+
+                // 然后从接口加载最新数据
+                _context.prev = 1;
+                _context.next = 4;
+                return (0, _devices.getAllPileInfo)();
+              case 4:
+                result = _context.sent;
+                if (result && result.status === 200 && Array.isArray(result.data)) {
+                  // 处理result.data是数组的情况
+                  // 遍历数组中的每个元素，每个元素都包含chargingPile、qrId、consumptionElectricityPrices
+                  newChargeList = result.data.map(function (item) {
+                    // 从item.chargingPile中获取充电桩的基本信息
+                    var chargingPile = item.chargingPile || {};
+                    // 从item.consumptionElectricityPrices中获取电价信息
+                    var consumptionElectricityPrices = item.consumptionElectricityPrices || [];
+
+                    // 根据chargingStationStatus设置状态（默认使用API返回的status）
+                    var status = 'idle';
+                    var statusText = '闲置';
+                    // 将chargingStationStatus转换为数字类型，默认空闲
+                    var chargingStationStatus = parseInt(item.chargingStationStatus, 10);
+
+                    // console.log(chargingStationStatus,chargingPile,"chargingStationStatus")
+                    if (chargingStationStatus === 0) {
+                      // 离网
+                      status = 'offline';
+                      statusText = '离网';
+                    } else if (chargingStationStatus === 2) {
+                      // 忙碌（充电中）
+                      status = 'busy';
+                      statusText = '忙碌';
+                    } else if (chargingStationStatus === 1) {
+                      // 空闲
+                      status = 'online';
+                      statusText = '空闲';
+                    } else if (chargingStationStatus === 3) {
+                      // 故障
+                      status = 'fault';
+                      statusText = '故障';
+                    } else {
+                      // 其他情况
+                      status = 'offline';
+                      statusText = '离网';
+                    }
+                    console.log(chargingStationStatus, chargingPile, "status,statusText");
+
+                    // 确保桩编号的唯一性和完整性
+                    var pileNo = chargingPile.pileNo || '';
+                    // 如果pileNo为空，尝试从其他字段获取
+                    if (!pileNo) {
+                      pileNo = chargingPile.id || chargingPile.deviceId || chargingPile.pileId || '';
+                      if (pileNo) {
+                        console.warn("\u5145\u7535\u6869 ".concat(chargingPile.pileName || '未知', " \u7684pileNo\u4E3A\u7A7A\uFF0C\u4F7F\u7528").concat(pileNo, "\u4F5C\u4E3A\u6869\u7F16\u53F7"));
+                      } else {
+                        console.error("\u5145\u7535\u6869 ".concat(chargingPile.pileName || '未知', " \u7F3A\u5C11\u552F\u4E00\u6807\u8BC6"));
+                      }
+                    }
+                    // 格式化桩编号，去除空格并转为大写
+                    pileNo = pileNo.trim().toUpperCase();
+                    return {
+                      id: chargingPile.id || chargingPile.pileId || '',
+                      name: chargingPile.pileName || chargingPile.name || '未知充电桩',
+                      qrId: item.qrId || '',
+                      // 赋值qrId
+                      deviceId: chargingPile.deviceId || '',
+                      // 赋值deviceId
+                      address: chargingPile.address || '',
+                      // 赋值address
+                      barCode: chargingPile.barCode || '',
+                      // 赋值barCode
+                      typeCode: chargingPile.typeCode || '',
+                      // 赋值typeCode
+                      pileNo: pileNo,
+                      // 赋值格式化后的桩编号
+                      speed: chargingPile.ratedPower >= 60,
+                      // 根据额定功率判断是否为快充
+                      status: status,
+                      // 更新为基于chargingStationStatus的状态
+                      statusText: statusText,
+                      // 更新为基于chargingStationStatus的状态文本
+                      chargingStationStatus: chargingStationStatus,
+                      // 保存原始状态码
+                      statusDate: chargingPile.statusDate || new Date().toISOString().slice(0, 19).replace('T', ' '),
+                      // 状态更新时间
+                      price: _this2.calculateCurrentPrice(consumptionElectricityPrices),
+                      // 使用当前时间的电价（电价+服务费）
+                      consumptionElectricityPrices: consumptionElectricityPrices // 赋值完整的电价信息
+                    };
+                  }); // 更新数据并缓存
+
+                  _this2.chargeList = newChargeList;
+                  try {
+                    uni.setStorageSync('chargeListCache', newChargeList);
+                  } catch (error) {
+                    console.error('缓存数据失败:', error);
+                  }
+
+                  // console.log(this.chargeList);
+                } else {
+                  // 没有充电桩数据，显示空数组
+                  _this2.chargeList = [];
+                }
+                _context.next = 11;
+                break;
+              case 8:
+                _context.prev = 8;
+                _context.t0 = _context["catch"](1);
+                console.error('获取充电桩列表出错:', _context.t0);
+                // API调用出错，保持缓存数据（如果有）
+              case 11:
+                _context.prev = 11;
+                _this2.loading = false;
+                return _context.finish(11);
+              case 14:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee, null, [[1, 8, 11, 14]]);
+      }))();
+    },
+    // 添加应用显示事件监听
+    addAppShowListener: function addAppShowListener() {
+      var _this3 = this;
+      // 保存监听函数引用，以便在onUnload中移除
+      this.appShowHandler = /*#__PURE__*/(0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee2() {
+        return _regenerator.default.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                console.log('应用显示home事件触发，检查充电站状态');
+                _this3.loadChargeList();
+              case 2:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2);
+      }));
+
+      // 注册应用显示事件
+      uni.onAppShow(this.appShowHandler);
+    },
+    // 计算当前时间的电价
+    calculateCurrentPrice: function calculateCurrentPrice(prices) {
+      if (!prices || prices.length === 0) {
+        return 1.00; // 默认价格
+      }
+
+      // 获取当前时间
+      var now = new Date();
+      var currentHour = now.getHours();
+      var currentMinute = now.getMinutes();
+      var currentTimeInMinutes = currentHour * 60 + currentMinute;
+
+      // 查找当前时间对应的电价
+      var _iterator = _createForOfIteratorHelper(prices),
+        _step;
+      try {
+        for (_iterator.s(); !(_step = _iterator.n()).done;) {
+          var price = _step.value;
+          // 解析开始时间和结束时间
+          var _price$startTime$spli = price.startTime.split(':').map(Number),
+            _price$startTime$spli2 = (0, _slicedToArray2.default)(_price$startTime$spli, 2),
+            startHour = _price$startTime$spli2[0],
+            startMinute = _price$startTime$spli2[1];
+          var _price$endTime$split$ = price.endTime.split(':').map(Number),
+            _price$endTime$split$2 = (0, _slicedToArray2.default)(_price$endTime$split$, 2),
+            endHour = _price$endTime$split$2[0],
+            endMinute = _price$endTime$split$2[1];
+          var startTimeInMinutes = startHour * 60 + startMinute;
+          var endTimeInMinutes = endHour * 60 + endMinute;
+
+          // 检查当前时间是否在该时间段内
+          if (currentTimeInMinutes >= startTimeInMinutes && currentTimeInMinutes <= endTimeInMinutes) {
+            // 计算价格并四舍五入到两位小数
+            return parseFloat((price.price + (price.serviceFee || 0)).toFixed(2));
+          }
+        }
+
+        // 如果没有找到匹配的时间段，使用第一个价格
+      } catch (err) {
+        _iterator.e(err);
+      } finally {
+        _iterator.f();
+      }
+      return parseFloat((prices[0].price + (prices[0].serviceFee || 0)).toFixed(2));
+    },
+    // 初始化定时器，每分钟检查一次时间变化
+    initPriceTimer: function initPriceTimer() {
+      var _this4 = this;
+      // 每分钟检查一次时间变化
+      this.priceTimer = setInterval(function () {
+        _this4.updatePricesByTime();
+      }, 60000); // 60000毫秒 = 1分钟
+    },
+    // 根据当前时间更新所有充电桩的电价
+    updatePricesByTime: function updatePricesByTime() {
+      var _this5 = this;
+      if (this.chargeList.length === 0) return;
+
+      // 更新每个充电桩的电价
+      this.chargeList = this.chargeList.map(function (pile) {
+        return _objectSpread(_objectSpread({}, pile), {}, {
+          price: _this5.calculateCurrentPrice(pile.consumptionElectricityPrices) // 更新当前时间的电价
+        });
+      });
+
+      // console.log('电价已更新：', this.chargeList);
+    },
+    // 获取当前时间所处的电价时段
+    getCurrentTimeRange: function getCurrentTimeRange(prices) {
+      if (!prices || prices.length === 0) {
+        return '全天'; // 默认返回全天
+      }
+
+      // 获取当前时间
+      var now = new Date();
+      var currentHour = now.getHours();
+      var currentMinute = now.getMinutes();
+      var currentTimeInMinutes = currentHour * 60 + currentMinute;
+
+      // 查找当前时间对应的电价时段
+      var _iterator2 = _createForOfIteratorHelper(prices),
+        _step2;
+      try {
+        for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
+          var price = _step2.value;
+          // 解析开始时间和结束时间
+          var _price$startTime$spli3 = price.startTime.split(':').map(Number),
+            _price$startTime$spli4 = (0, _slicedToArray2.default)(_price$startTime$spli3, 2),
+            _startHour = _price$startTime$spli4[0],
+            _startMinute = _price$startTime$spli4[1];
+          var _price$endTime$split$3 = price.endTime.split(':').map(Number),
+            _price$endTime$split$4 = (0, _slicedToArray2.default)(_price$endTime$split$3, 2),
+            _endHour = _price$endTime$split$4[0],
+            _endMinute = _price$endTime$split$4[1];
+          var startTimeInMinutes = _startHour * 60 + _startMinute;
+          var endTimeInMinutes = _endHour * 60 + _endMinute;
+
+          // 检查当前时间是否在该时间段内
+          if (currentTimeInMinutes >= startTimeInMinutes && currentTimeInMinutes <= endTimeInMinutes) {
+            // 返回格式化的时间区间
+            return "".concat(_startHour, ":").concat(_startMinute.toString().padStart(2, '0'), "-").concat(_endHour, ":").concat(_endMinute.toString().padStart(2, '0'));
+          }
+        }
+
+        // 如果没有找到匹配的时间段，返回第一个时间段
+      } catch (err) {
+        _iterator2.e(err);
+      } finally {
+        _iterator2.f();
+      }
+      var firstPrice = prices[0];
+      var _firstPrice$startTime = firstPrice.startTime.split(':').map(Number),
+        _firstPrice$startTime2 = (0, _slicedToArray2.default)(_firstPrice$startTime, 2),
+        startHour = _firstPrice$startTime2[0],
+        startMinute = _firstPrice$startTime2[1];
+      var _firstPrice$endTime$s = firstPrice.endTime.split(':').map(Number),
+        _firstPrice$endTime$s2 = (0, _slicedToArray2.default)(_firstPrice$endTime$s, 2),
+        endHour = _firstPrice$endTime$s2[0],
+        endMinute = _firstPrice$endTime$s2[1];
+      return "".concat(startHour, ":").concat(startMinute.toString().padStart(2, '0'), "-").concat(endHour, ":").concat(endMinute.toString().padStart(2, '0'));
+    },
+    // 加载用户充电桩信息
+    loadPileInfoByUserId: function loadPileInfoByUserId(userId) {
+      return new Promise(function (resolve, reject) {
+        // 导入必要的API
+        Promise.resolve().then(function () {
+          return _interopRequireWildcard(__webpack_require__(/*! @/api/devices.js */ 71));
+        }).then(function (_ref2) {
+          var getPileInfoByUserId = _ref2.getPileInfoByUserId;
+          // 调用接口获取用户充电桩信息
+          getPileInfoByUserId(userId).then(function (res) {
+            console.log('获取用户充电桩信息成功:', res);
+            // 处理返回的数据
+            if (res && res.status === 200 && res.data) {
+              console.log('用户信息:', res.data);
+              console.log('车辆数据:', res.data.carData);
+              resolve(res.data);
+            } else {
+              reject(new Error('获取用户信息失败'));
+            }
+          }).catch(function (error) {
+            console.error('获取用户充电桩信息失败:', error);
+            reject(error);
+          });
+        }).catch(function (error) {
+          console.error('导入API失败:', error);
+          reject(error);
+        });
+      });
+    },
+    // 跳转到充电桩详情页面
+    goToDetail: function goToDetail(item) {
+      var _this6 = this;
+      return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee3() {
+        var consumptionElectricityPrices, isAdmin, userInfo, userId, userDetail, roleId, url;
+        return _regenerator.default.wrap(function _callee3$(_context3) {
+          while (1) {
+            switch (_context3.prev = _context3.next) {
+              case 0:
+                // 跳转到详情页面，并传递必要的参数
+                // 将consumptionElectricityPrices转换为JSON字符串传递
+                consumptionElectricityPrices = encodeURIComponent(JSON.stringify(item.consumptionElectricityPrices || []));
+                isAdmin = false;
+                _context3.prev = 2;
+                // 获取用户信息
+                userInfo = _this6.$store.state.userInfo;
+                userId = (userInfo === null || userInfo === void 0 ? void 0 : userInfo.userId) || (userInfo === null || userInfo === void 0 ? void 0 : userInfo.id) || '811'; // 默认使用811
+                // 调用接口获取用户详细信息
+                _context3.next = 7;
+                return _this6.loadPileInfoByUserId(userId);
+              case 7:
+                userDetail = _context3.sent;
+                // 根据roleId判断用户角色：1是超管，2是管理员，3是普通用户
+                roleId = (userDetail === null || userDetail === void 0 ? void 0 : userDetail.roleId) || 3;
+                isAdmin = roleId === 1 || roleId === 2;
+                _context3.next = 16;
+                break;
+              case 12:
+                _context3.prev = 12;
+                _context3.t0 = _context3["catch"](2);
+                console.error('获取用户角色信息失败，默认使用普通用户权限:', _context3.t0);
+                isAdmin = false;
+              case 16:
+                // 根据用户角色决定跳转的页面
+                url = isAdmin ? "/charging/detail?id=".concat(item.id, "&name=").concat(encodeURIComponent(item.name), "&qrId=").concat(item.qrId, "&deviceId=").concat(item.deviceId, "&address=").concat(item.address, "&barCode=").concat(item.barCode, "&typeCode=").concat(item.typeCode, "&pileNo=").concat(item.pileNo, "&speed=").concat(item.speed, "&status=").concat(item.status, "&statusText=").concat(encodeURIComponent(item.statusText), "&chargingStationStatus=").concat(item.chargingStationStatus, "&consumptionElectricityPrices=").concat(consumptionElectricityPrices) : "/charging/detail-user?id=".concat(item.id, "&name=").concat(encodeURIComponent(item.name), "&qrId=").concat(item.qrId, "&deviceId=").concat(item.deviceId, "&address=").concat(item.address, "&barCode=").concat(item.barCode, "&typeCode=").concat(item.typeCode, "&pileNo=").concat(item.pileNo, "&speed=").concat(item.speed, "&status=").concat(item.status, "&statusText=").concat(encodeURIComponent(item.statusText), "&chargingStationStatus=").concat(item.chargingStationStatus, "&consumptionElectricityPrices=").concat(consumptionElectricityPrices);
+                uni.navigateTo({
+                  url: url
+                });
+              case 18:
+              case "end":
+                return _context3.stop();
+            }
+          }
+        }, _callee3, null, [[2, 12]]);
+      }))();
+    },
+    // 处理充电桩状态通知
+    handleChargingStatusNotification: function handleChargingStatusNotification(data) {
+      // 验证数据完整性
+      if (!data || !('chargingStationStatus' in data)) {
+        console.error('充电桩状态通知数据不完整:', data);
+        return;
+      }
+
+      // 格式化桩编号，确保匹配的一致性
+      var notificationPileNo = (data.pileNo || '').trim().toUpperCase();
+      if (!notificationPileNo) {
+        console.error('充电桩状态通知缺少桩编号:', data);
+        return;
+      }
+
+      // 查找对应的充电桩
+      var pileIndex = this.chargeList.findIndex(function (item) {
+        // 确保item.pileNo存在且格式一致
+        return item.pileNo && item.pileNo.trim().toUpperCase() === notificationPileNo;
+      });
+
+      // 仅在开发环境输出日志
+      // if (process.env.NODE_ENV === 'development') {
+      //     console.log('pileIndex:', pileIndex, notificationPileNo);
+      // }
+
+      if (pileIndex !== -1) {
+        // 更新充电桩状态
+        var pile = this.chargeList[pileIndex];
+
+        // 确保状态类型一致，都转为数字类型进行比较
+        var oldStatus = parseInt(pile.chargingStationStatus, 10);
+        var newStatus = parseInt(data.chargingStationStatus, 10);
+
+        // 获取新状态的信息
+        var newStatusInfo = this.getStatusInfo(newStatus);
+
+        // 检查是否需要更新
+        var statusChanged = oldStatus !== newStatus || pile.status !== newStatusInfo.status || pile.statusText !== newStatusInfo.statusText;
+        if (statusChanged) {
+          // 更新充电桩信息
+          this.$set(this.chargeList, pileIndex, _objectSpread(_objectSpread({}, pile), {}, {
+            chargingStationStatus: newStatus,
+            // 存储为数字类型
+            statusDate: data.date || new Date().toISOString().slice(0, 19).replace('T', ' ')
+          }, newStatusInfo));
+        } else {
+          // 状态相同，只更新时间
+          this.$set(this.chargeList[pileIndex], 'statusDate', data.date || new Date().toISOString().slice(0, 19).replace('T', ' '));
+        }
+      } else {
+        console.warn("\u672A\u627E\u5230\u6869\u7F16\u53F7\u4E3A ".concat(notificationPileNo, " \u7684\u5145\u7535\u6869\uFF0C\u53EF\u80FD\u662F\u65B0\u589E\u7684\u5145\u7535\u6869"));
+        // 可以考虑在这里添加自动添加新充电桩的逻辑
+      }
+    },
+    // 根据chargingStationStatus获取状态信息
+    getStatusInfo: function getStatusInfo(chargingStationStatus) {
+      // 确保chargingStationStatus是数字类型
+      var status = parseInt(chargingStationStatus, 10);
+      if (status === 0) {
+        // 离网
+        return {
+          status: 'offline',
+          statusText: '离网'
+        };
+      } else if (status === 2) {
+        // 忙碌（充电中）
+        return {
+          status: 'busy',
+          statusText: '忙碌'
+        };
+      } else if (status === 1) {
+        // 空闲
+        return {
+          status: 'online',
+          statusText: '空闲'
+        };
+      } else if (status === 3) {
+        // 故障
+        return {
+          status: 'fault',
+          statusText: '故障'
+        };
+      } else {
+        // 其他情况
+        return {
+          status: 'offline',
+          statusText: '离网'
+        };
+      }
+    },
+    // 加载充电数据
+    loadChargingData: function loadChargingData() {
+      var _this7 = this;
+      // 导入必要的API
+      Promise.resolve().then(function () {
+        return _interopRequireWildcard(__webpack_require__(/*! @/api/devices.js */ 71));
+      }).then(function (_ref3) {
+        var getNowChargingRecordByUserId = _ref3.getNowChargingRecordByUserId;
+        // 获取用户信息
+        var userInfo = _this7.$store.state.userInfo || uni.getStorageSync('userInfo') || {};
+        var userId = userInfo.userId || userInfo.id || '';
+        if (userId) {
+          // 调用接口获取充电数据
+          getNowChargingRecordByUserId(userId).then(function (chargeRes) {
+            console.log('开始加载充电数据', chargeRes);
+            // 获取当前充电记录
+            // const chargeRes = await getNowChargingRecordByUserId(this.userInfo.userId);
+
+            if (chargeRes && chargeRes.status === 200 && chargeRes.data && chargeRes.data.chargingRecord) {
+              console.log('获取充电记录成功:---------', chargeRes.data, chargeRes.data.chargingRecord && chargeRes.data.chargingRecord.endTime === '');
+              if (chargeRes.data.chargingRecord && chargeRes.data.chargingRecord.endTime === '') {
+                _this7.showChargingNotice = true;
+                _this7.chargingNoticeText = '检测到您有进行中的充电订单';
+                if (chargeRes.data.chargingRecord.startTime && !_this7.startChargingTime) {
+                  // const startTime = new Date(chargeRes.data.chargingRecord.startTime).getTime();
+                  // this.startChargingTime = startTime;
+                  // this.chargingData.duration = this.calculateChargingDuration();
+                }
+              }
+            }
+          }).catch(function (error) {
+            console.error('获取充电数据失败:', error);
+          });
+        }
+      }).catch(function (error) {
+        console.error('导入API失败:', error);
+      });
+    },
+    // 跳转到充电详情页面
+    navigateToChargingDetail: function navigateToChargingDetail() {
+      var _this8 = this;
+      return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee4() {
+        var _yield$import, getNowChargingRecordByUserId, userInfo, chargeRes;
+        return _regenerator.default.wrap(function _callee4$(_context4) {
+          while (1) {
+            switch (_context4.prev = _context4.next) {
+              case 0:
+                _context4.prev = 0;
+                _context4.next = 3;
+                return Promise.resolve().then(function () {
+                  return _interopRequireWildcard(__webpack_require__(/*! @/api/devices.js */ 71));
+                });
+              case 3:
+                _yield$import = _context4.sent;
+                getNowChargingRecordByUserId = _yield$import.getNowChargingRecordByUserId;
+                // 获取用户信息
+                userInfo = _this8.$store.state.userInfo || uni.getStorageSync('userInfo');
+                if (!(!userInfo || !userInfo.userId)) {
+                  _context4.next = 9;
+                  break;
+                }
+                uni.showToast({
+                  title: '请先登录',
+                  icon: 'none'
+                });
+                return _context4.abrupt("return");
+              case 9:
+                _context4.next = 11;
+                return getNowChargingRecordByUserId(userInfo.userId);
+              case 11:
+                chargeRes = _context4.sent;
+                if (chargeRes && chargeRes.status === 200 && chargeRes.data && chargeRes.data.chargingRecord && chargeRes.data.chargingRecord.endTime === '') {
+                  // 有正在进行的充电订单，跳转到充电详情页面
+                  uni.navigateTo({
+                    url: '/charging/charging-detail?step=2'
+                  });
+                  // 跳转后隐藏悬浮标签
+                  _this8.showChargingNotice = false;
+                } else {
+                  // 没有正在进行的充电订单，提示订单已结束
+                  uni.showToast({
+                    title: '订单已结束',
+                    icon: 'none'
+                  });
+                  // 隐藏悬浮标签
+                  _this8.showChargingNotice = false;
+                }
+                _context4.next = 20;
+                break;
+              case 15:
+                _context4.prev = 15;
+                _context4.t0 = _context4["catch"](0);
+                console.error('获取充电记录失败:', _context4.t0);
+                // 出错时提示订单已结束
+                uni.showToast({
+                  title: '订单已结束',
+                  icon: 'none'
+                });
+                // 隐藏悬浮标签
+                _this8.showChargingNotice = false;
+              case 20:
+              case "end":
+                return _context4.stop();
+            }
+          }
+        }, _callee4, null, [[0, 15]]);
+      }))();
+    },
+    // 直接返回首页
+    goHome: function goHome() {
+      uni.redirectTo({
+        url: '/pages/index/index'
+      });
+    },
+    // 获取微信客服二维码
+    getWechatCustomerServiceQrCode: function getWechatCustomerServiceQrCode() {
+      var _this9 = this;
+      try {
+        // 从Vuex状态或本地存储获取用户信息
+        var userInfo = this.$store.state.userInfo || uni.getStorageSync('userInfo') || {};
+        var userId = userInfo.userId || userInfo.id || '';
+
+        // 如果没有用户ID，使用默认值811
+        var finalUserId = userId || '811';
+
+        // 使用导入的接口函数获取二维码
+        (0, _user.getWechatCustomerServiceQrCode)(finalUserId).then(function (res) {
+          // 正确处理API返回格式: {"status":200,"msg":"...","data":"..."}
+          if (res.data) {
+            // 添加完整域名前缀
+            _this9.wechatQrCodeUrl = "https://iems.neiic.com".concat(res.data);
+          } else {
+            // 失败时使用默认二维码URL
+            _this9.wechatQrCodeUrl = "https://iems.neiic.com/handleWechatImageFile?userId=".concat(finalUserId);
+          }
+        }).catch(function (error) {
+          console.error('获取微信客服二维码失败:', error);
+          // 失败时使用默认二维码URL
+          _this9.wechatQrCodeUrl = "/handleWechatImageFile?userId=".concat(finalUserId);
+        }).finally(function () {
+          console.log('微信客服二维码URL:', _this9.wechatQrCodeUrl);
+        });
+      } catch (error) {
+        console.error('获取微信客服二维码过程中发生错误:', error);
+        // 发生错误时使用默认二维码URL
+        this.wechatQrCodeUrl = "/handleWechatImageFile?userId=811";
+      }
+    }
+  }
+};
+exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/wx.js */ 1)["default"], __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+
+/***/ }),
+
+/***/ 406:
+/*!************************************************************************************************!*\
+  !*** D:/charine-pile/pages/home.vue?vue&type=style&index=0&id=86d91950&lang=scss&scoped=true& ***!
+  \************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_style_index_0_id_86d91950_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/mini-css-extract-plugin/dist/loader.js??ref--8-oneOf-1-0!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/css-loader/dist/cjs.js??ref--8-oneOf-1-1!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--8-oneOf-1-2!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/postcss-loader/src??ref--8-oneOf-1-3!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/sass-loader/dist/cjs.js??ref--8-oneOf-1-4!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--8-oneOf-1-5!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../HBuilderX.4.76.2025082103/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./home.vue?vue&type=style&index=0&id=86d91950&lang=scss&scoped=true& */ 407);
+/* harmony import */ var _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_style_index_0_id_86d91950_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_style_index_0_id_86d91950_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_style_index_0_id_86d91950_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_style_index_0_id_86d91950_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_8_oneOf_1_0_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_dist_cjs_js_ref_8_oneOf_1_1_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_stylePostLoader_js_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_2_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_8_oneOf_1_3_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_sass_loader_dist_cjs_js_ref_8_oneOf_1_4_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_8_oneOf_1_5_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_4_76_2025082103_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_home_vue_vue_type_style_index_0_id_86d91950_lang_scss_scoped_true___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ 407:
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/mini-css-extract-plugin/dist/loader.js??ref--8-oneOf-1-0!./node_modules/css-loader/dist/cjs.js??ref--8-oneOf-1-1!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--8-oneOf-1-2!./node_modules/postcss-loader/src??ref--8-oneOf-1-3!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/sass-loader/dist/cjs.js??ref--8-oneOf-1-4!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--8-oneOf-1-5!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/charine-pile/pages/home.vue?vue&type=style&index=0&id=86d91950&lang=scss&scoped=true& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+// extracted by mini-css-extract-plugin
+    if(false) { var cssReload; }
+  
+
+/***/ }),
+
+/***/ 424:
+/*!*******************************************************!*\
+  !*** D:/charine-pile/main.js?{"page":"pages%2Fhome"} ***!
+  \*******************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(wx, createPage) {
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
+__webpack_require__(/*! uni-pages */ 26);
+var _vue = _interopRequireDefault(__webpack_require__(/*! vue */ 25));
+var _home = _interopRequireDefault(__webpack_require__(/*! ./pages/home.vue */ 401));
+// @ts-ignore
+wx.__webpack_require_UNI_MP_PLUGIN__ = __webpack_require__;
+createPage(_home.default);
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/wx.js */ 1)["default"], __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["createPage"]))
+
+/***/ })
+
+},[[424,"common/runtime","common/vendor"]]]);
+//# sourceMappingURL=../../.sourcemap/mp-weixin/pages/home.js.map

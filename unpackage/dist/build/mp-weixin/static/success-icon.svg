@@ -1,0 +1,76 @@
+<svg 
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ width="231px" height="193px">
+<defs>
+<filter filterUnits="userSpaceOnUse" id="Filter_0" x="20px" y="0px" width="185px" height="188px"  >
+    <feOffset in="SourceAlpha" dx="0" dy="23" />
+    <feGaussianBlur result="blurOut" stdDeviation="4.583" />
+    <feFlood flood-color="rgb(133, 180, 253)" result="floodOut" />
+    <feComposite operator="atop" in="floodOut" in2="blurOut" />
+    <feComponentTransfer><feFuncA type="linear" slope="0.38"/></feComponentTransfer>
+    <feMerge>
+    <feMergeNode/>
+    <feMergeNode in="SourceGraphic"/>
+  </feMerge>
+</filter>
+<linearGradient id="PSgrad_0" x1="100%" x2="0%" y1="0%" y2="0%">
+  <stop offset="0%" stop-color="rgb(196,222,255)" stop-opacity="0.99608" />
+  <stop offset="100%" stop-color="rgb(68,136,251)" stop-opacity="1" />
+</linearGradient>
+<filter filterUnits="userSpaceOnUse" id="Filter_1" x="152px" y="110px" width="74px" height="77px"  >
+    <feOffset in="SourceAlpha" dx="0" dy="23" />
+    <feGaussianBlur result="blurOut" stdDeviation="4.583" />
+    <feFlood flood-color="rgb(133, 180, 253)" result="floodOut" />
+    <feComposite operator="atop" in="floodOut" in2="blurOut" />
+    <feComponentTransfer><feFuncA type="linear" slope="0.38"/></feComponentTransfer>
+    <feMerge>
+    <feMergeNode/>
+    <feMergeNode in="SourceGraphic"/>
+  </feMerge>
+</filter>
+<filter filterUnits="userSpaceOnUse" id="Filter_2" x="0px" y="20px" width="61px" height="64px"  >
+    <feOffset in="SourceAlpha" dx="0" dy="23" />
+    <feGaussianBlur result="blurOut" stdDeviation="4.583" />
+    <feFlood flood-color="rgb(133, 180, 253)" result="floodOut" />
+    <feComposite operator="atop" in="floodOut" in2="blurOut" />
+    <feComponentTransfer><feFuncA type="linear" slope="0.38"/></feComponentTransfer>
+    <feMerge>
+    <feMergeNode/>
+    <feMergeNode in="SourceGraphic"/>
+  </feMerge>
+</filter>
+<linearGradient id="PSgrad_1" x1="0%" x2="0%" y1="100%" y2="0%">
+  <stop offset="0%" stop-color="rgb(196,222,255)" stop-opacity="0.99608" />
+  <stop offset="100%" stop-color="rgb(68,136,251)" stop-opacity="1" />
+</linearGradient>
+<filter filterUnits="userSpaceOnUse" id="Filter_3" x="67px" y="35px" width="96px" height="76px"  >
+    <feOffset in="SourceAlpha" dx="0" dy="5" />
+    <feGaussianBlur result="blurOut" stdDeviation="2" />
+    <feFlood flood-color="rgb(164, 200, 254)" result="floodOut" />
+    <feComposite operator="atop" in="floodOut" in2="blurOut" />
+    <feComponentTransfer><feFuncA type="linear" slope="0.38"/></feComponentTransfer>
+    <feMerge>
+    <feMergeNode/>
+    <feMergeNode in="SourceGraphic"/>
+  </feMerge>
+</filter>
+
+</defs>
+<g filter="url(#Filter_0)">
+<path fill-rule="evenodd"  fill="url(#PSgrad_0)"
+ d="M112.000,-0.000 C151.764,-0.000 184.000,32.235 184.000,72.000 C184.000,111.764 151.764,144.000 112.000,144.000 C72.235,144.000 40.000,111.764 40.000,72.000 C40.000,32.235 72.235,-0.000 112.000,-0.000 Z"/>
+</g>
+<g filter="url(#Filter_1)">
+<path fill-rule="evenodd"  fill="url(#PSgrad_0)"
+ d="M188.503,109.994 C197.617,109.994 205.006,117.382 205.006,126.497 C205.006,135.611 197.617,143.000 188.503,143.000 C179.389,143.000 172.000,135.611 172.000,126.497 C172.000,117.382 179.389,109.994 188.503,109.994 Z"/>
+</g>
+<g filter="url(#Filter_2)">
+<path fill-rule="evenodd"  fill="url(#PSgrad_1)"
+ d="M30.001,19.995 C35.525,19.995 40.004,24.473 40.004,29.998 C40.004,35.522 35.525,40.000 30.001,40.000 C24.477,40.000 19.999,35.522 19.999,29.998 C19.999,24.473 24.477,19.995 30.001,19.995 Z"/>
+</g>
+<g filter="url(#Filter_3)">
+<path fill-rule="evenodd"  stroke="rgb(245, 248, 254)" stroke-width="10px" stroke-linecap="round" stroke-linejoin="round" fill="none"
+ d="M85.000,66.000 L106.000,87.000 L143.000,50.000 "/>
+</g>
+</svg>

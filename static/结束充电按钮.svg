@@ -1,0 +1,27 @@
+<svg 
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ width="691px" height="124px">
+<defs>
+<filter filterUnits="userSpaceOnUse" id="Filter_0" x="0px" y="0px" width="691px" height="124px"  >
+    <feOffset in="SourceAlpha" dx="0" dy="23" />
+    <feGaussianBlur result="blurOut" stdDeviation="4.583" />
+    <feFlood flood-color="rgb(43, 173, 211)" result="floodOut" />
+    <feComposite operator="atop" in="floodOut" in2="blurOut" />
+    <feComponentTransfer><feFuncA type="linear" slope="0.38"/></feComponentTransfer>
+    <feMerge>
+    <feMergeNode/>
+    <feMergeNode in="SourceGraphic"/>
+  </feMerge>
+</filter>
+<linearGradient id="PSgrad_0" x1="0%" x2="100%" y1="0%" y2="0%">
+  <stop offset="0%" stop-color="rgb(54,241,175)" stop-opacity="1" />
+  <stop offset="100%" stop-color="rgb(33,108,245)" stop-opacity="1" />
+</linearGradient>
+
+</defs>
+<g filter="url(#Filter_0)">
+<path fill-rule="evenodd"  fill="url(#PSgrad_0)"
+ d="M40.000,-0.000 L650.000,-0.000 C661.046,-0.000 670.000,8.954 670.000,20.000 L670.000,60.000 C670.000,71.046 661.046,80.000 650.000,80.000 L40.000,80.000 C28.954,80.000 20.000,71.046 20.000,60.000 L20.000,20.000 C20.000,8.954 28.954,-0.000 40.000,-0.000 Z"/>
+</g>
+</svg>

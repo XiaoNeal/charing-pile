@@ -1,0 +1,843 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 页面基础布局 */
+.login-page.data-v-b237504c {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f8f8f8;
+    padding: 60rpx 0;
+}
+/* 登录卡片容器 */
+.login-card.data-v-b237504c {
+    width: 85%;
+    max-width: 500px;
+    padding: 60rpx 40rpx;
+    text-align: center;
+}
+/* 标题区域 */
+.brand.data-v-b237504c {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+   /* // margin-bottom: 80rpx; */
+}
+.brand-logo.data-v-b237504c {
+    width: 120px;
+    height: 40px;
+    margin-bottom: 30rpx;
+}
+.brand-title.data-v-b237504c {
+    /* width: 190px;
+    height: 70px; */
+    margin-bottom: 20rpx;
+}
+/* 微信注册表单 */
+.wechat-register-form.data-v-b237504c {
+    margin: 40rpx 0;
+}
+.form-title.data-v-b237504c {
+    font-size: 36rpx;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 10rpx;
+    text-align: left;
+}
+.form-desc.data-v-b237504c {
+    font-size: 28rpx;
+    color: #666;
+    text-align: left;
+    margin-bottom: 50rpx;
+}
+/* 输入项基础样式 */
+.input-item.data-v-b237504c {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 40rpx;
+    border-bottom: 2rpx solid #e0e0e0;
+    padding-bottom: 20rpx;
+}
+.label.data-v-b237504c {
+    font-size: 30rpx;
+    color: #333;
+    margin-right: 30rpx;
+    font-weight: 500;
+    width: 120rpx;
+}
+input.data-v-b237504c {
+    flex: 1;
+    font-size: 32rpx;
+    color: #333;
+    border: none;
+    outline: none;
+    background: transparent;
+    height: 60rpx;
+    line-height: 60rpx;
+}
+input.data-v-b237504c:focus {
+    color: #4488FB;
+}
+/* 头像上传样式 */
+.avatar-upload.data-v-b237504c {
+    align-items: flex-start;
+    padding-top: 10rpx;
+}
+.avatar-container.data-v-b237504c {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+.avatar-img.data-v-b237504c {
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: 50%;
+    margin-right: 30rpx;
+}
+.upload-btn.data-v-b237504c {
+    background: #f0f0f0;
+    color: #666;
+    font-size: 28rpx;
+    padding: 15rpx 30rpx;
+    border-radius: 8rpx;
+}
+/* 验证码按钮样式 */
+.get-code-btn.data-v-b237504c {
+    width: 220rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    background: #4488FB;
+    color: #fff;
+    font-size: 28rpx;
+    border-radius: 10rpx;
+    border: none;
+}
+.get-code-btn.data-v-b237504c:disabled {
+    background: rgba(68, 136, 251, 0.4);
+    color: rgba(255, 255, 255, 0.7);
+}
+/* 主按钮样式 */
+.wechat-btn.data-v-b237504c {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to left, rgba(196, 222, 255, 0.996), rgb(68, 136, 251));
+    color: #fff;
+    font-size: 34rpx;
+    height: 100rpx;
+    line-height: 100rpx;
+    border-radius: 24rpx;
+    border: none;
+    font-weight: 500;
+    box-shadow: 0 8rpx 20rpx rgba(68, 136, 251, 0.4);
+    margin: 30px 0;
+}
+.switch-btn.data-v-b237504c {
+    background: #D3E2FD;
+    border-radius: 12px;
+    color: #2d6ed0;
+    margin-top: 20rpx;
+}
+.wechat-icon.data-v-b237504c {
+    width: 50rpx;
+    height: 50rpx;
+    margin-right: 20rpx;
+    vertical-align: middle;
+}
+/* 错误提示样式 */
+.error-tip.data-v-b237504c {
+    position: absolute;
+    bottom: -28rpx;
+    left: 120rpx;
+    font-size: 24rpx;
+    color: #ff4d4f;
+    line-height: 1.2;
+}
+/* 头像上传错误提示位置调整 */
+.avatar-upload .error-tip.data-v-b237504c {
+    left: 0;
+    bottom: -28rpx;
+}
+/* 协议区域样式 */
+.agreement.data-v-b237504c {
+    display: flex;
+    justify-content: center;
+    font-size: 26rpx;
+    color: #666;
+    margin-top: 40rpx;
+    line-height: 1.6;
+    /* flex-wrap: wrap; */
+}
+.agreement-checkbox.data-v-b237504c {
+    -webkit-transform: scale(0.9);
+            transform: scale(0.9);
+    margin-right: 10rpx;
+}
+.link.data-v-b237504c {
+    color: #1d8afe;
+}
+/* 协议未勾选提示样式 */
+.agreement-error.data-v-b237504c {
+    position: relative;
+    left: 0;
+    top: 10rpx;
+    display: block;
+    text-align: left;
+    margin-left: 40rpx;
+    width: 100%;
+}
+/* 切换登录方式按钮样式 */
+.switch-login-type.data-v-b237504c {
+    margin: 40rpx 0;
+    text-align: center;
+}
+.switch-text.data-v-b237504c {
+    font-size: 30rpx;
+    color: #4488FB;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.switch-text.data-v-b237504c:active {
+    color: #2d6ed0;
+}
+/* 响应式调整 */
+@media (max-height: 600px) {
+.login-card.data-v-b237504c {
+        padding: 40rpx 30rpx;
+}
+.brand.data-v-b237504c {
+        margin-bottom: 50rpx;
+}
+.input-item.data-v-b237504c {
+        margin-bottom: 35rpx;
+}
+.agreement.data-v-b237504c {
+        margin-top: 40rpx;
+}
+}
+.copyright.data-v-b237504c {
+    font-family: 'FZLTHJW--GB1-0';
+    font-size: 24rpx;
+    color: #bbbbbb;
+    text-align: left;
+    padding: 20rpx 30rpx;
+    margin-top: 20rpx;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 10;
+}
+

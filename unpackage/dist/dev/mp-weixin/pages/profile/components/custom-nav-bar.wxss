@@ -1,0 +1,73 @@
+
+.custom-nav-bar.data-v-00329fd2 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+}
+.nav-content.data-v-00329fd2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+/* 修改左侧按钮区域样式 */
+.left-btns.data-v-00329fd2 {
+  display: flex;
+  align-items: center;
+}
+
+/* 修改这部分样式，让两个按钮紧密排列 */
+.back-btn.data-v-00329fd2,
+.home-btn.data-v-00329fd2 {
+  width: 30px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.placeholder.data-v-00329fd2 {
+  width: 44px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.title.data-v-00329fd2 {
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 10px;
+  display: flex;
+  align-items: center
+}
+.right-btns.data-v-00329fd2 {
+  display: flex;
+  align-items: center;
+}
+.right-btn.data-v-00329fd2 {
+  width: 44px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-icon.data-v-00329fd2 {
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* 分界线样式 */
+.divider.data-v-00329fd2 {
+  width: 1px;
+  background-color: rgba(0, 0, 0, 0.1);
+  height: 20px;
+}
+
