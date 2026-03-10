@@ -1,0 +1,300 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "充电桩首页",
+				"navigationStyle": "custom",
+				"enablePullDownRefresh": true
+			},
+			"preloadRule": {
+				"pages/index/index": {
+					"network": "all",
+					"packages": [
+						"charging"
+					]
+				}
+			}
+		},
+		{
+			"path": "pages/home",
+			"style": {
+				"navigationBarTitleText": "充电桩首页",
+				"navigationStyle": "custom",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "pages/scan",
+			"style": {
+				"navigationBarTitleText": "扫码充电",
+				"navigationStyle": "custom",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/my",
+			"style": {
+				"navigationBarTitleText": "我的",
+				"navigationStyle": "custom",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"app-plus": {
+					"bounce": "none"
+				}
+			}
+		},
+		{
+			"path": "pages/agreement/serviceAgreement",
+			"style": {
+				"navigationBarTitleText": "服务协议",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/agreement/privacyPolicy",
+			"style": {
+				"navigationBarTitleText": "隐私指引",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/system-selector/system-selector",
+			"style": {
+				"navigationBarTitleText": "系统选择",
+				"app-plus": {
+					"bounce": "none"
+				}
+			}
+		}
+	],
+	"subPackages": [
+		{
+			"root": "charging",
+			"pages": [
+				{
+					"path": "charging-detail",
+					"style": {
+						"navigationBarTitleText": "充电桩详情",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "records",
+					"style": {
+						"navigationBarTitleText": "充电记录",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "recharge-records",
+					"style": {
+						"navigationBarTitleText": "充值记录",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "member-level",
+					"style": {
+						"navigationBarTitleText": "会员等级",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "notifications",
+					"style": {
+						"navigationBarTitleText": "系统通知",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "customer-service",
+					"style": {
+						"navigationBarTitleText": "客户服务",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "vehicles",
+					"style": {
+						"navigationBarTitleText": "我的车辆",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "detail",
+					"style": {
+						"navigationBarTitleText": "充电桩详情",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "detail-user",
+					"style": {
+						"navigationBarTitleText": "场站详情页",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "operation-management",
+					"style": {
+						"navigationBarTitleText": "运维管理",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "v2g-service",
+					"style": {
+						"navigationBarTitleText": "V2G服务",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "discharge-records",
+					"style": {
+						"navigationBarTitleText": "放电记录",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "discharge-settings",
+					"style": {
+						"navigationBarTitleText": "放电设置",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": true
+					}
+				}
+			]
+		},
+		{
+			"root": "pages-public",
+			"pages": [
+				{
+					"path": "about/about",
+					"style": {
+						"navigationBarTitleText": "关于我们"
+					}
+				},
+				{
+					"path": "password/password",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "userOptions/setUserName",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "userOptions/userOptions",
+					"style": {
+						"navigationBarTitleText": "设置"
+					}
+				},
+				{
+					"path": "register/user-category",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "account-cancellation/account-cancellation",
+					"style": {
+						"navigationBarTitleText": ""
+					}
+				},
+				{
+					"path": "agreement/privacy-policy",
+					"style": {
+						"navigationBarTitleText": "GIEMS云"
+					}
+				},
+				{
+					"path": "agreement/user-agreement",
+					"style": {
+						"navigationBarTitleText": "国创云充软件许可及用户服务协议"
+					}
+				}
+			]
+		},
+		{
+			"root": "pages-wifi",
+			"pages": [
+				{
+					"path": "index",
+					"style": {
+						"navigationBarTitleText": "WLAN配置"
+					}
+				}
+			]
+		},
+		{
+			"root": "pages/profile",
+			"pages": [
+				{
+					"path": "info",
+					"style": {
+						"navigationBarTitleText": "个人信息"
+					}
+				},
+				{
+					"path": "security",
+					"style": {
+						"navigationBarTitleText": "安全设置"
+					}
+				},
+				{
+					"path": "notifications",
+					"style": {
+						"navigationBarTitleText": "消息通知"
+					}
+				},
+				{
+					"path": "settings",
+					"style": {
+						"navigationBarTitleText": "系统设置"
+					}
+				},
+				{
+					"path": "faq",
+					"style": {
+						"navigationBarTitleText": "意见反馈"
+					}
+				},
+				{
+					"path": "about",
+					"style": {
+						"navigationBarTitleText": "关于我们"
+					}
+				}
+			]
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "GIEMS云",
+		"navigationBarBackgroundColor": "#333",
+		"backgroundColor": "#c4deff",
+		"navigationStyle": "custom",
+		"enablePullDownRefresh": false
+	}
+}
