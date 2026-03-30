@@ -60,6 +60,14 @@
     padding: 4rpx 12rpx;
     border-radius: 8rpx;
 }
+.status-completed.data-v-b17c30b2 {
+    color: #00B42A;
+    background: rgba(0, 180, 42, 0.1);
+}
+.status-in-progress.data-v-b17c30b2 {
+    color: #FFA500;
+    background: rgba(255, 165, 0, 0.1);
+}
 .record-time.data-v-b17c30b2 {
     font-size: 24rpx;
     color: #999;

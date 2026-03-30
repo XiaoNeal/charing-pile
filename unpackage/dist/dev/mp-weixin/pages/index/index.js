@@ -1144,7 +1144,7 @@ var _default = {
           status: 'offline',
           statusText: '离网'
         };
-      } else if (status === 2) {
+      } else if (status === 2 || status === 4) {
         // 忙碌（充电中）
         return {
           status: 'busy',
@@ -1461,14 +1461,6 @@ var render = function () {
   var g0 = _vm.showManualInput
     ? !_vm.isInputValid && _vm.pileNumber.length > 0
     : null
-  if (!_vm._isMounted) {
-    _vm.e0 = function ($event) {
-      _vm.showManualInput = false
-    }
-    _vm.e1 = function ($event) {
-      _vm.showManualInput = false
-    }
-  }
   _vm.$mp.data = Object.assign(
     {},
     {
@@ -1583,11 +1575,12 @@ var _default = {
   onLoad: function onLoad() {
     this.cameraContext = uni.createCameraContext(this);
     this.checkPermissions();
-    this.checkDeviceCapabilities();
+    // this.checkDeviceCapabilities();
   },
   onUnload: function onUnload() {
     this.stopScan();
     this.flashEnabled = false;
+    this.cameraContext = null;
     if (this.navigationTimeout) clearTimeout(this.navigationTimeout);
   },
   methods: {
@@ -1774,31 +1767,27 @@ var _default = {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                if (!(!_this6.isScanning || _this6.navigationLock)) {
-                  _context.next = 2;
-                  break;
-                }
-                return _context.abrupt("return");
-              case 2:
+                console.log(_this6.isScanning, _this6.navigationLock, result, "111--------------");
+                // if (!this.isScanning || this.navigationLock) return;
                 _this6.navigationLock = true;
-                _this6.stopScan();
+                // this.stopScan();
                 console.log('二维码内容:', result);
                 qrId = _this6.extractqrId(result);
                 console.log('提取的充电桩编号:', qrId);
-                _context.prev = 7;
-                _context.next = 10;
+                _context.prev = 5;
+                _context.next = 8;
                 return _this6.verifyQrCodeWithServer(qrId);
-              case 10:
+              case 8:
                 isValid = _context.sent;
                 if (isValid) _this6.handleValidStation(qrId);else {
                   _this6.showFailPopup = true;
                   _this6.navigationLock = false;
                 }
-                _context.next = 19;
+                _context.next = 17;
                 break;
-              case 14:
-                _context.prev = 14;
-                _context.t0 = _context["catch"](7);
+              case 12:
+                _context.prev = 12;
+                _context.t0 = _context["catch"](5);
                 console.error('验证错误:', _context.t0);
                 uni.showToast({
                   title: '网络错误，请重试',
@@ -1806,12 +1795,12 @@ var _default = {
                   duration: 2000
                 });
                 _this6.navigationLock = false;
-              case 19:
+              case 17:
               case "end":
                 return _context.stop();
             }
           }
-        }, _callee, null, [[7, 14]]);
+        }, _callee, null, [[5, 12]]);
       }))();
     },
     extractqrId: function extractqrId(result) {
@@ -2064,25 +2053,30 @@ var _default = {
     // 相机控制
     triggerFocus: function triggerFocus() {
       var _this9 = this;
-      if (!this.isCameraInitialized) return;
+      if (!this.isCameraInitialized || !this.cameraContext) return;
       this.isFocusing = true;
-      if (typeof this.cameraContext.focus === 'function') {
-        var _uni$getSystemInfoSyn = uni.getSystemInfoSync(),
-          windowWidth = _uni$getSystemInfoSyn.windowWidth,
-          windowHeight = _uni$getSystemInfoSyn.windowHeight;
-        this.cameraContext.focus({
-          x: windowWidth / 2 / windowWidth,
-          y: windowHeight / 2 / windowHeight,
-          complete: function complete() {
-            setTimeout(function () {
-              return _this9.isFocusing = false;
-            }, 800);
-          }
-        });
-      } else {
-        setTimeout(function () {
-          return _this9.isFocusing = false;
-        }, 800);
+      try {
+        if (this.cameraContext && typeof this.cameraContext.focus === 'function') {
+          var _uni$getSystemInfoSyn = uni.getSystemInfoSync(),
+            windowWidth = _uni$getSystemInfoSyn.windowWidth,
+            windowHeight = _uni$getSystemInfoSyn.windowHeight;
+          this.cameraContext.focus({
+            x: windowWidth / 2 / windowWidth,
+            y: windowHeight / 2 / windowHeight,
+            complete: function complete() {
+              setTimeout(function () {
+                return _this9.isFocusing = false;
+              }, 800);
+            }
+          });
+        } else {
+          setTimeout(function () {
+            return _this9.isFocusing = false;
+          }, 800);
+        }
+      } catch (error) {
+        console.error('触发对焦失败:', error);
+        this.isFocusing = false;
       }
     },
     // 手电筒控制
@@ -2103,14 +2097,19 @@ var _default = {
     },
     // 手动输入
     switchToManualInput: function switchToManualInput() {
-      var _this11 = this;
       this.stopScan();
       this.pileNumber = '';
       this.isInputValid = false;
       this.showManualInput = true;
-      this.$nextTick(function () {
-        _this11.showManualInput = true;
-      });
+    },
+    // 关闭手动输入
+    closeManualInput: function closeManualInput() {
+      var _this11 = this;
+      this.showManualInput = false;
+      this.navigationLock = false;
+      setTimeout(function () {
+        return _this11.startScan();
+      }, 300);
     },
     // 输入验证
     validateInput: function validateInput() {
@@ -2193,97 +2192,58 @@ var _default = {
     // 从相册选择图片
     chooseImageFromGallery: function chooseImageFromGallery() {
       var _this15 = this;
+      console.log('chooseImageFromGallery');
       if (!this.supportGallery) {
         uni.showToast({
-          title: '当前设备不支持相册选择',
-          icon: 'none',
-          duration: 2000
+          title: '当前设备不支持相册',
+          icon: 'none'
         });
         return;
       }
 
-      // 停止相机扫描
+      // 停止扫描
       this.stopScan();
+      // this.isImageProcessing = true;
 
-      // 选择图片
-      uni.chooseImage({
-        count: 1,
-        sizeType: ['original', 'compressed'],
+      // ==============================================
+      // 官方原生 API：直接打开相册 + 直接识别
+      // 不画 canvas、不装库、不搞像素
+      // ==============================================
+      uni.scanCode({
         sourceType: ['album'],
+        // 仅相册
+        scanType: ['qrCode'],
+        // 只认二维码
         success: function success(res) {
-          var tempFilePath = res.tempFilePaths[0];
-          _this15.isImageProcessing = true;
-
-          // 识别图片中的二维码（增加超时处理）
-          var scanTimeout = setTimeout(function () {
-            _this15.isImageProcessing = false;
+          _this15.isImageProcessing = false;
+          if (res.result) {
+            _this15.handleScanSuccess(res.result, true);
+          } else {
             uni.showToast({
-              title: '识别超时，请重试',
-              icon: 'error',
-              duration: 2000
+              title: '未识别到二维码',
+              icon: 'none'
             });
-          }, 10000); // 10秒超时
-
-          uni.scanCode({
-            img: tempFilePath,
-            success: function success(scanRes) {
-              clearTimeout(scanTimeout);
-              _this15.isImageProcessing = false;
-              if (scanRes.result) {
-                _this15.handleScanSuccess(scanRes.result);
-              } else {
-                uni.showToast({
-                  title: '未识别到二维码',
-                  icon: 'error',
-                  duration: 2000
-                });
-                // 3秒后自动重新开始扫描
-                setTimeout(function () {
-                  return _this15.startScan();
-                }, 3000);
-              }
-            },
-            fail: function fail(err) {
-              clearTimeout(scanTimeout);
-              _this15.isImageProcessing = false;
-              console.error('识别图片中的二维码失败:', err);
-
-              // 更具体的错误提示
-              var errorMsg = '无法识别图片中的二维码';
-              if (err.errMsg.includes('no code')) {
-                errorMsg = '图片中未发现二维码';
-              } else if (err.errMsg.includes('blur')) {
-                errorMsg = '二维码模糊，请选择清晰图片';
-              } else if (err.errMsg.includes('permission')) {
-                errorMsg = '需要相册权限才能识别';
-              }
-              uni.showToast({
-                title: errorMsg,
-                icon: 'none',
-                duration: 2500
-              });
-
-              // 3秒后自动重新开始扫描
-              setTimeout(function () {
-                return _this15.startScan();
-              }, 3000);
-            }
-          });
+            setTimeout(function () {
+              return _this15.startScan();
+            }, 2000);
+          }
         },
         fail: function fail(err) {
-          console.error('选择图片失败:', err);
-          // 不是用户取消操作才显示错误
-          if (!err.errMsg.includes('cancel')) {
-            uni.showToast({
-              title: '选择图片失败，请重试',
-              icon: 'error',
-              duration: 2000
-            });
+          _this15.isImageProcessing = false;
+          // 用户取消选择 → 直接重启扫描
+          if (err.errMsg && err.errMsg.includes('cancel')) {
+            setTimeout(function () {
+              return _this15.startScan();
+            }, 1000);
+            return;
           }
-          // 重新开始扫描
+          uni.showToast({
+            title: '识别失败',
+            icon: 'none'
+          });
           setTimeout(function () {
             return _this15.startScan();
-          }, 1000);
+          }, 2000);
         }
       });
     }
@@ -2428,7 +2388,10 @@ var render = function () {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   var m0 = _vm.formatPhone(_vm.userInfo.mobile_phone)
-  var g0 = _vm.userInfo.balance.toFixed(2)
+  var g0 =
+    _vm.userInfo && _vm.userInfo.balance !== undefined
+      ? _vm.userInfo.balance.toFixed(2)
+      : null
   if (!_vm._isMounted) {
     _vm.e0 = function ($event) {
       _vm.showCustomerServicePopup = false
@@ -2476,7 +2439,7 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(wx, uni) {
+/* WEBPACK VAR INJECTION */(function(uni, wx) {
 
 var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
 Object.defineProperty(exports, "__esModule", {
@@ -2499,8 +2462,8 @@ var _default = {
     return {
       statistics: {
         totalCharged: 0,
-        chargeCount: '--',
-        totalCost: '--'
+        chargeCount: 0,
+        totalCost: 0
       },
       showCustomerServicePopup: false,
       userDataLoaded: false,
@@ -2514,7 +2477,9 @@ var _default = {
       // 导航栏高度相关
       statusBarHeight: 0,
       navBarHeight: 0,
-      contentHeight: 44
+      contentHeight: 44,
+      // 事件处理函数引用
+      fetchUnreadNotificationCountBound: null
     };
   },
   computed: {
@@ -2570,12 +2535,23 @@ var _default = {
     }
   },
   onLoad: function onLoad() {
-    console.log(11111111111111111111111111111111111111111111111111111111111111111);
-    this.loadUserInfo();
-    // 页面加载时预加载微信客服二维码
-    this.fetchWechatQrCode();
-    // 获取未读通知数量
-    this.fetchUnreadNotificationCount();
+    // console.log(111111111111111111111111111111111111111111111111111111111111111112232)
+    // this.loadUserInfo();
+    // // 页面加载时预加载微信客服二维码
+    // this.fetchWechatQrCode();
+    // // 获取未读通知数量
+    // this.fetchUnreadNotificationCount();
+
+    // // 添加应用显示事件监听
+    // this.addAppShowListener();
+
+    // 监听通知已读事件，更新未读通知数量
+  },
+  onUnload: function onUnload() {
+    // 移除事件监听，避免内存泄漏
+    if (this.fetchUnreadNotificationCountBound) {
+      uni.$off('notificationRead', this.fetchUnreadNotificationCountBound);
+    }
   },
   created: function created() {
     // 获取窗口信息 (替代废弃的getSystemInfoSync)
@@ -2596,10 +2572,10 @@ var _default = {
     this.fetchWechatQrCode();
     // 获取未读通知数量
     this.fetchUnreadNotificationCount();
-  },
-  onShow: function onShow() {
-    // 页面显示时重新获取未读通知数量，确保同步
-    this.fetchUnreadNotificationCount();
+
+    // 绑定 this 上下文并添加事件监听
+    this.fetchUnreadNotificationCountBound = this.fetchUnreadNotificationCount.bind(this);
+    uni.$on('notificationRead', this.fetchUnreadNotificationCountBound);
   },
   methods: {
     // 加载用户充电桩信息
@@ -2787,35 +2763,36 @@ var _default = {
             switch (_context.prev = _context.next) {
               case 0:
                 _context.prev = 0;
+                console.log('开始获取未读通知数量，“----------------------------------”');
                 // 从store或本地存储获取用户ID
                 userInfo = _this3.$store.state.userInfo || uni.getStorageSync('userInfo') || {};
-                userId = userInfo.userId || userInfo.id || '811'; // 默认使用811
+                userId = userInfo.userId || userInfo.id; // 默认使用811
                 // 调用API获取用户控制建议列表
-                _context.next = 5;
+                _context.next = 6;
                 return (0, _devices.getUserControlSuggestionsByUserId)(userId);
-              case 5:
+              case 6:
                 response = _context.sent;
-                notifications = response.data || []; // 统计未读通知数量（isRead为false或未定义的通知）
+                notifications = response.data || []; // 统计未读通知数量（isRead为0或未定义的通知）
                 newCount = notifications.filter(function (notification) {
-                  return !notification.isRead || notification.isRead === false;
+                  return notification.isRead !== 1;
                 }).length; // 只有当新获取的数量与当前数量不同时才更新，避免不必要的UI闪烁
                 if (newCount !== _this3.unreadNotificationCount) {
                   _this3.unreadNotificationCount = newCount;
                 }
-                console.log('未读通知数量:', _this3.unreadNotificationCount);
-                _context.next = 15;
+                console.log('未读通知数量:', _this3.unreadNotificationCount, response);
+                _context.next = 16;
                 break;
-              case 12:
-                _context.prev = 12;
+              case 13:
+                _context.prev = 13;
                 _context.t0 = _context["catch"](0);
                 console.error('获取未读通知数量失败:', _context.t0);
                 // 出错时不更新数量，保持当前状态，避免闪烁
-              case 15:
+              case 16:
               case "end":
                 return _context.stop();
             }
           }
-        }, _callee, null, [[0, 12]]);
+        }, _callee, null, [[0, 13]]);
       }))();
     },
     navigateToRecords: function navigateToRecords() {
@@ -2876,7 +2853,7 @@ var _default = {
       var userId = userInfo.userId || userInfo.id || '';
 
       // 如果没有用户ID，使用默认值811
-      var finalUserId = userId || '811';
+      var finalUserId = userId;
 
       // 使用导入的接口函数获取二维码
       (0, _user.getWechatCustomerServiceQrCode)(finalUserId).then(function (res) {
@@ -2899,7 +2876,7 @@ var _default = {
   }
 };
 exports.default = _default;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/wx.js */ 1)["default"], __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"], __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/wx.js */ 1)["default"]))
 
 /***/ }),
 

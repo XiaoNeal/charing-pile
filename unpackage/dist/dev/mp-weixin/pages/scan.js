@@ -107,14 +107,6 @@ var render = function () {
   var g0 = _vm.showManualInput
     ? !_vm.isInputValid && _vm.pileNumber.length > 0
     : null
-  if (!_vm._isMounted) {
-    _vm.e0 = function ($event) {
-      _vm.showManualInput = false
-    }
-    _vm.e1 = function ($event) {
-      _vm.showManualInput = false
-    }
-  }
   _vm.$mp.data = Object.assign(
     {},
     {
@@ -229,11 +221,12 @@ var _default = {
   onLoad: function onLoad() {
     this.cameraContext = uni.createCameraContext(this);
     this.checkPermissions();
-    this.checkDeviceCapabilities();
+    // this.checkDeviceCapabilities();
   },
   onUnload: function onUnload() {
     this.stopScan();
     this.flashEnabled = false;
+    this.cameraContext = null;
     if (this.navigationTimeout) clearTimeout(this.navigationTimeout);
   },
   methods: {
@@ -420,31 +413,27 @@ var _default = {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                if (!(!_this6.isScanning || _this6.navigationLock)) {
-                  _context.next = 2;
-                  break;
-                }
-                return _context.abrupt("return");
-              case 2:
+                console.log(_this6.isScanning, _this6.navigationLock, result, "111--------------");
+                // if (!this.isScanning || this.navigationLock) return;
                 _this6.navigationLock = true;
-                _this6.stopScan();
+                // this.stopScan();
                 console.log('二维码内容:', result);
                 qrId = _this6.extractqrId(result);
                 console.log('提取的充电桩编号:', qrId);
-                _context.prev = 7;
-                _context.next = 10;
+                _context.prev = 5;
+                _context.next = 8;
                 return _this6.verifyQrCodeWithServer(qrId);
-              case 10:
+              case 8:
                 isValid = _context.sent;
                 if (isValid) _this6.handleValidStation(qrId);else {
                   _this6.showFailPopup = true;
                   _this6.navigationLock = false;
                 }
-                _context.next = 19;
+                _context.next = 17;
                 break;
-              case 14:
-                _context.prev = 14;
-                _context.t0 = _context["catch"](7);
+              case 12:
+                _context.prev = 12;
+                _context.t0 = _context["catch"](5);
                 console.error('验证错误:', _context.t0);
                 uni.showToast({
                   title: '网络错误，请重试',
@@ -452,12 +441,12 @@ var _default = {
                   duration: 2000
                 });
                 _this6.navigationLock = false;
-              case 19:
+              case 17:
               case "end":
                 return _context.stop();
             }
           }
-        }, _callee, null, [[7, 14]]);
+        }, _callee, null, [[5, 12]]);
       }))();
     },
     extractqrId: function extractqrId(result) {
@@ -710,25 +699,30 @@ var _default = {
     // 相机控制
     triggerFocus: function triggerFocus() {
       var _this9 = this;
-      if (!this.isCameraInitialized) return;
+      if (!this.isCameraInitialized || !this.cameraContext) return;
       this.isFocusing = true;
-      if (typeof this.cameraContext.focus === 'function') {
-        var _uni$getSystemInfoSyn = uni.getSystemInfoSync(),
-          windowWidth = _uni$getSystemInfoSyn.windowWidth,
-          windowHeight = _uni$getSystemInfoSyn.windowHeight;
-        this.cameraContext.focus({
-          x: windowWidth / 2 / windowWidth,
-          y: windowHeight / 2 / windowHeight,
-          complete: function complete() {
-            setTimeout(function () {
-              return _this9.isFocusing = false;
-            }, 800);
-          }
-        });
-      } else {
-        setTimeout(function () {
-          return _this9.isFocusing = false;
-        }, 800);
+      try {
+        if (this.cameraContext && typeof this.cameraContext.focus === 'function') {
+          var _uni$getSystemInfoSyn = uni.getSystemInfoSync(),
+            windowWidth = _uni$getSystemInfoSyn.windowWidth,
+            windowHeight = _uni$getSystemInfoSyn.windowHeight;
+          this.cameraContext.focus({
+            x: windowWidth / 2 / windowWidth,
+            y: windowHeight / 2 / windowHeight,
+            complete: function complete() {
+              setTimeout(function () {
+                return _this9.isFocusing = false;
+              }, 800);
+            }
+          });
+        } else {
+          setTimeout(function () {
+            return _this9.isFocusing = false;
+          }, 800);
+        }
+      } catch (error) {
+        console.error('触发对焦失败:', error);
+        this.isFocusing = false;
       }
     },
     // 手电筒控制
@@ -749,14 +743,19 @@ var _default = {
     },
     // 手动输入
     switchToManualInput: function switchToManualInput() {
-      var _this11 = this;
       this.stopScan();
       this.pileNumber = '';
       this.isInputValid = false;
       this.showManualInput = true;
-      this.$nextTick(function () {
-        _this11.showManualInput = true;
-      });
+    },
+    // 关闭手动输入
+    closeManualInput: function closeManualInput() {
+      var _this11 = this;
+      this.showManualInput = false;
+      this.navigationLock = false;
+      setTimeout(function () {
+        return _this11.startScan();
+      }, 300);
     },
     // 输入验证
     validateInput: function validateInput() {
@@ -839,97 +838,58 @@ var _default = {
     // 从相册选择图片
     chooseImageFromGallery: function chooseImageFromGallery() {
       var _this15 = this;
+      console.log('chooseImageFromGallery');
       if (!this.supportGallery) {
         uni.showToast({
-          title: '当前设备不支持相册选择',
-          icon: 'none',
-          duration: 2000
+          title: '当前设备不支持相册',
+          icon: 'none'
         });
         return;
       }
 
-      // 停止相机扫描
+      // 停止扫描
       this.stopScan();
+      // this.isImageProcessing = true;
 
-      // 选择图片
-      uni.chooseImage({
-        count: 1,
-        sizeType: ['original', 'compressed'],
+      // ==============================================
+      // 官方原生 API：直接打开相册 + 直接识别
+      // 不画 canvas、不装库、不搞像素
+      // ==============================================
+      uni.scanCode({
         sourceType: ['album'],
+        // 仅相册
+        scanType: ['qrCode'],
+        // 只认二维码
         success: function success(res) {
-          var tempFilePath = res.tempFilePaths[0];
-          _this15.isImageProcessing = true;
-
-          // 识别图片中的二维码（增加超时处理）
-          var scanTimeout = setTimeout(function () {
-            _this15.isImageProcessing = false;
+          _this15.isImageProcessing = false;
+          if (res.result) {
+            _this15.handleScanSuccess(res.result, true);
+          } else {
             uni.showToast({
-              title: '识别超时，请重试',
-              icon: 'error',
-              duration: 2000
+              title: '未识别到二维码',
+              icon: 'none'
             });
-          }, 10000); // 10秒超时
-
-          uni.scanCode({
-            img: tempFilePath,
-            success: function success(scanRes) {
-              clearTimeout(scanTimeout);
-              _this15.isImageProcessing = false;
-              if (scanRes.result) {
-                _this15.handleScanSuccess(scanRes.result);
-              } else {
-                uni.showToast({
-                  title: '未识别到二维码',
-                  icon: 'error',
-                  duration: 2000
-                });
-                // 3秒后自动重新开始扫描
-                setTimeout(function () {
-                  return _this15.startScan();
-                }, 3000);
-              }
-            },
-            fail: function fail(err) {
-              clearTimeout(scanTimeout);
-              _this15.isImageProcessing = false;
-              console.error('识别图片中的二维码失败:', err);
-
-              // 更具体的错误提示
-              var errorMsg = '无法识别图片中的二维码';
-              if (err.errMsg.includes('no code')) {
-                errorMsg = '图片中未发现二维码';
-              } else if (err.errMsg.includes('blur')) {
-                errorMsg = '二维码模糊，请选择清晰图片';
-              } else if (err.errMsg.includes('permission')) {
-                errorMsg = '需要相册权限才能识别';
-              }
-              uni.showToast({
-                title: errorMsg,
-                icon: 'none',
-                duration: 2500
-              });
-
-              // 3秒后自动重新开始扫描
-              setTimeout(function () {
-                return _this15.startScan();
-              }, 3000);
-            }
-          });
+            setTimeout(function () {
+              return _this15.startScan();
+            }, 2000);
+          }
         },
         fail: function fail(err) {
-          console.error('选择图片失败:', err);
-          // 不是用户取消操作才显示错误
-          if (!err.errMsg.includes('cancel')) {
-            uni.showToast({
-              title: '选择图片失败，请重试',
-              icon: 'error',
-              duration: 2000
-            });
+          _this15.isImageProcessing = false;
+          // 用户取消选择 → 直接重启扫描
+          if (err.errMsg && err.errMsg.includes('cancel')) {
+            setTimeout(function () {
+              return _this15.startScan();
+            }, 1000);
+            return;
           }
-          // 重新开始扫描
+          uni.showToast({
+            title: '识别失败',
+            icon: 'none'
+          });
           setTimeout(function () {
             return _this15.startScan();
-          }, 1000);
+          }, 2000);
         }
       });
     }

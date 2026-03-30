@@ -59,7 +59,7 @@
         </view>
 
         <!-- 相册选择按钮 -->
-        <view class="action-btn" @click="chooseImageFromGallery" :class="{ 'disabled': !supportGallery }">
+        <view class="action-btn" @click="chooseImageFromGallery" >
           <view class="btn-icon">
             <uni-icons type="image" size="28"></uni-icons>
           </view>
@@ -89,7 +89,8 @@
           <uni-icons type="error" size="40" color="#f56c6c"></uni-icons>
         </view>
         <view class="fail-message">
-          {{ errorType === 'occupied' ? '该充电桩正在使用中，请确认充电已完成、拔下枪头后重试' : (errorType === 'fault' ? '该充电桩目前处于异常状态，请选择其他充电桩' : '不是有效的充电桩编号') }}<br>
+          {{ errorType === 'occupied' ? '该充电桩正在使用中，请确认充电已完成、拔下枪头后重试' : (errorType === 'fault' ? '该充电桩目前处于异常状态，请选择其他充电桩'
+            : '不是有效的充电桩编号') }}<br>
         </view>
         <view class="fail-buttons">
           <button class="fail-btn retry" @click="handleRetry">重新扫码</button>
@@ -105,7 +106,7 @@
       <view class="input-modal">
         <view class="input-header">
           <text>输入充电桩编号</text>
-          <view class="input-close" @click="showManualInput = false">
+          <view class="input-close" @click="closeManualInput">
             <uni-icons type="close" size="20" color="#999"></uni-icons>
           </view>
         </view>
@@ -120,7 +121,7 @@
         </view>
 
         <view class="input-actions">
-          <button class="input-cancel" @click="showManualInput = false">取消</button>
+          <button class="input-cancel" @click="closeManualInput">取消</button>
           <button class="input-confirm" @click="confirmManualInput" :disabled="!isInputValid || navigationLock">
             确认
           </button>
@@ -136,6 +137,8 @@
       </view>
     </view>
   </view>
+
+ 
 </template>
 
 <script>
@@ -205,12 +208,13 @@ export default {
   onLoad() {
     this.cameraContext = uni.createCameraContext(this);
     this.checkPermissions();
-    this.checkDeviceCapabilities();
+    // this.checkDeviceCapabilities();
   },
 
   onUnload() {
     this.stopScan();
     this.flashEnabled = false;
+    this.cameraContext = null;
     if (this.navigationTimeout) clearTimeout(this.navigationTimeout);
   },
 
@@ -232,7 +236,7 @@ export default {
       } catch (error) {
         console.error('返回操作异常:', error);
         // 异常时跳转到首页
-         uni.redirectTo({
+        uni.redirectTo({
           url: '/pages/index/index'
         });
       }
@@ -405,9 +409,11 @@ export default {
 
     // 扫码业务逻辑
     async handleScanSuccess(result) {
-      if (!this.isScanning || this.navigationLock) return;
+
+      console.log(this.isScanning, this.navigationLock, result, "111--------------")
+      // if (!this.isScanning || this.navigationLock) return;
       this.navigationLock = true;
-      this.stopScan();
+      // this.stopScan();
       console.log('二维码内容:', result)
 
 
@@ -660,20 +666,25 @@ export default {
 
     // 相机控制
     triggerFocus() {
-      if (!this.isCameraInitialized) return;
+      if (!this.isCameraInitialized || !this.cameraContext) return;
       this.isFocusing = true;
 
-      if (typeof this.cameraContext.focus === 'function') {
-        const { windowWidth, windowHeight } = uni.getSystemInfoSync();
-        this.cameraContext.focus({
-          x: windowWidth / 2 / windowWidth,
-          y: windowHeight / 2 / windowHeight,
-          complete: () => {
-            setTimeout(() => this.isFocusing = false, 800);
-          }
-        });
-      } else {
-        setTimeout(() => this.isFocusing = false, 800);
+      try {
+        if (this.cameraContext && typeof this.cameraContext.focus === 'function') {
+          const { windowWidth, windowHeight } = uni.getSystemInfoSync();
+          this.cameraContext.focus({
+            x: windowWidth / 2 / windowWidth,
+            y: windowHeight / 2 / windowHeight,
+            complete: () => {
+              setTimeout(() => this.isFocusing = false, 800);
+            }
+          });
+        } else {
+          setTimeout(() => this.isFocusing = false, 800);
+        }
+      } catch (error) {
+        console.error('触发对焦失败:', error);
+        this.isFocusing = false;
       }
     },
 
@@ -697,9 +708,13 @@ export default {
       this.pileNumber = '';
       this.isInputValid = false;
       this.showManualInput = true;
-      this.$nextTick(() => {
-        this.showManualInput = true;
-      });
+    },
+
+    // 关闭手动输入
+    closeManualInput() {
+      this.showManualInput = false;
+      this.navigationLock = false;
+      setTimeout(() => this.startScan(), 300);
     },
 
     // 输入验证
@@ -753,93 +768,44 @@ export default {
 
     // 从相册选择图片
     chooseImageFromGallery() {
+      console.log('chooseImageFromGallery')
       if (!this.supportGallery) {
         uni.showToast({
-          title: '当前设备不支持相册选择',
-          icon: 'none',
-          duration: 2000
+          title: '当前设备不支持相册',
+          icon: 'none'
         });
         return;
       }
 
-      // 停止相机扫描
+      // 停止扫描
       this.stopScan();
+      // this.isImageProcessing = true;
 
-      // 选择图片
-      uni.chooseImage({
-        count: 1,
-        sizeType: ['original', 'compressed'],
-        sourceType: ['album'],
+      // ==============================================
+      // 官方原生 API：直接打开相册 + 直接识别
+      // 不画 canvas、不装库、不搞像素
+      // ==============================================
+      uni.scanCode({
+        sourceType: ['album'],  // 仅相册
+        scanType: ['qrCode'],   // 只认二维码
         success: (res) => {
-          const tempFilePath = res.tempFilePaths[0];
-          this.isImageProcessing = true;
-
-          // 识别图片中的二维码（增加超时处理）
-          const scanTimeout = setTimeout(() => {
-            this.isImageProcessing = false;
-            uni.showToast({
-              title: '识别超时，请重试',
-              icon: 'error',
-              duration: 2000
-            });
-          }, 10000); // 10秒超时
-
-          uni.scanCode({
-            img: tempFilePath,
-            success: (scanRes) => {
-              clearTimeout(scanTimeout);
-              this.isImageProcessing = false;
-
-              if (scanRes.result) {
-                this.handleScanSuccess(scanRes.result);
-              } else {
-                uni.showToast({
-                  title: '未识别到二维码',
-                  icon: 'error',
-                  duration: 2000
-                });
-                // 3秒后自动重新开始扫描
-                setTimeout(() => this.startScan(), 3000);
-              }
-            },
-            fail: (err) => {
-              clearTimeout(scanTimeout);
-              this.isImageProcessing = false;
-              console.error('识别图片中的二维码失败:', err);
-
-              // 更具体的错误提示
-              let errorMsg = '无法识别图片中的二维码';
-              if (err.errMsg.includes('no code')) {
-                errorMsg = '图片中未发现二维码';
-              } else if (err.errMsg.includes('blur')) {
-                errorMsg = '二维码模糊，请选择清晰图片';
-              } else if (err.errMsg.includes('permission')) {
-                errorMsg = '需要相册权限才能识别';
-              }
-
-              uni.showToast({
-                title: errorMsg,
-                icon: 'none',
-                duration: 2500
-              });
-
-              // 3秒后自动重新开始扫描
-              setTimeout(() => this.startScan(), 3000);
-            }
-          });
+          this.isImageProcessing = false;
+          if (res.result) {
+            this.handleScanSuccess(res.result, true);
+          } else {
+            uni.showToast({ title: '未识别到二维码', icon: 'none' });
+            setTimeout(() => this.startScan(), 2000);
+          }
         },
         fail: (err) => {
-          console.error('选择图片失败:', err);
-          // 不是用户取消操作才显示错误
-          if (!err.errMsg.includes('cancel')) {
-            uni.showToast({
-              title: '选择图片失败，请重试',
-              icon: 'error',
-              duration: 2000
-            });
+          this.isImageProcessing = false;
+          // 用户取消选择 → 直接重启扫描
+          if (err.errMsg && err.errMsg.includes('cancel')) {
+            setTimeout(() => this.startScan(), 1000);
+            return;
           }
-          // 重新开始扫描
-          setTimeout(() => this.startScan(), 1000);
+          uni.showToast({ title: '识别失败', icon: 'none' });
+          setTimeout(() => this.startScan(), 2000);
         }
       });
     }

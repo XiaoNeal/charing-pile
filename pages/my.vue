@@ -2,18 +2,18 @@
   <view class="container">
     <!-- 自定义导航栏 -->
     <view class="custom-nav-bar" :style="{ 'height': navBarHeight + 'px' }">
-        <!-- 状态栏占位 -->
-        <view :style="{ 'height': statusBarHeight + 'px' }"></view>
-        <view class="nav-content" :style="{ 'height': contentHeight + 'px' }">
-            <!-- 占位元素，用于平衡左侧 -->
-            <view class="placeholder"></view>
-            <!-- 标题 -->
-            <view class="title">
-                我的
-            </view>
-            <!-- 右侧占位 -->
-            <view class="placeholder"></view>
+      <!-- 状态栏占位 -->
+      <view :style="{ 'height': statusBarHeight + 'px' }"></view>
+      <view class="nav-content" :style="{ 'height': contentHeight + 'px' }">
+        <!-- 占位元素，用于平衡左侧 -->
+        <view class="placeholder"></view>
+        <!-- 标题 -->
+        <view class="title">
+          我的
         </view>
+        <!-- 右侧占位 -->
+        <view class="placeholder"></view>
+      </view>
     </view>
 
     <view class="content">
@@ -34,7 +34,8 @@
             </view>
             <view class="balance-section">
               <view class="balance">
-                <image class="coin-icon" src="/static/coin.svg" mode="aspectFit"></image>{{ userInfo.balance.toFixed(2)
+                <image class="coin-icon" src="/static/coin.svg" mode="aspectFit"></image>{{ userInfo && userInfo.balance
+                  !== undefined ? userInfo.balance.toFixed(2) : '0.00'
                 }}
               </view>
               <button class="recharge-btn" @click="navigateToRecharge">去充值</button>
@@ -100,7 +101,8 @@
         <!-- 运维管理功能 - 仅管理员可见 -->
         <view class="function-item" @click="navigateToOperationManagement" v-if="isAdmin">
           <view class="item-left">
-            <image src="/static/icon-settings.svg" mode="aspectFit" style="width: 22px; height: 22px;" class="function-icon">
+            <image src="/static/icon-settings.svg" mode="aspectFit" style="width: 22px; height: 22px;"
+              class="function-icon">
             </image>
             <text class="item-text">运维管理</text>
           </view>
@@ -119,14 +121,14 @@
           </view>
         </view>
 
-         <view class="function-item" @click="navigateToV2GService" v-if="isAdmin">
+        <view class="function-item" @click="navigateToV2GService" v-if="isAdmin">
           <view class="item-left">
-            <image src="/static/v2g.svg" mode="aspectFit" style="width: 22px; height: 22px;"
-              class="function-icon"></image>
+            <image src="/static/v2g.svg" mode="aspectFit" style="width: 22px; height: 22px;" class="function-icon">
+            </image>
             <text class="item-text">V2G服务</text>
           </view>
           <uni-icons type="right" size="16" color="#999"></uni-icons>
-        </view>   
+        </view>
 
         <view class="function-item" @click="navigateToSettings">
           <view class="item-left">
@@ -168,8 +170,8 @@ export default {
     return {
       statistics: {
         totalCharged: 0,
-        chargeCount: '--',
-        totalCost: '--'
+        chargeCount: 0,
+        totalCost: 0
       },
       showCustomerServicePopup: false,
       userDataLoaded: false, // 添加加载状态变量
@@ -179,7 +181,9 @@ export default {
       // 导航栏高度相关
       statusBarHeight: 0,
       navBarHeight: 0,
-      contentHeight: 44
+      contentHeight: 44,
+      // 事件处理函数引用
+      fetchUnreadNotificationCountBound: null
     };
   },
   computed: {
@@ -235,15 +239,28 @@ export default {
     }
   },
   onLoad() {
-    console.log(11111111111111111111111111111111111111111111111111111111111111111)
-    this.loadUserInfo();
-    // 页面加载时预加载微信客服二维码
-    this.fetchWechatQrCode();
-    // 获取未读通知数量
-    this.fetchUnreadNotificationCount();
+    // console.log(111111111111111111111111111111111111111111111111111111111111111112232)
+    // this.loadUserInfo();
+    // // 页面加载时预加载微信客服二维码
+    // this.fetchWechatQrCode();
+    // // 获取未读通知数量
+    // this.fetchUnreadNotificationCount();
+
+    // // 添加应用显示事件监听
+    // this.addAppShowListener();
+
+    // 监听通知已读事件，更新未读通知数量
+    
   },
 
-  created(){
+  onUnload() {
+    // 移除事件监听，避免内存泄漏
+    if (this.fetchUnreadNotificationCountBound) {
+      uni.$off('notificationRead', this.fetchUnreadNotificationCountBound);
+    }
+  },
+
+  created() {
     // 获取窗口信息 (替代废弃的getSystemInfoSync)
     try {
       // 优先使用新API
@@ -257,18 +274,20 @@ export default {
 
     // 计算导航栏总高度 (状态栏高度 + 内容区域高度)
     this.navBarHeight = this.statusBarHeight + this.contentHeight;
-    
+
     this.loadUserInfo();
     // 页面加载时预加载微信客服二维码
     this.fetchWechatQrCode();
     // 获取未读通知数量
     this.fetchUnreadNotificationCount();
+    
+    // 绑定 this 上下文并添加事件监听
+    this.fetchUnreadNotificationCountBound = this.fetchUnreadNotificationCount.bind(this);
+    uni.$on('notificationRead', this.fetchUnreadNotificationCountBound);
   },
-  onShow() {
-    // 页面显示时重新获取未读通知数量，确保同步
-    this.fetchUnreadNotificationCount();
-  },
+ 
   methods: {
+
     // 加载用户充电桩信息
     loadPileInfoByUserId(userId) {
       return new Promise((resolve, reject) => {
@@ -452,17 +471,19 @@ export default {
     // 获取未读通知数量
     async fetchUnreadNotificationCount() {
       try {
+
+        console.log('开始获取未读通知数量，“----------------------------------”');
         // 从store或本地存储获取用户ID
         const userInfo = this.$store.state.userInfo || uni.getStorageSync('userInfo') || {};
-        const userId = userInfo.userId || userInfo.id || '811'; // 默认使用811
+        const userId = userInfo.userId || userInfo.id; // 默认使用811
 
         // 调用API获取用户控制建议列表
         const response = await getUserControlSuggestionsByUserId(userId);
         const notifications = response.data || [];
 
-        // 统计未读通知数量（isRead为false或未定义的通知）
+        // 统计未读通知数量（isRead为0或未定义的通知）
         const newCount = notifications.filter(notification =>
-          !notification.isRead || notification.isRead === false
+          notification.isRead !== 1
         ).length;
 
         // 只有当新获取的数量与当前数量不同时才更新，避免不必要的UI闪烁
@@ -470,7 +491,7 @@ export default {
           this.unreadNotificationCount = newCount;
         }
 
-        console.log('未读通知数量:', this.unreadNotificationCount);
+        console.log('未读通知数量:', this.unreadNotificationCount,response);
       } catch (error) {
         console.error('获取未读通知数量失败:', error);
         // 出错时不更新数量，保持当前状态，避免闪烁
@@ -519,7 +540,7 @@ export default {
         url: '/charging/vehicles'
       });
     },
-    
+
     // 跳转到运维管理页面
     navigateToOperationManagement() {
       // 跳转到运维管理页面
@@ -542,7 +563,7 @@ export default {
       const userId = userInfo.userId || userInfo.id || '';
 
       // 如果没有用户ID，使用默认值811
-      const finalUserId = userId || '811';
+      const finalUserId = userId;
 
       // 使用导入的接口函数获取二维码
       getWechatCustomerServiceQrCode(finalUserId)
@@ -578,50 +599,51 @@ export default {
   flex-direction: column;
   min-height: 100vh;
   background: linear-gradient(to bottom, #c4deff, #ffffff);
-  padding-bottom: 120rpx; /* 适配底部导航栏高度 */
+  padding-bottom: 120rpx;
+  /* 适配底部导航栏高度 */
   box-sizing: border-box;
   overflow: hidden;
 }
 
 /* 自定义导航栏样式 */
 .custom-nav-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 999;
-    background: linear-gradient(to bottom, #c4deff, #c4deff);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background: linear-gradient(to bottom, #c4deff, #c4deff);
 }
 
 .nav-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 15px;
-    box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  box-sizing: border-box;
 }
 
 .placeholder {
-    width: 44px;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  width: 44px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .title {
-    flex: 1;
-    text-align: center;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    padding: 0 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #333;
-    font-size: 18px;
-    font-weight: bold;
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  font-size: 18px;
+  font-weight: bold;
 }
 
 .content {

@@ -970,8 +970,8 @@ export default {
             }
 
             // 跳转到扫码充电页面
-            uni.navigateTo({
-                url: `/pages/scan?id=${this.pileInfo.id}&name=${encodeURIComponent(this.pileInfo.name)}&qrId=${this.pileInfo.qrId}&deviceId=${this.pileInfo.deviceId}`
+            uni.redirectTo({
+                url: `/pages/scan`
             });
         },
 

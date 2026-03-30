@@ -201,15 +201,11 @@ var _default = {
       qrId: '',
       connectorStatus: 0,
       workStatus: 0,
-      userInfo: {},
       pileInfo: null,
       priceInfo: {
         currentPrice: 0.965,
         timeRange: '9:00-14:00'
-      },
-      estimatedProfit: 0,
-      estimatedDuration: 60,
-      estimatedElectricity: 10
+      }
     };
   },
   onLoad: function onLoad(options) {
@@ -226,7 +222,6 @@ var _default = {
         if (this.$store && this.$store.state.scannedPileInfo) {
           this.pileInfo = this.$store.state.scannedPileInfo;
           this.updatePriceInfo();
-          this.updateEstimatedValues();
         }
       } catch (error) {
         console.error('加载扫码信息失败:', error);
@@ -270,20 +265,6 @@ var _default = {
         }
       }
     },
-    calculateEstimatedProfit: function calculateEstimatedProfit() {
-      // 根据电价计算预计收益
-      this.estimatedProfit = (this.priceInfo.currentPrice * this.estimatedElectricity).toFixed(1);
-    },
-    updateEstimatedValues: function updateEstimatedValues() {
-      // 根据充电桩信息更新预计值
-      if (this.pileInfo && this.pileInfo.chargingPile) {
-        // 假设充电桩功率为15kW，计算60分钟的放电电量
-        var power = 15; // kW
-        this.estimatedDuration = 60; // 分钟
-        this.estimatedElectricity = (power * this.estimatedDuration / 60).toFixed(1); // 度
-        this.calculateEstimatedProfit();
-      }
-    },
     initPileData: function initPileData() {
       var _this = this;
       return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee() {
@@ -293,35 +274,38 @@ var _default = {
             switch (_context.prev = _context.next) {
               case 0:
                 _context.prev = 0;
-                userInfo = _this.$store.state.userInfo || uni.getStorageSync('userInfo') || {};
-                _this.userInfo = userInfo;
+                userInfo = _this.$store.state.userInfo || uni.getStorageSync('userInfo') || {}; // this.userInfo = userInfo;
                 if (!_this.qrId) {
-                  _context.next = 8;
+                  _context.next = 7;
                   break;
                 }
-                _context.next = 6;
-                return (0, _devices.getPileInfoByQrId)(_this.qrId, userInfo.userId);
-              case 6:
+                _context.next = 5;
+                return (0, _devices.getPileInfoByQrId)(_this.qrId, userInfo.userId, 1);
+              case 5:
                 pileInfoRes = _context.sent;
+                // 1 表示放电模式
                 if (pileInfoRes && pileInfoRes.status === 200 && pileInfoRes.data) {
+                  // 存储充电桩信息
+                  _this.pileInfo = pileInfoRes.data;
+                  _this.updatePriceInfo();
                   pileNo = ((_pileInfoRes$data$cha = pileInfoRes.data.chargingPile) === null || _pileInfoRes$data$cha === void 0 ? void 0 : _pileInfoRes$data$cha.pileNo) || pileInfoRes.data.pileNo || '';
                   if (pileNo) {
                     _this.fetchEnergyData(pileNo);
                   }
                 }
-              case 8:
-                _context.next = 13;
+              case 7:
+                _context.next = 12;
                 break;
-              case 10:
-                _context.prev = 10;
+              case 9:
+                _context.prev = 9;
                 _context.t0 = _context["catch"](0);
                 console.error('初始化充电桩数据失败:', _context.t0);
-              case 13:
+              case 12:
               case "end":
                 return _context.stop();
             }
           }
-        }, _callee, null, [[0, 10]]);
+        }, _callee, null, [[0, 9]]);
       }))();
     },
     fetchEnergyData: function fetchEnergyData(pileNo) {
@@ -385,6 +369,8 @@ var _default = {
       this.minBattery = e.detail.value;
     },
     startV2G: function startV2G() {
+      var _this$pileInfo, _this$pileInfo$chargi, _this$pileInfo2, _this$pileInfo3;
+      console.log(this.pileInfo, "-------123this.pileInfo");
       if (this.connectorStatus !== 2) {
         uni.showToast({
           title: '车未连接，请检查充电枪连接',
@@ -404,13 +390,33 @@ var _default = {
       uni.showLoading({
         title: '启动中...'
       });
+
+      // 从pileInfo中获取充电桩信息，如果没有则使用默认值
+      var pileNo = ((_this$pileInfo = this.pileInfo) === null || _this$pileInfo === void 0 ? void 0 : (_this$pileInfo$chargi = _this$pileInfo.chargingPile) === null || _this$pileInfo$chargi === void 0 ? void 0 : _this$pileInfo$chargi.pileNo) || '';
+      var idCode = ((_this$pileInfo2 = this.pileInfo) === null || _this$pileInfo2 === void 0 ? void 0 : _this$pileInfo2.chargingPile.barCode) || '';
+      var address = ((_this$pileInfo3 = this.pileInfo) === null || _this$pileInfo3 === void 0 ? void 0 : _this$pileInfo3.chargingPile.address) || '';
+      console.log(idCode, "-------123idCode");
+      console.log(address, "-------123address");
+
+      // 检查是否获取到了必要的信息
+      if (!idCode || !address) {
+        uni.hideLoading();
+        uni.showToast({
+          title: '获取充电桩信息失败，请重试',
+          icon: 'none',
+          duration: 2000
+        });
+        return;
+      }
       var payload = {
         "apiSufix": "pileControlv2",
-        "idCode": "02 00 02 05 00 08 02 07 02 00 00 00 00 00 00",
-        "address": "01",
+        "idCode": idCode,
+        "address": address,
         "start_v2g": "1",
-        "userId": this.userInfo.userId || 1948
+        "userId": this.userInfo.userId || '',
+        "pileNo": pileNo // 添加充电桩编号
       };
+
       uni.request({
         url: 'https://iems.neiic.com/chargePile/quick/quickControl',
         method: 'POST',

@@ -1050,8 +1050,8 @@ var _default = {
       }
 
       // 跳转到扫码充电页面
-      uni.navigateTo({
-        url: "/pages/scan?id=".concat(this.pileInfo.id, "&name=").concat(encodeURIComponent(this.pileInfo.name), "&qrId=").concat(this.pileInfo.qrId, "&deviceId=").concat(this.pileInfo.deviceId)
+      uni.redirectTo({
+        url: "/pages/scan"
       });
     },
     // 停止充电

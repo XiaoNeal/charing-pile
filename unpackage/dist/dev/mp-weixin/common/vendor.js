@@ -837,7 +837,7 @@ function populateParameters(result) {
   var parameters = {
     appId: "__UNI__37AB899",
     appName: "国创云充",
-    appVersion: "2.3.3",
+    appVersion: "2.3.6",
     appVersionCode: "1",
     appLanguage: getAppLanguage(hostLanguage),
     uniCompileVersion: "4.76",
@@ -938,7 +938,7 @@ var getAppBaseInfo = {
     result = sortObject(Object.assign(result, {
       appId: "__UNI__37AB899",
       appName: "国创云充",
-      appVersion: "2.3.3",
+      appVersion: "2.3.6",
       appVersionCode: "1",
       appLanguage: getAppLanguage(hostLanguage),
       hostVersion: version,
@@ -16946,13 +16946,17 @@ var getAllPileInfo = function getAllPileInfo() {
   var pileInfo = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
   var chargeType = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
   var url = "/chargePile/piles/GetAllPileInfo";
+  var params = [];
   if (pileInfo) {
-    url += "?pileInfo=".concat(pileInfo);
-    if (chargeType === 1) {
-      url += "&chargeType=1";
-    }
-  } else if (chargeType === 1) {
-    url += "?chargeType=1";
+    params.push("pileInfo=".concat(pileInfo));
+  }
+  if (chargeType === 1) {
+    params.push("chargeType=1");
+  }
+  // 添加 areaId 参数
+  params.push("areaId=387");
+  if (params.length > 0) {
+    url += "?".concat(params.join('&'));
   }
   return _request.default.get(url);
 };
@@ -16964,7 +16968,7 @@ var getAllPileInfo = function getAllPileInfo() {
  */
 exports.getAllPileInfo = getAllPileInfo;
 var getPileInfoByUserId = function getPileInfoByUserId(userId) {
-  return _request.default.get("/chargePile/piles/GetPileInfoByUserId?userId=".concat(userId));
+  return _request.default.get("/chargePile/piles/GetPileInfoByUserId?userId=".concat(userId, "&areaId=387"));
 };
 exports.getPileInfoByUserId = getPileInfoByUserId;
 
@@ -17007,7 +17011,9 @@ var buildURL = function buildURL(url, params) {
 
 // 判断是否可重试的错误
 var isRetryableError = function isRetryableError(errMsg) {
-  var retryableErrors = ['CONNECTION_RESET', 'CONNECTION_REFUSED', 'CONNECTION_TIMED_OUT', 'NETWORK_ERROR', 'TIMEOUT'];
+  var retryableErrors = ['CONNECTION_RESET', 'CONNECTION_REFUSED', 'CONNECTION_TIMED_OUT', 'NETWORK_ERROR', 'TIMEOUT', 'canceled' // 添加canceled错误，允许重试
+  ];
+
   return retryableErrors.some(function (error) {
     return errMsg.includes(error);
   });

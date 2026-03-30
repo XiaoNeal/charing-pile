@@ -230,9 +230,9 @@ var _default = {
   },
 
   methods: {
-    navigateBack: function navigateBack() {
-      uni.navigateBack();
-    },
+    // navigateBack() {
+    //     uni.navigateBack();
+    // },
     markAsRead: function markAsRead(index) {
       if (!this.notifications[index].isRead) {
         this.notifications[index].isRead = true;
@@ -299,20 +299,22 @@ var _default = {
                 return (0, _devices.updateIsReadByUserControlSuggestionId)(id, isRead ? 1 : 0);
               case 3:
                 response = _context.sent;
+                // 触发事件通知 my.vue 页面更新未读通知数量
+                uni.$emit('notificationRead');
                 console.log("\u66F4\u65B0\u901A\u77E5ID: ".concat(id, " \u72B6\u6001\u4E3A: ").concat(isRead ? '已读' : '未读'), response);
-                _context.next = 10;
+                _context.next = 11;
                 break;
-              case 7:
-                _context.prev = 7;
+              case 8:
+                _context.prev = 8;
                 _context.t0 = _context["catch"](0);
                 console.error('更新通知状态失败:', _context.t0);
                 // 失败时可以选择回滚UI状态，或者保持UI状态并提示用户
-              case 10:
+              case 11:
               case "end":
                 return _context.stop();
             }
           }
-        }, _callee, null, [[0, 7]]);
+        }, _callee, null, [[0, 8]]);
       }))();
     },
     // 实际项目中应该调用后端API

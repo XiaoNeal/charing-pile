@@ -567,7 +567,7 @@ export default {
             if (status === 0) {
                 // 离网
                 return { status: 'offline', statusText: '离网' };
-            } else if (status === 2) {
+            } else if (status === 2 || status === 4) {
                 // 忙碌（充电中）
                 return { status: 'busy', statusText: '忙碌' };
             } else if (status === 1) {

@@ -199,14 +199,21 @@ export const getUserIsAgreeControl = (userId) => {
  */
 export const getAllPileInfo = (pileInfo = '', chargeType = 0) => {
     let url = `/chargePile/piles/GetAllPileInfo`;
+    const params = [];
+    
     if (pileInfo) {
-        url += `?pileInfo=${pileInfo}`;
-        if (chargeType === 1) {
-            url += `&chargeType=1`;
-        }
-    } else if (chargeType === 1) {
-        url += `?chargeType=1`;
+        params.push(`pileInfo=${pileInfo}`);
     }
+    if (chargeType === 1) {
+        params.push(`chargeType=1`);
+    }
+    // 添加 areaId 参数
+    params.push(`areaId=387`);
+    
+    if (params.length > 0) {
+        url += `?${params.join('&')}`;
+    }
+    
     return request.get(url)
 }
 
@@ -217,7 +224,7 @@ export const getAllPileInfo = (pileInfo = '', chargeType = 0) => {
  * @returns {Promise} Promise对象，返回用户的充电桩信息和车辆数据
  */
 export const getPileInfoByUserId = (userId) => {
-    return request.get(`/chargePile/piles/GetPileInfoByUserId?userId=${userId}`)
+    return request.get(`/chargePile/piles/GetPileInfoByUserId?userId=${userId}&areaId=387`)
 }
 
 

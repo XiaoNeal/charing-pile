@@ -105,7 +105,10 @@ var render = function () {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   var m0 = _vm.formatPhone(_vm.userInfo.mobile_phone)
-  var g0 = _vm.userInfo.balance.toFixed(2)
+  var g0 =
+    _vm.userInfo && _vm.userInfo.balance !== undefined
+      ? _vm.userInfo.balance.toFixed(2)
+      : null
   if (!_vm._isMounted) {
     _vm.e0 = function ($event) {
       _vm.showCustomerServicePopup = false
@@ -153,7 +156,7 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(wx, uni) {
+/* WEBPACK VAR INJECTION */(function(uni, wx) {
 
 var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
 Object.defineProperty(exports, "__esModule", {
@@ -176,8 +179,8 @@ var _default = {
     return {
       statistics: {
         totalCharged: 0,
-        chargeCount: '--',
-        totalCost: '--'
+        chargeCount: 0,
+        totalCost: 0
       },
       showCustomerServicePopup: false,
       userDataLoaded: false,
@@ -191,7 +194,9 @@ var _default = {
       // 导航栏高度相关
       statusBarHeight: 0,
       navBarHeight: 0,
-      contentHeight: 44
+      contentHeight: 44,
+      // 事件处理函数引用
+      fetchUnreadNotificationCountBound: null
     };
   },
   computed: {
@@ -247,12 +252,23 @@ var _default = {
     }
   },
   onLoad: function onLoad() {
-    console.log(11111111111111111111111111111111111111111111111111111111111111111);
-    this.loadUserInfo();
-    // 页面加载时预加载微信客服二维码
-    this.fetchWechatQrCode();
-    // 获取未读通知数量
-    this.fetchUnreadNotificationCount();
+    // console.log(111111111111111111111111111111111111111111111111111111111111111112232)
+    // this.loadUserInfo();
+    // // 页面加载时预加载微信客服二维码
+    // this.fetchWechatQrCode();
+    // // 获取未读通知数量
+    // this.fetchUnreadNotificationCount();
+
+    // // 添加应用显示事件监听
+    // this.addAppShowListener();
+
+    // 监听通知已读事件，更新未读通知数量
+  },
+  onUnload: function onUnload() {
+    // 移除事件监听，避免内存泄漏
+    if (this.fetchUnreadNotificationCountBound) {
+      uni.$off('notificationRead', this.fetchUnreadNotificationCountBound);
+    }
   },
   created: function created() {
     // 获取窗口信息 (替代废弃的getSystemInfoSync)
@@ -273,10 +289,10 @@ var _default = {
     this.fetchWechatQrCode();
     // 获取未读通知数量
     this.fetchUnreadNotificationCount();
-  },
-  onShow: function onShow() {
-    // 页面显示时重新获取未读通知数量，确保同步
-    this.fetchUnreadNotificationCount();
+
+    // 绑定 this 上下文并添加事件监听
+    this.fetchUnreadNotificationCountBound = this.fetchUnreadNotificationCount.bind(this);
+    uni.$on('notificationRead', this.fetchUnreadNotificationCountBound);
   },
   methods: {
     // 加载用户充电桩信息
@@ -464,35 +480,36 @@ var _default = {
             switch (_context.prev = _context.next) {
               case 0:
                 _context.prev = 0;
+                console.log('开始获取未读通知数量，“----------------------------------”');
                 // 从store或本地存储获取用户ID
                 userInfo = _this3.$store.state.userInfo || uni.getStorageSync('userInfo') || {};
-                userId = userInfo.userId || userInfo.id || '811'; // 默认使用811
+                userId = userInfo.userId || userInfo.id; // 默认使用811
                 // 调用API获取用户控制建议列表
-                _context.next = 5;
+                _context.next = 6;
                 return (0, _devices.getUserControlSuggestionsByUserId)(userId);
-              case 5:
+              case 6:
                 response = _context.sent;
-                notifications = response.data || []; // 统计未读通知数量（isRead为false或未定义的通知）
+                notifications = response.data || []; // 统计未读通知数量（isRead为0或未定义的通知）
                 newCount = notifications.filter(function (notification) {
-                  return !notification.isRead || notification.isRead === false;
+                  return notification.isRead !== 1;
                 }).length; // 只有当新获取的数量与当前数量不同时才更新，避免不必要的UI闪烁
                 if (newCount !== _this3.unreadNotificationCount) {
                   _this3.unreadNotificationCount = newCount;
                 }
-                console.log('未读通知数量:', _this3.unreadNotificationCount);
-                _context.next = 15;
+                console.log('未读通知数量:', _this3.unreadNotificationCount, response);
+                _context.next = 16;
                 break;
-              case 12:
-                _context.prev = 12;
+              case 13:
+                _context.prev = 13;
                 _context.t0 = _context["catch"](0);
                 console.error('获取未读通知数量失败:', _context.t0);
                 // 出错时不更新数量，保持当前状态，避免闪烁
-              case 15:
+              case 16:
               case "end":
                 return _context.stop();
             }
           }
-        }, _callee, null, [[0, 12]]);
+        }, _callee, null, [[0, 13]]);
       }))();
     },
     navigateToRecords: function navigateToRecords() {
@@ -553,7 +570,7 @@ var _default = {
       var userId = userInfo.userId || userInfo.id || '';
 
       // 如果没有用户ID，使用默认值811
-      var finalUserId = userId || '811';
+      var finalUserId = userId;
 
       // 使用导入的接口函数获取二维码
       (0, _user.getWechatCustomerServiceQrCode)(finalUserId).then(function (res) {
@@ -576,7 +593,7 @@ var _default = {
   }
 };
 exports.default = _default;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/wx.js */ 1)["default"], __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"], __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/wx.js */ 1)["default"]))
 
 /***/ }),
 

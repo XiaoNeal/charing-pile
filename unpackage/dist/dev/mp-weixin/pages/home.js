@@ -702,7 +702,7 @@ var _default = {
           status: 'offline',
           statusText: '离网'
         };
-      } else if (status === 2) {
+      } else if (status === 2 || status === 4) {
         // 忙碌（充电中）
         return {
           status: 'busy',

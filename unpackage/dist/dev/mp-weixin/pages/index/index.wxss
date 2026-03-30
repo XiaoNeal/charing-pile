@@ -1183,40 +1183,6 @@ from {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* 基础容器样式 */
 .page-container.data-v-b70b7414 {
   width: 100%;
@@ -2024,47 +1990,48 @@ to {
   flex-direction: column;
   min-height: 100vh;
   background: linear-gradient(to bottom, #c4deff, #ffffff);
-  padding-bottom: 120rpx; /* 适配底部导航栏高度 */
+  padding-bottom: 120rpx;
+  /* 适配底部导航栏高度 */
   box-sizing: border-box;
   overflow: hidden;
 }
 
 /* 自定义导航栏样式 */
 .custom-nav-bar.data-v-7b2ec1e5 {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 999;
-    background: linear-gradient(to bottom, #c4deff, #c4deff);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background: linear-gradient(to bottom, #c4deff, #c4deff);
 }
 .nav-content.data-v-7b2ec1e5 {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 15px;
-    box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  box-sizing: border-box;
 }
 .placeholder.data-v-7b2ec1e5 {
-    width: 44px;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  width: 44px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .title.data-v-7b2ec1e5 {
-    flex: 1;
-    text-align: center;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    padding: 0 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #333;
-    font-size: 18px;
-    font-weight: bold;
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  font-size: 18px;
+  font-weight: bold;
 }
 .content.data-v-7b2ec1e5 {
   padding: 0;

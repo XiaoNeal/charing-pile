@@ -22,7 +22,7 @@
                 <view class="record-item card-container" v-for="(record, index) in records" :key="index">
                     <view class="record-header">
                         <text class="pile-name">{{ record.pileName }}</text>
-                        <text class="record-status">{{ record.status }}</text>
+                        <text class="record-status" :class="record.status === '已完成' ? 'status-completed' : 'status-in-progress'">{{ record.status }}</text>
                     </view>
                     <view class="record-time">{{ record.time }}</view>
                     <view class="record-data">
@@ -100,23 +100,33 @@ export default {
                 
                 const res = await request.get(`/chargePile/piles/GetChargingRecordByUserId?userId=${userId}&pageNum=${this.pageNum}&pageSize=${this.pageSize}&orderType=1`);
                 
-                if (res && res.status === 200 && Array.isArray(res.data)) {
-                    const newRecords = res.data.map(record => {
-                        const startTime = new Date(record.startTime);
-                        const endTime = new Date(record.endTime);
+                if (res && res.status === 200 && res.data && Array.isArray(res.data.content)) {
+                    const newRecords = res.data.content.map(record => {
+                        const formatDateString = (dateStr) => {
+                            if (!dateStr) return null;
+                            return dateStr.replace(/-/g, '/');
+                        };
+                        
+                        const startTime = new Date(formatDateString(record.startTime));
+                        const endTime = record.endTime ? new Date(formatDateString(record.endTime)) : new Date();
                         const durationMs = endTime - startTime;
                         const hours = Math.floor(durationMs / (1000 * 60 * 60));
                         const minutes = Math.floor((durationMs % (1000 * 60 * 60)) / (1000 * 60));
+                        const seconds = Math.floor((durationMs % (1000 * 60)) / 1000);
                         let durationStr = '';
                         if (hours > 0) {
                             durationStr += `${hours}小时`;
                         }
-                        if (minutes > 0) {
+                        if (minutes > 0 || hours > 0) {
                             durationStr += `${minutes}分`;
+                        }
+                        if (seconds > 0) {
+                            durationStr += `${seconds}秒`;
                         }
                         
                         const formatTime = (dateStr) => {
-                            const date = new Date(dateStr);
+                            if (!dateStr) return '--:--';
+                            const date = new Date(formatDateString(dateStr));
                             const month = String(date.getMonth() + 1).padStart(2, '0');
                             const day = String(date.getDate()).padStart(2, '0');
                             const hours = String(date.getHours()).padStart(2, '0');
@@ -128,11 +138,11 @@ export default {
                         
                         return {
                             pileName: record.pileNo || '未知充电桩',
-                            status: record.status === 1 ? '已完成' : '进行中',
+                            status: record.endTime ? '已完成' : '进行中',
                             time: timeRange,
                             discharge: parseFloat(record.actualElectricity) || 0,
                             income: (parseFloat(record.actualMoney) || 0).toFixed(2),
-                            duration: durationStr || '0分'
+                            duration: durationStr || '0秒'
                         };
                     });
                     
@@ -259,6 +269,16 @@ export default {
     background: rgba(0, 180, 42, 0.1);
     padding: 4rpx 12rpx;
     border-radius: 8rpx;
+}
+
+.status-completed {
+    color: #00B42A;
+    background: rgba(0, 180, 42, 0.1);
+}
+
+.status-in-progress {
+    color: #FFA500;
+    background: rgba(255, 165, 0, 0.1);
 }
 
 .record-time {

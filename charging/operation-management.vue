@@ -71,8 +71,8 @@
             </view>
             <view class="form-item">
               <text class="form-label">初始余额 <span class="required">*</span></text>
-              <uni-easyinput type="number" v-model="newUser.initialBalance" placeholder="请输入初始余额"
-                @input="formatNumber('initial')" />
+              <uni-easyinput type="digit" v-model="newUser.initialBalance" placeholder="请输入初始余额"
+                @input="handleAmountInput('initial')" @blur="formatNumber('initial')" />
             </view>
           </view>
 
@@ -98,8 +98,8 @@
             <text class="form-label">当前余额：¥{{ selectedUser.balance.toFixed(2) }}</text>
             <view class="form-item">
               <text class="form-label">充值金额 <span class="required">*</span></text>
-              <uni-easyinput type="number" v-model="rechargeAmount" placeholder="请输入充值金额"
-                @input="formatNumber('recharge')" />
+              <uni-easyinput type="digit" v-model="rechargeAmount" placeholder="请输入充值金额"
+                @input="handleAmountInput('recharge')" @blur="formatNumber('recharge')" />
             </view>
             <view class="form-item">
               <text class="form-label">充值备注</text>
@@ -127,8 +127,8 @@
             <text class="form-label">当前余额：¥{{ selectedUser.balance.toFixed(2) }}</text>
             <view class="form-item">
               <text class="form-label">退款金额 <span class="required">*</span></text>
-              <uni-easyinput type="number" v-model="refundAmount" placeholder="请输入退款金额"
-                @input="formatNumber('refund')" />
+              <uni-easyinput type="digit" v-model="refundAmount" placeholder="请输入退款金额"
+                @input="handleAmountInput('refund')" @blur="formatNumber('refund')" />
             </view>
             <view class="form-item">
               <text class="form-label">退款备注</text>
@@ -310,14 +310,28 @@ export default {
       this.showRefund = true;
     },
 
-    // 金额格式化：强制保留2位小数、禁止负数、禁止0值
+    // 处理金额输入，防止前导零但允许小数输入
+    handleAmountInput(type) {
+      if (type === 'recharge' && this.rechargeAmount === '0' && !this.rechargeAmount.includes('.')) {
+        this.rechargeAmount = '';
+      } else if (type === 'initial' && this.newUser.initialBalance === '0' && !this.newUser.initialBalance.includes('.')) {
+        this.newUser.initialBalance = '';
+      } else if (type === 'refund' && this.refundAmount === '0' && !this.refundAmount.includes('.')) {
+        this.refundAmount = '';
+      }
+    },
+
+    // 金额格式化：强制保留2位小数、禁止负数、禁止0值、去除前导零
     formatNumber(type) {
       let val = 0;
       if (type === 'initial') val = this.newUser.initialBalance;
       if (type === 'recharge') val = this.rechargeAmount;
       if (type === 'refund') val = this.refundAmount;
-      // 处理非数字/负数/0
+      
+      // 处理非数字/负数/0，去除前导零
+      val = String(val).replace(/^0+(?=\d|\.)/, ''); // 去除前导零，包括"00.5"这样的情况
       val = Number(val) > 0 ? Number(val).toFixed(2) : 0;
+      
       if (type === 'initial') this.newUser.initialBalance = val;
       if (type === 'recharge') this.rechargeAmount = val;
       if (type === 'refund') this.refundAmount = val;

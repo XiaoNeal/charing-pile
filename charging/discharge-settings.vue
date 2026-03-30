@@ -1,6 +1,6 @@
 <template>
     <view class="container">
-        <custom-nav-bar title="放电设置" :showBack="true" :showHome="false" :bgColor="'#ffffff'" titleAlign="center" textColor="#000"
+        <custom-nav-bar title="放电设置" :showBack="true" :showHome="true" :bgColor="'#ffffff'" titleAlign="center" textColor="#000"
             :titleSize="18"></custom-nav-bar>
 
         <view class="main-content">
@@ -20,29 +20,6 @@
                 <view class="status-item">
                     <text class="status-label">工作状态</text>
                     <text class="status-value" :class="{ idle: workStatus === 0 }">{{ getWorkStatusText() }}</text>
-                </view>
-            </view>
-
-            <view class="profit-info-section">
-                <view class="profit-header">
-                    <text class="profit-label">预计放电收益</text>
-                    <text class="profit-value">+{{ estimatedProfit }}币</text>
-                </view>
-                <view class="profit-details">
-                    <view class="profit-item">
-                        <view class="profit-icon clock-icon">
-                            <uni-icons type="time" size="32" color="#4488fb"></uni-icons>
-                        </view>
-                        <text class="profit-item-label">预计放电时长</text>
-                        <text class="profit-item-value">{{ estimatedDuration }}分钟</text>
-                    </view>
-                    <view class="profit-item">
-                        <view class="profit-icon power-icon">
-                            <uni-icons type="lightning" size="32" color="#4488fb"></uni-icons>
-                        </view>
-                        <text class="profit-item-label">预计放电电量</text>
-                        <text class="profit-item-value">{{ estimatedElectricity }}度</text>
-                    </view>
                 </view>
             </view>
 
@@ -85,15 +62,11 @@ export default {
             qrId: '',
             connectorStatus: 0,
             workStatus: 0,
-            userInfo: {},
             pileInfo: null,
             priceInfo: {
                 currentPrice: 0.965,
                 timeRange: '9:00-14:00'
-            },
-            estimatedProfit: 0,
-            estimatedDuration: 60,
-            estimatedElectricity: 10
+            }
         };
     },
     onLoad(options) {
@@ -110,7 +83,6 @@ export default {
                 if (this.$store && this.$store.state.scannedPileInfo) {
                     this.pileInfo = this.$store.state.scannedPileInfo;
                     this.updatePriceInfo();
-                    this.updateEstimatedValues();
                 }
             } catch (error) {
                 console.error('加载扫码信息失败:', error);
@@ -141,28 +113,18 @@ export default {
                 }
             }
         },
-        calculateEstimatedProfit() {
-            // 根据电价计算预计收益
-            this.estimatedProfit = (this.priceInfo.currentPrice * this.estimatedElectricity).toFixed(1);
-        },
-        updateEstimatedValues() {
-            // 根据充电桩信息更新预计值
-            if (this.pileInfo && this.pileInfo.chargingPile) {
-                // 假设充电桩功率为15kW，计算60分钟的放电电量
-                const power = 15; // kW
-                this.estimatedDuration = 60; // 分钟
-                this.estimatedElectricity = (power * this.estimatedDuration / 60).toFixed(1); // 度
-                this.calculateEstimatedProfit();
-            }
-        },
         async initPileData() {
             try {
                 const userInfo = this.$store.state.userInfo || uni.getStorageSync('userInfo') || {};
-                this.userInfo = userInfo;
+                // this.userInfo = userInfo;
                 
                 if (this.qrId) {
-                    const pileInfoRes = await getPileInfoByQrId(this.qrId, userInfo.userId);
+                    const pileInfoRes = await getPileInfoByQrId(this.qrId, userInfo.userId, 1); // 1 表示放电模式
                     if (pileInfoRes && pileInfoRes.status === 200 && pileInfoRes.data) {
+                        // 存储充电桩信息
+                        this.pileInfo = pileInfoRes.data;
+                        this.updatePriceInfo();
+                        
                         const pileNo = pileInfoRes.data.chargingPile?.pileNo || pileInfoRes.data.pileNo || '';
                         if (pileNo) {
                             this.fetchEnergyData(pileNo);
@@ -214,6 +176,8 @@ export default {
             this.minBattery = e.detail.value;
         },
         startV2G() {
+            console.log(this.pileInfo,"-------123this.pileInfo");
+            
             if (this.connectorStatus !== 2) {
                 uni.showToast({
                     title: '车未连接，请检查充电枪连接',
@@ -234,12 +198,33 @@ export default {
 
             uni.showLoading({ title: '启动中...' });
 
+            // 从pileInfo中获取充电桩信息，如果没有则使用默认值
+            const pileNo = this.pileInfo?.chargingPile?.pileNo || '';
+            const idCode = this.pileInfo?.chargingPile.barCode || '';
+            const address = this.pileInfo?.chargingPile.address || '';
+
+
+            console.log(idCode,"-------123idCode");
+            console.log(address,"-------123address");
+            
+            // 检查是否获取到了必要的信息
+            if (!idCode || !address) {
+                uni.hideLoading();
+                uni.showToast({
+                    title: '获取充电桩信息失败，请重试',
+                    icon: 'none',
+                    duration: 2000
+                });
+                return;
+            }
+
             const payload = {
                 "apiSufix": "pileControlv2",
-                "idCode": "02 00 02 05 00 08 02 07 02 00 00 00 00 00 00",
-                "address": "01",
+                "idCode": idCode,
+                "address": address,
                 "start_v2g": "1",
-                "userId": this.userInfo.userId || 1948
+                "userId": this.userInfo.userId || '',
+                "pileNo": pileNo // 添加充电桩编号
             };
 
             uni.request({
@@ -356,78 +341,6 @@ export default {
     font-size: 28rpx;
     font-weight: 500;
     color: #ff6b00;
-}
-
-.profit-info-section {
-    background: #fff;
-    border-radius: 16rpx;
-    padding: 32rpx;
-    margin-bottom: 32rpx;
-    box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
-}
-
-.profit-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24rpx;
-}
-
-.profit-label {
-    font-size: 28rpx;
-    color: #333;
-}
-
-.profit-value {
-    font-size: 32rpx;
-    font-weight: bold;
-    color: #4488fb;
-}
-
-.profit-details {
-    display: flex;
-    justify-content: space-between;
-    gap: 24rpx;
-}
-
-.profit-item {
-    flex: 1;
-    background: #f5f9ff;
-    border-radius: 12rpx;
-    padding: 24rpx;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.profit-icon {
-    width: 80rpx;
-    height: 80rpx;
-    border-radius: 16rpx;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 16rpx;
-}
-
-.clock-icon {
-    background: #e6f0ff;
-}
-
-.power-icon {
-    background: #e6f0ff;
-}
-
-.profit-item-label {
-    font-size: 24rpx;
-    color: #666;
-    margin-bottom: 8rpx;
-}
-
-.profit-item-value {
-    font-size: 32rpx;
-    font-weight: bold;
-    color: #333;
 }
 
 .settings-section {

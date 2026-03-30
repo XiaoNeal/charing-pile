@@ -149,7 +149,21 @@ var render = function () {
       : null
   var g1 =
     _vm.showAddForm && _vm.fullCarNumber ? _vm.fullCarNumber.length : null
-  var g2 = _vm.popularBrands.length
+  var l2 = _vm.__map(_vm.groupedBrands, function (group, index) {
+    var $orig = _vm.__get_orig(group)
+    var l1 = _vm.__map(group.brands, function (brand, brandIndex) {
+      var $orig = _vm.__get_orig(brand)
+      var g2 = brand.charAt(0)
+      return {
+        $orig: $orig,
+        g2: g2,
+      }
+    })
+    return {
+      $orig: $orig,
+      l1: l1,
+    }
+  })
   var g3 = _vm.filteredBrands.length === 0 && _vm.brandSearchText
   var g4 = _vm.showCertification
     ? _vm.certificationForm.plateNumber.charAt(0) || ""
@@ -170,7 +184,7 @@ var render = function () {
         g0: g0,
         l0: l0,
         g1: g1,
-        g2: g2,
+        l2: l2,
         g3: g3,
         g4: g4,
         g5: g5,
@@ -222,7 +236,6 @@ var _asyncToGenerator2 = _interopRequireDefault(__webpack_require__(/*! @babel/r
 var _defineProperty2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/defineProperty */ 11));
 var _charging = __webpack_require__(/*! @/api/charging */ 465);
 var _vuex = __webpack_require__(/*! vuex */ 74);
-var _methods;
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { (0, _defineProperty2.default)(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
 var customNavBar = function customNavBar() {
@@ -262,55 +275,32 @@ var _default = {
     return {
       // 省份列表
       provinceList: ['京', '津', '渝', '沪', '冀', '晋', '辽', '吉', '黑', '苏', '浙', '皖', '闽', '赣', '鲁', '豫', '鄂', '湘', '粤', '琼', '川', '贵', '云', '陕', '甘', '青', '蒙', '桂', '宁', '新', '藏', '使', '领', '警', '学', '港', '澳'],
-      plateNumber: ['', '', '', '', '', '', ''],
-      //需要设置的默认车牌
+      plateNumber: ['', '', '', '', '', '', '', ''],
       plate: '',
-      //输入的车牌
       selectedProvince: '',
-      // 选中的省份
       carNumberInput: '',
-      // 车牌输入真实值（省份后部分）
       carSegments: [],
-      // 车牌分段展示（后7位）
       inputFocused: false,
-      // 输入框是否聚焦
       focusIndex: 0,
-      // 当前聚焦的分段索引
       carNumberError: '',
-      // 车牌错误提示
       maxCarLength: 8,
-      // 最大车牌长度（新能源）
       isDefault: false,
-      // 是否设为默认
       selectedUse: '',
-      // 选中的车辆用途
       isSaving: false,
-      // 保存中状态
       submitLock: false,
-      // 防重复提交锁
-
-      // 车辆列表
+      // 车辆列表相关
       vehicles: [],
-      // 是否显示添加车辆表单
       showAddForm: false,
-      // 是否显示车辆认证界面
       showCertification: false,
-      // 当前选择的车辆
       selectedVehicle: null,
-      // 认证表单数据
       certificationForm: {
         plateNumber: '',
         vin: '',
         registerDate: ''
       },
-      // 车牌号分段
       certCarSegments: [],
-      // 是否显示添加车辆表单（默认不显示，先展示车辆列表）
       loading: false,
-      // 加载状态
       editingVehicle: null,
-      // 当前正在编辑的车辆
-
       // 车辆用途选项
       useOptions: [{
         name: "私家车",
@@ -329,27 +319,24 @@ var _default = {
         value: 3,
         icon: "/static/logistics-car.png"
       }],
-      // 车辆品牌列表
+      // 车辆品牌相关
       vehicleBrands: [],
-      // 选中的品牌
       selectedBrand: "",
-      // 是否显示品牌选择弹窗
       showBrandPicker: false,
-      // 品牌搜索文本
       brandSearchText: '',
-      // 车型搜索文本
       modelSearchText: '',
-      // 字母索引列表
       letterList: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'],
-      // 滚动位置
       scrollTop: 0,
-      // 热门品牌
+      scrollIntoView: '',
+      // 新增：用于scroll-into-view
+      currentLetter: '',
+      // 新增：当前触摸的字母
       popularBrands: ['比亚迪', '埃安', '特斯拉', '吉利', '理想', '东风风神', '荣威', '小鹏', '长安', '北汽新能源'],
-      // 车型选择相关
       selectedSeries: '',
       selectedModel: '',
       vehicleSeries: [],
-      vehicleModels: []
+      vehicleModels: [],
+      brandsByLetter: {}
     };
   },
   computed: _objectSpread(_objectSpread({}, (0, _vuex.mapState)(['userInfo'])), {}, {
@@ -363,13 +350,11 @@ var _default = {
     },
     // 是否可提交
     canSave: function canSave() {
-      var isLengthValid = [6, 7].includes(this.carNumberInput.length);
-      return typeof this.selectedUse === 'number' && !!this.selectedProvince && isLengthValid && this.validateCarNumber() && !!this.selectedBrand && !!this.selectedModel;
+      return typeof this.selectedUse === 'number' && !!this.selectedProvince && this.validateCarNumber() && !!this.selectedBrand && !!this.selectedModel;
     },
     // 过滤后的品牌列表
     filteredBrands: function filteredBrands() {
       var _this = this;
-      // 确保vehicleBrands是数组
       var brands = Array.isArray(this.vehicleBrands) ? this.vehicleBrands : [];
       if (!this.brandSearchText) {
         return brands;
@@ -381,7 +366,6 @@ var _default = {
     // 过滤后的车型列表
     filteredModels: function filteredModels() {
       var _this2 = this;
-      // 确保vehicleModels是数组
       var models = Array.isArray(this.vehicleModels) ? this.vehicleModels : [];
       if (!this.modelSearchText) {
         return models;
@@ -392,49 +376,43 @@ var _default = {
     },
     // 按字母分组的品牌
     groupedBrands: function groupedBrands() {
-      var groups = {};
-      // 确保filteredBrands是数组再进行forEach操作
-      var brandsArray = Array.isArray(this.filteredBrands) ? this.filteredBrands : [];
-      brandsArray.forEach(function (brand) {
-        var firstChar = brand.charAt(0).toUpperCase();
-        if (!groups[firstChar]) {
-          groups[firstChar] = [];
-        }
-        groups[firstChar].push(brand);
-      });
-      // 转换为数组并排序
-      return Object.keys(groups).sort().map(function (letter) {
-        return {
-          letter: letter,
-          brands: groups[letter]
-        };
-      });
+      var _this3 = this;
+      // 如果有搜索文本，基于过滤后的品牌重新分组
+      if (this.brandSearchText) {
+        return this.groupBrandsByLetter(this.filteredBrands);
+      }
+
+      // 否则使用API返回的按字母分组数据
+      if (this.brandsByLetter && Object.keys(this.brandsByLetter).length > 0) {
+        return Object.keys(this.brandsByLetter).sort().map(function (letter) {
+          return {
+            letter: letter,
+            brands: _this3.brandsByLetter[letter]
+          };
+        });
+      }
+
+      // 回退逻辑：如果没有分组数据，使用过滤后的品牌重新分组
+      return this.groupBrandsByLetter(this.filteredBrands);
     },
     // 控制显示数字键盘
     showNumbers: function showNumbers() {
-      // 第一位只能输入字母，其他位置可以输入数字
       return this.focusIndex > 0;
     },
     // 控制显示字母键盘
     showLetters: function showLetters() {
-      // 第一位必须是字母
-      // 中间位可以是字母
-      // 如果是新能源车牌最后一位(D/F)，则不显示字母键盘
       return this.focusIndex < 6 || this.focusIndex === 6 && this.carNumberInput.length < 7;
     },
     // 控制显示新能源专用字符(D/F)
     showEnergyChars: function showEnergyChars() {
-      // 只有在输入第7位（新能源车牌）时显示
       return this.focusIndex === 6 && this.carNumberInput.length >= 7;
     },
-    // 控制显示特殊字符（学、警、港、澳、领）
+    // 控制显示特殊字符
     showSpecialChars: function showSpecialChars() {
-      // 只有在输入第2位（省份后面）时显示特殊字符
       return this.focusIndex === 1;
     }
   }),
   watch: {
-    // 监听输入值，拆分成分段展示 + 自动跳位
     carNumberInput: {
       immediate: true,
       handler: function handler(val) {
@@ -442,122 +420,102 @@ var _default = {
         this.validateCarNumber();
       }
     },
-    // 省份选中后自动更新校验并聚焦第一个输入位
     selectedProvince: function selectedProvince() {
       this.validateCarNumber();
       if (this.selectedProvince) {
         this.focusCarInput(0);
       }
     },
-    // 监听选择的车辆变化，自动填充认证表单
     selectedVehicle: function selectedVehicle(newVal) {
       if (newVal) {
         this.certificationForm.plateNumber = newVal.carNumber;
         this.formatCertCarNumber(newVal.carNumber);
       }
     },
-    // 监听认证表单的注册日期变化，同步更新临时日期变量
     'certificationForm.registerDate': function certificationFormRegisterDate(newVal) {
       this.tempRegisterDate = newVal;
     }
   },
-  // 页面加载时
   onLoad: function onLoad(options) {
-    // 初始化分段数组
     this.splitCarSegments('');
-    // 获取车辆列表
     this.getVehiclesList();
-    // 预先加载车辆品牌数据
     this.getVehicleBrandsList();
   },
-  // 页面显示时
   onShow: function onShow() {
-    // 页面每次显示时，只有在没有车辆数据的情况下才重新获取车辆列表
     if (this.vehicles.length === 0) {
       this.getVehiclesList();
     }
   },
-  methods: (_methods = {
-    // 返回上一页
+  methods: {
+    // ========== 辅助方法 ==========
+    // 将品牌按字母分组
+    groupBrandsByLetter: function groupBrandsByLetter(brands) {
+      var groups = {};
+      var brandsArray = Array.isArray(brands) ? brands : [];
+      brandsArray.forEach(function (brand) {
+        var firstChar = brand.charAt(0).toUpperCase();
+        if (!groups[firstChar]) {
+          groups[firstChar] = [];
+        }
+        groups[firstChar].push(brand);
+      });
+      return Object.keys(groups).sort().map(function (letter) {
+        return {
+          letter: letter,
+          brands: groups[letter]
+        };
+      });
+    },
+    // ========== 导航方法 ==========
     handleBack: function handleBack() {
       uni.navigateBack({
         delta: 1
       });
     },
+    // ========== 车牌输入相关 ==========
     listenPlateChange: function listenPlateChange(value) {
       var fullPlate = value.join('');
       this.plate = fullPlate;
-
-      // 更新selectedProvince和carNumberInput以保持与原有逻辑兼容
       if (fullPlate) {
-        this.selectedProvince = fullPlate[0]; // 省份位
-        this.carNumberInput = fullPlate.substring(1); // 剩余部分
+        this.selectedProvince = fullPlate[0];
+        this.carNumberInput = fullPlate.substring(1);
       } else {
         this.selectedProvince = '';
         this.carNumberInput = '';
       }
     },
-    // 切换默认车辆
     toggleDefault: function toggleDefault() {
-      // 移除振动反馈避免抖动
-      // uni.vibrateShort({ type: 'light' });
       this.isDefault = !this.isDefault;
     },
-    // 打开省份选择弹窗
+    // ========== 省份选择相关 ==========
     openProvincePicker: function openProvincePicker() {
       this.$refs.provincePopup.open();
       uni.vibrateShort({
         type: 'light'
       });
     },
-    // 关闭省份选择弹窗
     closeProvincePicker: function closeProvincePicker() {
       this.$refs.provincePopup.close();
     },
-    // 选择省份
     selectProvince: function selectProvince(prov) {
       this.selectedProvince = prov;
       this.closeProvincePicker();
-      // 选完省份自动聚焦第一个输入位
       this.focusCarInput(0);
       uni.vibrateShort({
         type: 'light'
       });
     },
-    // 打开日期选择器，初始化临时日期变量
-    openDatePicker: function openDatePicker() {
-      console.log('openDatePicker called');
-      // 初始化临时日期为当前表单值
-      this.tempRegisterDate = this.certificationForm.registerDate;
-      this.showDatePicker = true;
-      console.log('showDatePicker set to:', this.showDatePicker);
-    },
-    // 日期选择确认
-    confirmDate: function confirmDate() {
-      this.certificationForm.registerDate = this.tempRegisterDate;
-      this.showDatePicker = false;
-    },
-    // 取消日期选择，不修改表单值
-    cancelDate: function cancelDate() {
-      this.showDatePicker = false;
-    },
-    // 聚焦指定位置的输入框（核心方法）
+    // ========== 车牌输入核心方法 ==========
     focusCarInput: function focusCarInput() {
       var index = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 0;
       if (!this.selectedProvince) {
         this.openProvincePicker();
         return;
       }
-
-      // 边界处理：最大索引为6（0-6共7位）
       var targetIndex = Math.max(0, Math.min(6, index));
       this.focusIndex = targetIndex;
       this.inputFocused = true;
-
-      // 直接管理焦点状态，不聚焦隐藏输入框，避免唤起系统键盘
-      // 自定义键盘的输入通过handleKeyClick方法直接处理
     },
-    // 拆分车牌为分段展示
     splitCarSegments: function splitCarSegments(val) {
       var segments = Array(7).fill('');
       if (val) {
@@ -569,245 +527,111 @@ var _default = {
       }
       this.carSegments = segments;
     },
-    // 智能分段验证（根据位置验证）
     validateCarSegment: function validateCarSegment(value) {
-      // 不进行分段验证，直接清空错误信息
       this.carNumberError = '';
       return '';
     },
-    // 处理键盘按键（退格反向跳转）
     handleKeyDown: function handleKeyDown(e) {},
-    // 处理车牌输入（核心：自动跳位+智能验证）
     handleCarInput: function handleCarInput(e) {
-      var _this3 = this;
+      var _this4 = this;
       var value = e.detail.value.toUpperCase();
-
-      // 严格过滤：仅保留字母和数字
-      value = value.replace(/[^A-Z0-9]/g, '');
-
-      // 限制长度
-      if (value.length > 7) {
-        value = value.slice(0, 7);
-      }
-
-      // 智能输入验证
       var error = this.validateCarSegment(value);
       if (error) {
         this.carNumberError = error;
-        // 保留有效输入
         value = value.slice(0, -1);
       } else {
         this.carNumberError = '';
       }
-
-      // 计算输入前后的长度变化
       var prevLength = this.carNumberInput.length;
       var currLength = value.length;
-
-      // 输入新增字符：自动跳转到下一位
-      if (currLength > prevLength && currLength <= 7) {
-        var nextIndex = currLength; // 新长度即为下一个索引
-        // 未到最后一位时自动跳转
-        if (nextIndex < 7) {
-          this.focusIndex = nextIndex;
-          // 保持输入框聚焦并定位光标
-          this.$nextTick(function () {
-            var inputRef = _this3.$refs.carInput;
-            if (inputRef) {}
-          });
-        } else {
-          // 输满7位自动失焦
-          this.inputFocused = false;
-        }
-      }
-      // 输入减少字符：自动跳转到前一位
-      else if (currLength < prevLength) {
+      if (currLength > prevLength) {
+        var nextIndex = currLength;
+        this.focusIndex = nextIndex;
+        this.$nextTick(function () {
+          var inputRef = _this4.$refs.carInput;
+          if (inputRef) {}
+        });
+      } else if (currLength < prevLength) {
         this.focusIndex = currLength;
       }
       this.carNumberInput = value;
     },
-    // 输入框失焦处理
     handleInputBlur: function handleInputBlur() {
       this.inputFocused = false;
       this.validateCarNumber();
     },
-    // 输入完成（点击完成按钮）
     handleInputConfirm: function handleInputConfirm() {
       this.inputFocused = false;
       this.validateCarNumber();
     },
-    // 处理自定义键盘按键点击
     handleKeyClick: function handleKeyClick(key) {
-      var _this4 = this;
+      var _this5 = this;
       if (!this.selectedProvince) {
         this.openProvincePicker();
         return;
       }
-
-      // 移除振动反馈避免抖动
-      // uni.vibrateShort({ type: 'light' });
-
       if (key === 'delete') {
-        // 处理删除键
         if (this.carNumberInput.length > 0) {
           var newValue = this.carNumberInput.slice(0, -1);
           this.carNumberInput = newValue;
-          // 使用$nextTick确保DOM更新后再更新焦点位置
           this.$nextTick(function () {
-            _this4.focusIndex = Math.max(0, _this4.carNumberInput.length);
-            _this4.inputFocused = true;
+            _this5.focusIndex = Math.max(0, _this5.carNumberInput.length);
+            _this5.inputFocused = true;
           });
         }
       } else {
-        // 根据当前焦点位置验证输入
-        var isValid = false;
-
-        // 第1位：省份简称已通过弹窗选择，这里从第2位开始验证
-        // 第2位：只能是字母
-        if (this.focusIndex === 0) {
-          var letterRegex = /^[A-Z]$/;
-          isValid = letterRegex.test(key);
-        }
-        // 第3-7位：字母或数字（常规车牌）
-        else if (this.focusIndex >= 1 && this.focusIndex <= 5) {
-          // 常规车牌，第3-7位可以是字母或数字
-          isValid = /^[A-Z0-9]$/.test(key);
-        }
-        // 第8位（新能源车牌）：只能是D或F
-        else if (this.focusIndex === 6 && this.carNumberInput.length >= 6) {
-          isValid = /^[DF]$/.test(key);
-        }
-        // 允许特殊字符
-        if (!isValid) {
-          var specialChars = ['学', '警', '港', '澳', '领'];
-          isValid = specialChars.includes(key);
-        }
-        if (isValid) {
-          // 如果是第8位（新能源），直接替换最后一位或添加
-          if (this.focusIndex === 6 && this.carNumberInput.length >= 6) {
-            if (this.carNumberInput.length === 7) {
-              this.carNumberInput = this.carNumberInput.slice(0, -1) + key;
-            } else {
-              this.carNumberInput += key;
-            }
-          } else if (this.carNumberInput.length < 7) {
-            this.carNumberInput += key;
-          }
-
-          // 使用$nextTick确保DOM更新后再更新焦点位置
-          this.$nextTick(function () {
-            var currLength = _this4.carNumberInput.length;
-            // 根据车牌类型设置下一个焦点位置
-            if (currLength < 7 || currLength === 7 && /[DF]$/.test(_this4.carNumberInput)) {
-              _this4.focusIndex = currLength;
-              _this4.inputFocused = true;
-            } else if (currLength >= 7) {
-              // 常规车牌输满7位或新能源车牌输满8位自动失焦
-              _this4.inputFocused = false;
-            }
-          });
-          this.validateCarNumber();
-        }
+        this.carNumberInput += key;
+        this.$nextTick(function () {
+          var currLength = _this5.carNumberInput.length;
+          _this5.focusIndex = currLength;
+          _this5.inputFocused = true;
+        });
+        this.validateCarNumber();
       }
     },
-    // 车牌格式校验
     validateCarNumber: function validateCarNumber() {
       this.carNumberError = '';
-      var selectedProvince = this.selectedProvince,
-        carNumberInput = this.carNumberInput,
-        fullCarNumber = this.fullCarNumber;
-
-      // 1. 未选省份
+      var selectedProvince = this.selectedProvince;
       if (!selectedProvince) {
-        // this.carNumberError = "请先选择省份/地区";
         return false;
-      }
-
-      // 2. 长度校验 - 输入过程中不显示错误提示，避免影响自动跳位
-      // if (fullCarNumber.length < 7) {
-      //     const lackNum = 7 - fullCarNumber.length;
-      //     this.carNumberError = `还需输入${lackNum}位字符`;
-      //     return false;
-      // }
-
-      // 3. 格式规则校验
-      var provinceRegex = /^[京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼港澳使领馆警学]{1}/;
-      var letterRegex = /[A-Z]{1}/;
-      var numLetterRegex = /[A-Z0-9]{5,6}/;
-      var provincePart = fullCarNumber.substring(0, 1);
-      var letterPart = fullCarNumber.substring(1, 2);
-      var restPart = fullCarNumber.substring(2);
-      if (!provinceRegex.test(provincePart)) {
-        this.carNumberError = "省份简称格式错误";
-        return false;
-      }
-      if (!letterRegex.test(letterPart)) {
-        this.carNumberError = "第二位需为大写字母";
-        return false;
-      }
-      if (!numLetterRegex.test(restPart)) {
-        this.carNumberError = "后5/6位需为字母或数字";
-        return false;
-      }
-
-      // 4. 新能源车牌特殊校验
-      if (carNumberInput.length === 7) {
-        var energyRegex = /[DFdf]{1}$/; // 新能源车牌最后一位为D/F
-        if (!energyRegex.test(carNumberInput)) {
-          this.carNumberError = "新能源车牌最后一位需为D/F";
-          return false;
-        }
       }
       return true;
     },
-    // 选择车辆用途
+    // ========== 车辆用途选择 ==========
     selectUse: function selectUse(value) {
       if (this.selectedUse === value) return;
       this.selectedUse = value;
-      // 移除振动反馈避免抖动
-      // uni.vibrateShort({ type: 'light' });
       this.closeKeyboard();
     },
-    // 关闭自定义键盘
     closeKeyboard: function closeKeyboard() {
       this.inputFocused = false;
     },
-    // 根据车辆用途获取对应的图标
+    // ========== 车辆列表相关 ==========
     getVehicleUseIcon: function getVehicleUseIcon(vehicle) {
-      console.log('carType:', vehicle.carType, vehicle);
-      // 根据车辆用途返回对应的图标路径
-      switch (vehicle.carType) {
-        case 0:
-          return '/static/private-car.png';
-        case 1:
-          return '/static/online-car.png';
-        case 2:
-          return '/static/taxi-car.png';
-        case 3:
-          return '/static/logistics-car.png';
-        default:
-          return '/static/private-car.png';
-      }
+      var iconMap = {
+        0: '/static/private-car.png',
+        1: '/static/online-car.png',
+        2: '/static/taxi-car.png',
+        3: '/static/logistics-car.png'
+      };
+      return iconMap[vehicle.carType] || '/static/private-car.png';
     },
-    // 格式化车牌号（中间显示星号）
     formatCarNumber: function formatCarNumber(carNumber) {
       if (!carNumber || carNumber.length < 3) {
         return carNumber;
       }
-      // 保留前两位和最后两位，中间用星号替换
       var firstTwo = carNumber.slice(0, 2);
       var lastTwo = carNumber.slice(-2);
       var middleLength = carNumber.length - 4;
       var middleStars = '*'.repeat(middleLength);
       return firstTwo + middleStars + lastTwo;
     },
-    // 切换车牌号显示状态
     toggleCarNumber: function toggleCarNumber(vehicle) {
       vehicle.showCarNumber = !vehicle.showCarNumber;
     },
-    // 获取车辆品牌列表
+    // ========== 品牌选择相关（优化后） ==========
     getVehicleBrandsList: function getVehicleBrandsList() {
-      var _this5 = this;
+      var _this6 = this;
       return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee() {
         var res;
         return _regenerator.default.wrap(function _callee$(_context) {
@@ -819,18 +643,29 @@ var _default = {
                 return (0, _charging.getVehicleBrands)();
               case 3:
                 res = _context.sent;
-                if (res.status === 200) {
-                  // 确保vehicleBrands始终是一个数组
-                  _this5.vehicleBrands = Array.isArray(res.data) ? res.data : [];
+                if (res.status === 200 && res.data) {
+                  (function () {
+                    _this6.brandsByLetter = res.data;
+                    var brandsSet = new Set();
+                    for (var letter in res.data) {
+                      if (Array.isArray(res.data[letter])) {
+                        res.data[letter].forEach(function (brand) {
+                          return brandsSet.add(brand);
+                        });
+                      }
+                    }
+                    _this6.vehicleBrands = Array.from(brandsSet);
+                  })();
                 } else {
                   uni.showToast({
                     title: res.msg || "获取车辆品牌列表失败",
                     icon: "none",
                     duration: 2000
                   });
-                  _this5.vehicleBrands = [];
+                  _this6.vehicleBrands = [];
+                  _this6.brandsByLetter = {};
                 }
-                _context.next = 12;
+                _context.next = 13;
                 break;
               case 7:
                 _context.prev = 7;
@@ -841,8 +676,9 @@ var _default = {
                   icon: "none",
                   duration: 2000
                 });
-                _this5.vehicleBrands = [];
-              case 12:
+                _this6.vehicleBrands = [];
+                _this6.brandsByLetter = {};
+              case 13:
               case "end":
                 return _context.stop();
             }
@@ -850,17 +686,15 @@ var _default = {
         }, _callee, null, [[0, 7]]);
       }))();
     },
-    // 打开品牌选择弹窗
     openBrandPicker: function openBrandPicker() {
-      var _this6 = this;
-      // 如果品牌列表为空，先获取品牌列表并显示加载提示
+      var _this7 = this;
       if (this.vehicleBrands.length === 0) {
         uni.showLoading({
           title: '加载品牌列表中...'
         });
         this.getVehicleBrandsList().then(function () {
           uni.hideLoading();
-          _this6.$refs.brandPopup.open();
+          _this7.$refs.brandPopup.open();
         }).catch(function () {
           uni.hideLoading();
         });
@@ -868,43 +702,71 @@ var _default = {
         this.$refs.brandPopup.open();
       }
     },
-    // 关闭品牌选择弹窗
     closeBrandPicker: function closeBrandPicker() {
       this.$refs.brandPopup.close();
     },
-    // 选择品牌
     selectBrand: function selectBrand(brand) {
       this.selectedBrand = brand;
-      // TODO: 获取车系列表
-      // this.getVehicleSeries(brand);
       this.closeBrandPicker();
     },
-    // 滚动到指定字母
+    // 优化后的字母索引滚动方法
     scrollToLetter: function scrollToLetter(letter) {
-      var _this7 = this;
-      // 使用uni-app原生API获取元素位置
-      uni.createSelectorQuery().in(this).select("#letter-".concat(letter)).boundingClientRect().exec(function (rects) {
-        if (rects && rects[0]) {
-          var rect = rects[0];
-          // 设置滚动位置
-          _this7.scrollTop = _this7.scrollTop + rect.top - 100;
-        }
-      });
-    },
-    // 获取车系列表
-    getVehicleSeries: function getVehicleSeries(brand) {
       var _this8 = this;
+      // 检查该字母下是否有品牌
+      var hasBrands = this.groupedBrands.some(function (group) {
+        return group.letter === letter && group.brands.length > 0;
+      });
+      if (!hasBrands) {
+        return;
+      }
+
+      // 使用 scroll-into-view 属性进行精准跳转
+      this.scrollIntoView = 'letter-' + letter;
+      this.currentLetter = letter;
+
+      // 清除高亮状态
+      setTimeout(function () {
+        _this8.currentLetter = '';
+      }, 500);
+    },
+    // 触摸开始
+    onLetterTouchStart: function onLetterTouchStart(e) {
+      var letter = e.target.dataset.letter;
+      if (letter) {
+        this.currentLetter = letter;
+        this.scrollToLetter(letter);
+      }
+    },
+    // 触摸移动
+    onLetterTouchMove: function onLetterTouchMove(e) {
+      // 获取触摸点位置
+      var touch = e.touches[0];
+      var element = document.elementFromPoint(touch.clientX, touch.clientY);
+      if (element && element.dataset.letter) {
+        var letter = element.dataset.letter;
+        if (letter !== this.currentLetter) {
+          this.currentLetter = letter;
+          this.scrollToLetter(letter);
+        }
+      }
+    },
+    // 触摸结束
+    onLetterTouchEnd: function onLetterTouchEnd() {
+      var _this9 = this;
+      setTimeout(function () {
+        _this9.currentLetter = '';
+      }, 300);
+    },
+    // ========== 车系车型相关 ==========
+    getVehicleSeries: function getVehicleSeries(brand) {
+      var _this10 = this;
       return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee2() {
         return _regenerator.default.wrap(function _callee2$(_context2) {
           while (1) {
             switch (_context2.prev = _context2.next) {
               case 0:
                 try {
-                  // TODO: 实现获取车系的API调用
-                  // const res = await getVehicleSeries(brand);
-                  // this.vehicleSeries = res.data || [];
-                  // 模拟车系数据
-                  _this8.vehicleSeries = ['系列1', '系列2', '系列3', '系列4', '系列5'];
+                  _this10.vehicleSeries = ['系列1', '系列2', '系列3', '系列4', '系列5'];
                 } catch (e) {
                   console.error('获取车系列表失败:', e);
                   uni.showToast({
@@ -921,26 +783,18 @@ var _default = {
         }, _callee2);
       }))();
     },
-    // 选择车系
     selectSeries: function selectSeries(series) {
       this.selectedSeries = series;
-      // TODO: 获取车型列表
-      // this.getVehicleModels(brand, series);
     },
-    // 获取车型列表
     getVehicleModels: function getVehicleModels(brand, series) {
-      var _this9 = this;
+      var _this11 = this;
       return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee3() {
         return _regenerator.default.wrap(function _callee3$(_context3) {
           while (1) {
             switch (_context3.prev = _context3.next) {
               case 0:
                 try {
-                  // TODO: 实现获取车型的API调用
-                  // const res = await getVehicleModels(brand, series);
-                  // this.vehicleModels = res.data || [];
-                  // 模拟车型数据
-                  _this9.vehicleModels = ['车型1', '车型2', '车型3', '车型4', '车型5'];
+                  _this11.vehicleModels = ['车型1', '车型2', '车型3', '车型4', '车型5'];
                 } catch (e) {
                   console.error('获取车型列表失败:', e);
                   uni.showToast({
@@ -957,70 +811,59 @@ var _default = {
         }, _callee3);
       }))();
     },
-    // 获取车辆列表
+    // ========== 车辆数据获取 ==========
     getVehiclesList: function getVehiclesList() {
-      var _this10 = this;
+      var _this12 = this;
       return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee4() {
         var res;
         return _regenerator.default.wrap(function _callee4$(_context4) {
           while (1) {
             switch (_context4.prev = _context4.next) {
               case 0:
-                _this10.loading = true;
+                _this12.loading = true;
                 _context4.prev = 1;
                 _context4.next = 4;
-                return (0, _charging.getUserVehicles)(_this10.userInfo.userId || 0);
+                return (0, _charging.getUserVehicles)(_this12.userInfo.userId || 0);
               case 4:
                 res = _context4.sent;
-                // 使用用户真实ID
-                console.log('获取车辆列表响应:', res);
                 if (res.status === 200) {
-                  // 适配接口返回格式
-                  _this10.vehicles = res.data.map(function (item) {
+                  _this12.vehicles = res.data.map(function (item) {
                     return {
                       id: item.id,
                       carNumber: item.plateNumber,
                       plateNumber: item.plateNumber,
-                      // 保留原始车牌号字段，用于接口调用
                       showCarNumber: false,
-                      // 默认隐藏部分车牌号
                       brandName: item.brandName,
                       modelName: item.modelName,
                       carType: item.carType,
                       batteryCapacity: item.batteryCapacity,
                       vin: item.vin,
                       vehicleUse: item.vehicleUse || '',
-                      // 车辆用途
                       isDefault: item.isDefault || false,
-                      // 使用接口返回的默认状态
                       userId: item.userId || 2,
-                      // 保留用户ID字段，用于接口调用
                       createTime: item.createTime,
                       updateTime: item.updateTime
                     };
                   }).sort(function (a, b) {
-                    // 按创建时间升序排序，后添加的排在后面
                     if (a.createTime && b.createTime) {
                       return new Date(a.createTime) - new Date(b.createTime);
                     }
-                    // 如果没有创建时间，按ID升序排序
                     return a.id - b.id;
                   }) || [];
                 } else if (res.status === 500) {
-                  // 没有配置汽车信息
-                  _this10.vehicles = [];
+                  _this12.vehicles = [];
                 } else {
                   uni.showToast({
                     title: res.msg || "获取车辆列表失败",
                     icon: "none",
                     duration: 2000
                   });
-                  _this10.vehicles = [];
+                  _this12.vehicles = [];
                 }
-                _context4.next = 14;
+                _context4.next = 13;
                 break;
-              case 9:
-                _context4.prev = 9;
+              case 8:
+                _context4.prev = 8;
                 _context4.t0 = _context4["catch"](1);
                 console.error('获取车辆列表失败:', _context4.t0);
                 uni.showToast({
@@ -1028,22 +871,22 @@ var _default = {
                   icon: "none",
                   duration: 2000
                 });
-                _this10.vehicles = [];
-              case 14:
-                _context4.prev = 14;
-                _this10.loading = false;
-                return _context4.finish(14);
-              case 17:
+                _this12.vehicles = [];
+              case 13:
+                _context4.prev = 13;
+                _this12.loading = false;
+                return _context4.finish(13);
+              case 16:
               case "end":
                 return _context4.stop();
             }
           }
-        }, _callee4, null, [[1, 9, 14, 17]]);
+        }, _callee4, null, [[1, 8, 13, 16]]);
       }))();
     },
-    // 重置表单
+    // ========== 表单操作 ==========
     resetForm: function resetForm() {
-      this.plateNumber = ['', '', '', '', '', '', '', '']; // 重置车牌号数组
+      this.plateNumber = ['', '', '', '', '', '', '', ''];
       this.selectedProvince = '';
       this.carNumberInput = '';
       this.carSegments = [];
@@ -1053,31 +896,30 @@ var _default = {
       this.inputFocused = false;
       this.focusIndex = 0;
       this.editingVehicle = null;
-      this.selectedBrand = ''; // 重置车辆品牌选择
-      this.selectedModel = ''; // 重置车辆型号输入
+      this.selectedBrand = '';
+      this.selectedModel = '';
     },
-    // 提交保存
     handleSave: function handleSave() {
-      var _this11 = this;
+      var _this13 = this;
       return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee5() {
         var vehicleParams, res, successMsg, params;
         return _regenerator.default.wrap(function _callee5$(_context5) {
           while (1) {
             switch (_context5.prev = _context5.next) {
               case 0:
-                if (!(_this11.submitLock || _this11.isSaving)) {
+                if (!(_this13.submitLock || _this13.isSaving)) {
                   _context5.next = 2;
                   break;
                 }
                 return _context5.abrupt("return");
               case 2:
-                if (_this11.validateCarNumber()) {
+                if (_this13.validateCarNumber()) {
                   _context5.next = 4;
                   break;
                 }
                 return _context5.abrupt("return");
               case 4:
-                if (!(typeof _this11.selectedUse !== 'number')) {
+                if (!(typeof _this13.selectedUse !== 'number')) {
                   _context5.next = 7;
                   break;
                 }
@@ -1089,7 +931,7 @@ var _default = {
                 });
                 return _context5.abrupt("return");
               case 7:
-                if (_this11.selectedBrand) {
+                if (_this13.selectedBrand) {
                   _context5.next = 10;
                   break;
                 }
@@ -1101,7 +943,7 @@ var _default = {
                 });
                 return _context5.abrupt("return");
               case 10:
-                if (_this11.selectedModel) {
+                if (_this13.selectedModel) {
                   _context5.next = 13;
                   break;
                 }
@@ -1113,42 +955,28 @@ var _default = {
                 });
                 return _context5.abrupt("return");
               case 13:
-                _this11.submitLock = true;
-                _this11.isSaving = true;
+                _this13.submitLock = true;
+                _this13.isSaving = true;
                 _context5.prev = 15;
-                // 构造参数
                 vehicleParams = {
-                  userId: _this11.userInfo.userId || 0,
-                  // 用户ID
-                  plateNumber: _this11.fullCarNumber,
-                  // 车牌号
-                  brandName: _this11.selectedBrand,
-                  // 车品牌名
-                  modelName: _this11.selectedModel,
-                  // 车辆型号
-                  carType: _this11.selectedUse,
-                  // 车辆用途，0-私家车，1-网约车，2-出租车，3-物流/商用车
+                  userId: _this13.userInfo.userId || 0,
+                  plateNumber: _this13.fullCarNumber,
+                  brandName: _this13.selectedBrand,
+                  modelName: _this13.selectedModel,
+                  carType: _this13.selectedUse,
                   batteryCapacity: 0,
-                  // 电池度数，暂时为0
                   vin: "",
-                  // 车辆识别码，暂时为空
-                  isDefault: _this11.isDefault ? 1 : 0 // 是否设为默认车辆，1为默认，0为非默认
+                  isDefault: _this13.isDefault ? 1 : 0
                 };
-
-                if (_this11.editingVehicle) {
-                  // 编辑操作 - 使用同一个InsertUserVehicles接口，需要包含车辆ID
+                if (_this13.editingVehicle) {
                   params = [_objectSpread(_objectSpread({}, vehicleParams), {}, {
-                    id: _this11.editingVehicle.id // 车辆ID
+                    id: _this13.editingVehicle.id
                   })];
-
                   successMsg = "车辆信息更新成功";
                 } else {
-                  // 添加操作
                   params = [vehicleParams];
                   successMsg = "车辆绑定成功";
                 }
-
-                // 调用接口
                 _context5.next = 20;
                 return (0, _charging.bindVehicle)(params);
               case 20:
@@ -1159,15 +987,12 @@ var _default = {
                     icon: "success",
                     duration: 2000
                   });
-                  // 更新成功后，重新获取车辆列表
-                  _this11.getVehiclesList();
-                  // 清空表单
-                  _this11.resetForm();
-                  // 隐藏表单，显示车辆列表
-                  _this11.showAddForm = false;
+                  _this13.getVehiclesList();
+                  _this13.resetForm();
+                  _this13.showAddForm = false;
                 } else {
                   uni.showToast({
-                    title: res.data.msg || (_this11.editingVehicle ? "更新失败" : "绑定失败"),
+                    title: res.data.msg || (_this13.editingVehicle ? "更新失败" : "绑定失败"),
                     icon: "none",
                     duration: 2000,
                     image: "/static/icons/error.png"
@@ -1187,8 +1012,8 @@ var _default = {
                 });
               case 28:
                 _context5.prev = 28;
-                _this11.isSaving = false;
-                _this11.submitLock = false;
+                _this13.isSaving = false;
+                _this13.submitLock = false;
                 return _context5.finish(28);
               case 32:
               case "end":
@@ -1198,27 +1023,22 @@ var _default = {
         }, _callee5, null, [[15, 24, 28, 32]]);
       }))();
     },
-    // 验证车辆
+    // ========== 车辆认证相关 ==========
     verifyVehicle: function verifyVehicle(vehicle) {
       this.selectedVehicle = vehicle;
       this.showCertification = true;
-      // 初始化认证表单数据
       this.certificationForm = {
         plateNumber: vehicle.plateNumber,
         vin: vehicle.vin || '',
         registerDate: ''
       };
-      // 格式化车牌号分段显示
       this.formatCertCarNumber(vehicle.plateNumber);
     },
-    // 格式化认证表单的车牌号分段显示
     formatCertCarNumber: function formatCertCarNumber(plateNumber) {
       if (!plateNumber) {
         this.certCarSegments = Array(7).fill('');
         return;
       }
-
-      // 去掉省份后的部分
       var numberPart = plateNumber.substring(1);
       var segments = Array(7).fill('');
       if (numberPart) {
@@ -1230,16 +1050,8 @@ var _default = {
       }
       this.certCarSegments = segments;
     },
-    // 格式化认证车牌号
-    // formatCertCarNumber(carNumber) {
-    //     if (!carNumber) return '';
-    //     this.certificationForm.plateNumber = carNumber;
-    //     const segments = carNumber.slice(1).split('');
-    //     this.certCarSegments = segments;
-    // },
-    // 删除车辆
     deleteVehicle: function deleteVehicle(vehicle) {
-      var _this12 = this;
+      var _this14 = this;
       return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee7() {
         return _regenerator.default.wrap(function _callee7$(_context7) {
           while (1) {
@@ -1260,10 +1072,9 @@ var _default = {
                                 break;
                               }
                               _context6.prev = 1;
-                              // 构造删除请求参数
                               params = [{
-                                id: vehicle.id // 车辆ID
-                              }]; // 调用删除车辆接口
+                                id: vehicle.id
+                              }];
                               _context6.next = 5;
                               return (0, _charging.deleteVehicle)(params);
                             case 5:
@@ -1274,9 +1085,7 @@ var _default = {
                                   icon: "success",
                                   duration: 2000
                                 });
-
-                                // 删除成功后，重新获取车辆列表
-                                _this12.getVehiclesList();
+                                _this14.getVehiclesList();
                               } else {
                                 uni.showToast({
                                   title: _res.msg || "删除失败",
@@ -1318,30 +1127,26 @@ var _default = {
         }, _callee7);
       }))();
     },
-    // 显示车辆选项
     showVehicleOptions: function showVehicleOptions(vehicle) {
-      var _this13 = this;
-      // 这里可以实现显示车辆更多选项的逻辑
+      var _this15 = this;
       uni.showActionSheet({
         itemList: ['设为默认', '修改信息', '删除车辆'],
         success: function success(res) {
           switch (res.tapIndex) {
             case 0:
-              _this13.setDefaultVehicle(vehicle);
+              _this15.setDefaultVehicle(vehicle);
               break;
             case 1:
-              _this13.editVehicle(vehicle);
+              _this15.editVehicle(vehicle);
               break;
             case 2:
-              _this13.deleteVehicle(vehicle);
+              _this15.deleteVehicle(vehicle);
               break;
           }
         }
       });
     },
-    // 滚动到表单区域
     scrollToForm: function scrollToForm() {
-      // 滚动到表单区域
       uni.createSelectorQuery().in(this).select('.cert-form').boundingClientRect(function (rect) {
         if (rect) {
           uni.pageScrollTo({
@@ -1351,16 +1156,15 @@ var _default = {
         }
       }).exec();
     },
-    // 提交车辆认证
     submitCertification: function submitCertification() {
-      var _this14 = this;
+      var _this16 = this;
       return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee8() {
         var vehicleData, res, vehicleIndex;
         return _regenerator.default.wrap(function _callee8$(_context8) {
           while (1) {
             switch (_context8.prev = _context8.next) {
               case 0:
-                if (_this14.certificationForm.vin) {
+                if (_this16.certificationForm.vin) {
                   _context8.next = 3;
                   break;
                 }
@@ -1371,7 +1175,7 @@ var _default = {
                 });
                 return _context8.abrupt("return");
               case 3:
-                if (!(_this14.certificationForm.vin.length !== 17)) {
+                if (!(_this16.certificationForm.vin.length !== 17)) {
                   _context8.next = 6;
                   break;
                 }
@@ -1383,30 +1187,20 @@ var _default = {
                 return _context8.abrupt("return");
               case 6:
                 _context8.prev = 6;
-                _this14.isSaving = true;
-
-                // 构造请求数据
+                _this16.isSaving = true;
                 vehicleData = _objectSpread({
-                  id: _this14.selectedVehicle.id,
-                  // 车辆信息ID（修改时需要）
-                  userId: _this14.selectedVehicle.userId || 2,
-                  // 用户ID
-                  plateNumber: _this14.selectedVehicle.plateNumber,
-                  // 车牌号
-                  brandName: _this14.selectedVehicle.brandName || '',
-                  // 车品牌名
-                  modelName: _this14.selectedVehicle.modelName || '',
-                  // 车辆型号
-                  carType: _this14.selectedVehicle.carType || 0,
-                  // 新能源类型
-                  batteryCapacity: _this14.selectedVehicle.batteryCapacity || 0,
-                  // 电池度数
-                  vin: _this14.certificationForm.vin,
-                  // 车辆识别码
-                  isDefault: _this14.selectedVehicle.isDefault ? 1 : 0
-                }, _this14.certificationForm.registerDate && {
-                  registerDate: _this14.certificationForm.registerDate
-                }); // 调用绑定车辆接口
+                  id: _this16.selectedVehicle.id,
+                  userId: _this16.selectedVehicle.userId || 2,
+                  plateNumber: _this16.selectedVehicle.plateNumber,
+                  brandName: _this16.selectedVehicle.brandName || '',
+                  modelName: _this16.selectedVehicle.modelName || '',
+                  carType: _this16.selectedVehicle.carType || 0,
+                  batteryCapacity: _this16.selectedVehicle.batteryCapacity || 0,
+                  vin: _this16.certificationForm.vin,
+                  isDefault: _this16.selectedVehicle.isDefault ? 1 : 0
+                }, _this16.certificationForm.registerDate && {
+                  registerDate: _this16.certificationForm.registerDate
+                });
                 _context8.next = 11;
                 return (0, _charging.bindVehicle)([vehicleData]);
               case 11:
@@ -1417,20 +1211,15 @@ var _default = {
                     icon: 'success',
                     duration: 2000
                   });
-
-                  // 更新本地车辆数据
-                  vehicleIndex = _this14.vehicles.findIndex(function (v) {
-                    return v.id === _this14.selectedVehicle.id;
+                  vehicleIndex = _this16.vehicles.findIndex(function (v) {
+                    return v.id === _this16.selectedVehicle.id;
                   });
                   if (vehicleIndex !== -1) {
-                    _this14.vehicles[vehicleIndex].vin = _this14.certificationForm.vin;
+                    _this16.vehicles[vehicleIndex].vin = _this16.certificationForm.vin;
                   }
-
-                  // 关闭认证界面
                   setTimeout(function () {
-                    _this14.showCertification = false;
-                    // 重新获取车辆列表，确保数据最新
-                    _this14.getVehiclesList();
+                    _this16.showCertification = false;
+                    _this16.getVehiclesList();
                   }, 1000);
                 } else {
                   uni.showToast({
@@ -1452,7 +1241,7 @@ var _default = {
                 });
               case 19:
                 _context8.prev = 19;
-                _this14.isSaving = false;
+                _this16.isSaving = false;
                 return _context8.finish(19);
               case 22:
               case "end":
@@ -1462,34 +1251,24 @@ var _default = {
         }, _callee8, null, [[6, 15, 19, 22]]);
       }))();
     },
-    // 设为默认车辆
     setDefaultVehicle: function setDefaultVehicle(vehicle) {
-      var _this15 = this;
+      var _this17 = this;
       return (0, _asyncToGenerator2.default)( /*#__PURE__*/_regenerator.default.mark(function _callee9() {
         var data, res;
         return _regenerator.default.wrap(function _callee9$(_context9) {
           while (1) {
             switch (_context9.prev = _context9.next) {
               case 0:
-                // 构造请求数据，传递所有必要的参数
                 data = [{
                   id: vehicle.id,
-                  // 车辆信息ID
                   userId: vehicle.userId || 2,
-                  // 用户ID
                   plateNumber: vehicle.plateNumber,
-                  // 车牌号
                   brandName: vehicle.brandName,
-                  // 车品牌名
                   modelName: vehicle.modelName,
-                  // 车辆型号
                   carType: vehicle.carType,
-                  // 新能源类型 0-纯电 1-插混/增程
                   batteryCapacity: vehicle.batteryCapacity,
-                  // 电池度数
                   vin: vehicle.vin,
-                  // 车辆识别码
-                  isDefault: 1 // 设为默认车辆，1为默认，0为非默认
+                  isDefault: 1
                 }];
                 _context9.prev = 1;
                 _context9.next = 4;
@@ -1502,9 +1281,7 @@ var _default = {
                     icon: "success",
                     duration: 2000
                   });
-
-                  // 更新本地车辆列表，将当前车辆设为默认，其他车辆设为非默认
-                  _this15.vehicles.forEach(function (v) {
+                  _this17.vehicles.forEach(function (v) {
                     v.isDefault = v.id === vehicle.id ? 1 : 0;
                   });
                 } else {
@@ -1533,71 +1310,46 @@ var _default = {
         }, _callee9, null, [[1, 8]]);
       }))();
     },
-    // 编辑车辆信息
     editVehicle: function editVehicle(vehicle) {
       this.editingVehicle = vehicle;
-      // 填充表单数据
       if (vehicle && vehicle.plateNumber) {
         var fullPlate = vehicle.plateNumber;
-
-        // 将车牌号转换为数组格式，用于car-plate-edit组件
         var plateArray = fullPlate.split('');
-        // 确保数组长度为8（新能源车牌），不足则补空字符串
         while (plateArray.length < 8) {
           plateArray.push('');
         }
         this.plateNumber = plateArray;
-
-        // 更新selectedProvince和carNumberInput以保持与原有逻辑兼容
-        this.selectedProvince = fullPlate[0]; // 省份位
-        this.carNumberInput = fullPlate.substring(1); // 剩余部分
-
-        // 设置车辆用途
+        this.selectedProvince = fullPlate[0];
+        this.carNumberInput = fullPlate.substring(1);
         this.selectedUse = typeof vehicle.carType === 'number' ? vehicle.carType : '';
-        // 设置是否为默认车辆，将数字转换为布尔值（1为默认，0为非默认）
         this.isDefault = vehicle.isDefault === 1 || false;
-        // 设置车辆品牌
         this.selectedBrand = vehicle.brandName || '';
-        // 设置车辆型号
         this.selectedModel = vehicle.modelName || '';
-        // 显示编辑表单
         this.showAddForm = true;
       }
     },
-    // 上传行驶证图片
     uploadLicense: function uploadLicense() {
-      var _this16 = this;
-      // 调用系统相机/相册选择图片
+      var _this18 = this;
       uni.chooseImage({
         count: 1,
         sizeType: ['compressed'],
         sourceType: ['camera', 'album'],
         success: function success(res) {
           var tempFilePaths = res.tempFilePaths;
-
-          // 模拟行驶证识别（实际项目中会调用OCR接口）
           uni.showLoading({
             title: '识别行驶证信息...'
           });
-
-          // 模拟识别延迟
           setTimeout(function () {
             uni.hideLoading();
-
-            // 模拟识别结果（实际项目中从OCR接口获取）
             var ocrResult = {
               plateNumber: '京A12345',
               vin: 'LBVFP19038S000001',
               registerDate: '2023-01-01'
             };
-
-            // 填充到表单
-            _this16.certificationForm.plateNumber = ocrResult.plateNumber;
-            _this16.certificationForm.vin = ocrResult.vin;
-            _this16.certificationForm.registerDate = ocrResult.registerDate;
-
-            // 更新车牌号分段显示
-            _this16.formatCertCarNumber(ocrResult.plateNumber);
+            _this18.certificationForm.plateNumber = ocrResult.plateNumber;
+            _this18.certificationForm.vin = ocrResult.vin;
+            _this18.certificationForm.registerDate = ocrResult.registerDate;
+            _this18.formatCertCarNumber(ocrResult.plateNumber);
             uni.showToast({
               title: '识别成功',
               icon: 'success'
@@ -1609,60 +1361,7 @@ var _default = {
         }
       });
     }
-  }, (0, _defineProperty2.default)(_methods, "uploadLicense", function uploadLicense() {
-    var _this17 = this;
-    // 调用系统相机/相册选择图片
-    uni.chooseImage({
-      count: 1,
-      sizeType: ['compressed'],
-      sourceType: ['camera', 'album'],
-      success: function success(res) {
-        var tempFilePaths = res.tempFilePaths;
-
-        // 模拟行驶证识别（实际项目中会调用OCR接口）
-        uni.showLoading({
-          title: '识别行驶证信息...'
-        });
-
-        // 模拟识别延迟
-        setTimeout(function () {
-          uni.hideLoading();
-
-          // 模拟识别结果（实际项目中从OCR接口获取）
-          var ocrResult = {
-            plateNumber: '京A12345',
-            vin: 'LBVFP19038S000001',
-            registerDate: '2023-01-01'
-          };
-
-          // 填充到表单
-          _this17.certificationForm.plateNumber = ocrResult.plateNumber;
-          _this17.certificationForm.vin = ocrResult.vin;
-          _this17.certificationForm.registerDate = ocrResult.registerDate;
-
-          // 更新车牌号分段显示
-          _this17.formatCertCarNumber(ocrResult.plateNumber);
-          uni.showToast({
-            title: '识别成功',
-            icon: 'success'
-          });
-        }, 1500);
-      },
-      fail: function fail(err) {
-        console.log('选择图片失败', err);
-      }
-    });
-  }), (0, _defineProperty2.default)(_methods, "scrollToForm", function scrollToForm() {
-    // 找到表单元素并滚动到视图
-    uni.createSelectorQuery().select('.cert-form').boundingClientRect(function (rect) {
-      if (rect) {
-        uni.pageScrollTo({
-          scrollTop: rect.top + uni.pageScrollGetScrollTop(),
-          duration: 300
-        });
-      }
-    }).exec();
-  }), _methods)
+  }
 };
 exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 2)["default"]))

@@ -367,13 +367,25 @@ var _default = {
       this.refundRemark = '';
       this.showRefund = true;
     },
-    // 金额格式化：强制保留2位小数、禁止负数、禁止0值
+    // 处理金额输入，防止前导零但允许小数输入
+    handleAmountInput: function handleAmountInput(type) {
+      if (type === 'recharge' && this.rechargeAmount === '0' && !this.rechargeAmount.includes('.')) {
+        this.rechargeAmount = '';
+      } else if (type === 'initial' && this.newUser.initialBalance === '0' && !this.newUser.initialBalance.includes('.')) {
+        this.newUser.initialBalance = '';
+      } else if (type === 'refund' && this.refundAmount === '0' && !this.refundAmount.includes('.')) {
+        this.refundAmount = '';
+      }
+    },
+    // 金额格式化：强制保留2位小数、禁止负数、禁止0值、去除前导零
     formatNumber: function formatNumber(type) {
       var val = 0;
       if (type === 'initial') val = this.newUser.initialBalance;
       if (type === 'recharge') val = this.rechargeAmount;
       if (type === 'refund') val = this.refundAmount;
-      // 处理非数字/负数/0
+
+      // 处理非数字/负数/0，去除前导零
+      val = String(val).replace(/^0+(?=\d|\.)/, ''); // 去除前导零，包括"00.5"这样的情况
       val = Number(val) > 0 ? Number(val).toFixed(2) : 0;
       if (type === 'initial') this.newUser.initialBalance = val;
       if (type === 'recharge') this.rechargeAmount = val;

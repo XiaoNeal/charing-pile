@@ -210,22 +210,31 @@ var _default = {
                 return _request.default.get("/chargePile/piles/GetChargingRecordByUserId?userId=".concat(userId, "&pageNum=").concat(_this.pageNum, "&pageSize=").concat(_this.pageSize, "&orderType=1"));
               case 9:
                 res = _context.sent;
-                if (res && res.status === 200 && Array.isArray(res.data)) {
-                  newRecords = res.data.map(function (record) {
-                    var startTime = new Date(record.startTime);
-                    var endTime = new Date(record.endTime);
+                if (res && res.status === 200 && res.data && Array.isArray(res.data.content)) {
+                  newRecords = res.data.content.map(function (record) {
+                    var formatDateString = function formatDateString(dateStr) {
+                      if (!dateStr) return null;
+                      return dateStr.replace(/-/g, '/');
+                    };
+                    var startTime = new Date(formatDateString(record.startTime));
+                    var endTime = record.endTime ? new Date(formatDateString(record.endTime)) : new Date();
                     var durationMs = endTime - startTime;
                     var hours = Math.floor(durationMs / (1000 * 60 * 60));
                     var minutes = Math.floor(durationMs % (1000 * 60 * 60) / (1000 * 60));
+                    var seconds = Math.floor(durationMs % (1000 * 60) / 1000);
                     var durationStr = '';
                     if (hours > 0) {
                       durationStr += "".concat(hours, "\u5C0F\u65F6");
                     }
-                    if (minutes > 0) {
+                    if (minutes > 0 || hours > 0) {
                       durationStr += "".concat(minutes, "\u5206");
                     }
+                    if (seconds > 0) {
+                      durationStr += "".concat(seconds, "\u79D2");
+                    }
                     var formatTime = function formatTime(dateStr) {
-                      var date = new Date(dateStr);
+                      if (!dateStr) return '--:--';
+                      var date = new Date(formatDateString(dateStr));
                       var month = String(date.getMonth() + 1).padStart(2, '0');
                       var day = String(date.getDate()).padStart(2, '0');
                       var hours = String(date.getHours()).padStart(2, '0');
@@ -235,11 +244,11 @@ var _default = {
                     var timeRange = "".concat(formatTime(record.startTime), "-").concat(formatTime(record.endTime));
                     return {
                       pileName: record.pileNo || '未知充电桩',
-                      status: record.status === 1 ? '已完成' : '进行中',
+                      status: record.endTime ? '已完成' : '进行中',
                       time: timeRange,
                       discharge: parseFloat(record.actualElectricity) || 0,
                       income: (parseFloat(record.actualMoney) || 0).toFixed(2),
-                      duration: durationStr || '0分'
+                      duration: durationStr || '0秒'
                     };
                   });
                   if (_this.pageNum === 0) {

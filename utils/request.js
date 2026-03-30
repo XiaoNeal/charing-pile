@@ -34,7 +34,8 @@ const isRetryableError = (errMsg) => {
     'CONNECTION_REFUSED',
     'CONNECTION_TIMED_OUT',
     'NETWORK_ERROR',
-    'TIMEOUT'
+    'TIMEOUT',
+    'canceled' // 添加canceled错误，允许重试
   ];
   return retryableErrors.some(error => errMsg.includes(error));
 }

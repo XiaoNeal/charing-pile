@@ -131,15 +131,16 @@ export default {
         };
     },
     methods: {
-        navigateBack() {
-            uni.navigateBack();
-        },
+        // navigateBack() {
+        //     uni.navigateBack();
+        // },
 
         markAsRead(index) {
             if (!this.notifications[index].isRead) {
                 this.notifications[index].isRead = true;
                 // 这里可以调用API更新服务器上的通知状态
                 this.updateNotificationStatus(this.notifications[index].id, true);
+                
             }
         },
 
@@ -200,6 +201,8 @@ export default {
             try {
                 // 调用后端API更新通知已读状态
                 const response = await updateIsReadByUserControlSuggestionId(id, isRead ? 1 : 0);
+                // 触发事件通知 my.vue 页面更新未读通知数量
+                uni.$emit('notificationRead');
                 console.log(`更新通知ID: ${id} 状态为: ${isRead ? '已读' : '未读'}`, response);
             } catch (error) {
                 console.error('更新通知状态失败:', error);

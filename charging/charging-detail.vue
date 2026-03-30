@@ -105,7 +105,7 @@
                 </view>
               </view>
               <view v-if="currentStep === 2 && connectionStatus === 'insert-gun'" class="fixed-bottom-button">
-                <button class="operation-btn" @click="simulateGunInserted">
+                <!-- <button class="operation-btn" @click="simulateGunInserted">
                   {{ connectorStatus === 2 && workStatus === 0 ? '已插入充电枪' :
                     (connectorStatus === 2 && workStatus !== 0 ? '充电桩数据异常,请稍后重试！' :
                       (connectorStatus === 4 ? '请重新拔插枪' :
@@ -113,12 +113,20 @@
                           '充电枪状态正在加载'))) }}
                   <view class="loading-indicator"
                     :class="{ loading: !connectorStatusCheckTimerExpired && connectorStatus !== 2 }"></view>
+                </button> -->
+
+
+                <button class="operation-btn" @click="simulateGunInserted">
+                  {{ getConnectorStatusText() }}
+                  <view class="loading-indicator" :class="{ loading: isConnectorStatusLoading }">
+                  </view>
                 </button>
               </view>
             </view>
 
             <!-- 已连接阶段 - 仅在未充电时显示 -->
-            <view v-else-if="connectionStatus === 'connected' && workStatus === 0 && !isCharging"
+            <view
+              v-else-if="connectionStatus === 'connected' && ((workStatus === 0 || (workStatus >= 10 && workStatus <= 13)) && !isCharging)"
               class="connection-step" key="connected">
               <view class="connection-status">
                 <text class="status-text">{{ getConnectionStatusText() }}</text>
@@ -136,10 +144,10 @@
                 <image src="@/static/car-connected.svg" mode="widthFix" class="car-icon"></image>
               </view>
 
-              <!-- 充电模式选择 -->
+              <!-- 充电/放电模式选择 -->
               <view class="charging-modes">
                 <view class="mode-title" style="margin-bottom:10px">
-                  <text>充电模式选择</text>
+                  <text>{{ isDischargeMode ? '放电模式选择' : '充电模式选择' }}</text>
                   <text class="current-price">{{ currentPrice && !isNaN(currentPrice) ? Number(currentPrice).toFixed(2)
                     :
                     '--' }}币/度</text>
@@ -147,7 +155,7 @@
                 <view class="mode-list">
                   <view class="mode-item" :class="{ active: selectedMode === 'full' }" @click="selectMode('full')">
                     <view class="mode-info">
-                      <text class="mode-name">充满</text>
+                      <text class="mode-name">{{ isDischargeMode ? '放完' : '充满' }}</text>
                       <!-- <text class="mode-desc">{{ estimatedDurations.full }}</text> -->
                     </view>
                   </view>
@@ -191,7 +199,7 @@
               <!-- 风险提示 -->
               <view class="risk-warning">
                 <text class="warning-text">
-                  点击开始充电即代表已阅读并同意
+                  点击开始{{ isDischargeMode ? '放电' : '充电' }}即代表已阅读并同意
                   <text style="color: #4488FB; text-decoration: underline;" @click.stop="handleRiskWarningClick">
                     充电桩使用风险提示
                   </text>
@@ -200,35 +208,38 @@
               <view v-if="currentStep === 2 && connectionStatus === 'connected' && !isCharging"
                 class="fixed-bottom-button">
                 <button class="operation-btn" style="margin-top:unset" @click="readyToCharge">
-                  立即开始充电
+                  立即开始{{ isDischargeMode ? '放电' : '充电' }}
                 </button>
               </view>
             </view>
           </transition>
 
-          <!-- 充电中状态 -->
+          <!-- 充电/放电中状态 -->
           <view v-if="connectionStatus === 'connected' && isCharging" class="charging-status">
             <view class="connection-status" style="margin-bottom:10rpx">
               <text class="status-text">{{ getWorkStatusText() }}</text>
 
               <view class="status-desc">
-                <text v-show="workStatus == 4 && batteryLevel > 0">
+                <text
+                  v-show="((workStatus >= 4 && workStatus <= 8) || (workStatus >= 14 && workStatus <= 18)) && batteryLevel > 0">
                   {{ getBatteryLevel(true) }}%
                 </text>
               </view>
               <view class="battery-status">
-                <image src="@/static/电量.svg" mode="widthFix" v-show="workStatus == 4 && batteryLevel > 0"
+                <image src="@/static/电量.svg" mode="widthFix"
+                  v-show="((workStatus >= 4 && workStatus <= 8) || (workStatus >= 14 && workStatus <= 18)) && batteryLevel > 0"
                   style="width:24rpx;height:24rpx;margin-right:8rpx;vertical-align:middle;"></image>
-                <text class="status-tips" v-show="workStatus === 4 && batteryLevel > 0">剩余电量</text>
+                <text class="status-tips"
+                  v-show="((workStatus >= 4 && workStatus <= 8) || (workStatus >= 14 && workStatus <= 18)) && batteryLevel > 0">剩余电量</text>
               </view>
             </view>
             <view class="status-image-container">
               <image
-                :src="workStatus === 4 ? 'https://iems.neiic.com/wechatImage/images/car-charing.gif' : '/static/car-connected.svg'"
+                :src="((workStatus >= 4 && workStatus <= 8) || (workStatus >= 14 && workStatus <= 18)) ? 'https://iems.neiic.com/wechatImage/images/car-charing.gif' : '/static/car-connected.svg'"
                 mode="widthFix" style="width:249px;height:96px" class="status-icon" />
             </view>
 
-            <!-- 充电数据显示区域 -->
+            <!-- 充电/放电数据显示区域 -->
             <view class="charging-data">
               <view style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20rpx;">
                 <text class="mode-title">{{ isDischargeMode ? '放电状态' : '充电状态' }}</text>
@@ -247,12 +258,13 @@
 
               <view class="data-row">
                 <view class="data-item">
-                  <text class="data-value">{{ workStatus == 4 ? chargingData.power : 0 }} kWh</text>
-                  <text class="data-label">{{ isDischargeMode ? '放电度数' : '充电度数' }}</text>
+                  <text class="data-value">{{ ((workStatus >= 4 && workStatus <= 8) || (workStatus >= 14 && workStatus <=
+                    18)) ? chargingData.power : 0 }} kWh</text>
+                        <text class="data-label">{{ isDischargeMode ? '放电度数' : '充电度数' }}</text>
                 </view>
                 <view class="data-item">
                   <!-- <text class="data-value">{{ deviceLists && deviceLists[0].energyData &&
-                    deviceLists[0].energyData.workStatus == 4 ? chargingData.duration : '00:00:00' }}
+                    ((deviceLists[0].energyData.workStatus >= 4 && deviceLists[0].energyData.workStatus <= 8) || (deviceLists[0].energyData.workStatus >= 14 && deviceLists[0].energyData.workStatus <= 18)) ? chargingData.duration : '00:00:00' }}
                   </text> -->
 
                   <text class="data-value">{{ chargingData.duration }}
@@ -266,29 +278,32 @@
               </view>
               <view class="data-row">
                 <view class="data-item">
-                  <text class="data-value">{{ workStatus >= 4 ? chargingData.voltage : 0 }}V</text>
-                  <text class="data-label">电压</text>
+                  <text class="data-value">{{ ((workStatus >= 4 && workStatus <= 8) || (workStatus >= 14 && workStatus <=
+                    18)) ? chargingData.voltage : 0 }}V</text>
+                        <text class="data-label">电压</text>
                 </view>
                 <view class="data-item">
-                  <text class="data-value">{{ workStatus >= 4 ? chargingData.current : 0 }}A</text>
-                  <text class="data-label">电流</text>
+                  <text class="data-value">{{ ((workStatus >= 4 && workStatus <= 8) || (workStatus >= 14 && workStatus <=
+                    18)) ? chargingData.current : 0 }}A</text>
+                        <text class="data-label">电流</text>
                 </view>
                 <view class="data-item">
-                  <text class="data-value">{{ workStatus >= 4 ? (chargingData.powerValue).toFixed(2) : 0
-                  }}kW</text>
-                  <text class="data-label">功率</text>
+                  <text class="data-value">{{ ((workStatus >= 4 && workStatus <= 8) || (workStatus >= 14 && workStatus <=
+                    18)) ? (chargingData.powerValue).toFixed(2) : 0 }}kW</text>
+                        <text class="data-label">功率</text>
                 </view>
               </view>
             </view>
-            <!-- 步骤2：结束充电按钮 -->
+            <!-- 步骤2：结束充电/放电按钮 -->
             <view v-if="currentStep === 2 && connectionStatus === 'connected' && isCharging"
               class="fixed-bottom-button">
 
-              <button class="operation-btn danger" :class="{ 'disabled': isStoppingCharging || workStatus !== 4 }"
-                :disabled="isStoppingCharging || workStatus !== 4" @click="stopCharging">
-                {{ workStatus !== 4 ? (isDischargeMode ? '放电准备中...' : '充电准备中...') : (isDischargeMode ? '结束放电' : '结束充电')
-                }}
-              </button>
+              <button class="operation-btn danger"
+                :class="{ 'disabled': isStoppingCharging || (!((workStatus >= 4 && workStatus <= 8) || (workStatus >= 14 && workStatus <= 18))) }"
+                :disabled="isStoppingCharging || (!((workStatus >= 4 && workStatus <= 8) || (workStatus >= 14 && workStatus <= 18)))"
+                @click="stopCharging">
+                {{ (!((workStatus >= 4 && workStatus <= 8) || (workStatus >= 14 && workStatus <= 18))) ? (isDischargeMode
+                  ? '放电准备中...' : '充电准备中...') : (isDischargeMode ? '结束放电' : '结束充电') }} </button>
             </view>
           </view>
         </view>
@@ -560,6 +575,8 @@ export default {
       // 倒计时相关
       remainingSeconds: 0,
       countdownTimer: null,
+      // 充电时长更新定时器
+      durationUpdateTimer: null,
       // 倒计时开始时间，用于刷新页面后恢复倒计时
       countdownStartTime: null,
 
@@ -630,7 +647,9 @@ export default {
 
       // 客服弹窗相关
       showCustomerServicePopup: false,
-      wechatQrCodeUrl: ''
+      wechatQrCodeUrl: '',
+      initConnectorStatus: false,
+
     };
   },
 
@@ -652,39 +671,36 @@ export default {
 
         // 无论 connectorStatus 是什么，都尝试获取它的值
         let currentConnectorStatus = 0;
-        if (newDeviceLists && newDeviceLists.length > 0) {
-          const connectorStatusValue = newDeviceLists[0].energyData.connectorStatus;
-          // 只有当 connectorStatus 不是 '--' 时才更新
-          if (connectorStatusValue !== '--') {
-            currentConnectorStatus = connectorStatusValue;
-            // 更新 connectorStatus，触发 watcher
-            this.connectorStatus = currentConnectorStatus;
-          }
-        }
-        // 无充电桩信息时，不处理Socket数据
+        // if (newDeviceLists && newDeviceLists.length > 0) {
+        //   const connectorStatusValue = newDeviceLists[0].energyData.connectorStatus;
+        //   // 只有当 connectorStatus 不是 '--' 时才更新
+        //   if (connectorStatusValue !== '--') {
+        //     currentConnectorStatus = parseInt(connectorStatusValue) || 0;
+        //     // 更新 connectorStatus，触发 watcher
+        //     this.connectorStatus = currentConnectorStatus;
+        //   }
+        // }
+
+        // 无充电桩信息时，只更新connectorStatus，不处理其他数据
         if (!this.scannedPileInfo?.qrId) {
-          console.log(this.scannedPileInfo, newDeviceLists, '未获取到充电桩信息，暂不处理Socket数据');
+          console.log(this.scannedPileInfo, newDeviceLists, '未获取到充电桩信息，只处理connectorStatus更新');
           return;
         }
 
         if (!newDeviceLists || newDeviceLists.length === 0) return;
         const energyData = newDeviceLists[0].energyData;
-        if (!energyData) return;
-
-        // 添加对connectorStatus的更新
-        if (newDeviceLists && newDeviceLists.length > 0 && newDeviceLists[0].energyData) {
-          this.connectorStatus = newDeviceLists[0].energyData.connectorStatus;
-        }
-
-        // 如果正在充电中，即使connectorStatus不是2，也继续处理数据
-        if (this.connectorStatus != 2 && !this.isCharging) {
-          // 如果connectorStatus等于4，调用handleSettlement
-          if (this.connectorStatus == 4 && this.currentStep == 2 && this.isCharging) {
-            this.handleSettlement();
-          }
+        if (!energyData) {
+          console.log('energyData 为空，不处理其他数据');
           return;
         }
 
+        // 添加对connectorStatus的更新
+        // if (newDeviceLists && newDeviceLists.length > 0 && newDeviceLists[0].energyData) {
+
+        // }
+        // console.log(energyData.connectorStatus, "connectorStatus", newDeviceLists)
+
+        this.connectorStatus = energyData.connectorStatus;
         // 实时显示车辆剩余电量
         this.batteryLevel = energyData.batteryLevel !== undefined ? energyData.batteryLevel : '--';
         // 处理充电度数
@@ -701,12 +717,13 @@ export default {
           voltage: energyData.dcVoltage !== '--' ? parseFloat(energyData.dcVoltage) : 0,
           current: energyData.dcCurrent !== '--' ? parseFloat(energyData.dcCurrent) : 0,
           powerValue: powerValue,
-          duration: this.calculateChargingDuration(),
+          // 充电时长由定时器自动更新，不再在这里计算
           cost: (chargeAmount * this.currentPrice),
           totalCost: (chargeAmount * this.currentPrice)
         };
         // 基于设备上报数据同步页面状态
         this.syncPageStatusByEnergyData(energyData);
+        this.loadingConnectorStatus(energyData.connectorStatus);
       },
       deep: true,
       immediate: true
@@ -766,44 +783,46 @@ export default {
     },
 
     // 添加专门监听connectorStatus的watch
-    'connectorStatus': {
-      handler(newStatus) {
-        console.log('充电枪状态:', newStatus);
+    // 'connectorStatus': {
+    //   handler(newStatus) {
+    //     console.log('充电枪状态:', newStatus);
 
-        // 清除之前的定时器（如果有）
-        if (this.connectorStatusCheckTimer) {
-          clearTimeout(this.connectorStatusCheckTimer);
-          this.connectorStatusCheckTimer = null;
-        }
+    //     // 清除之前的定时器（如果有）
+    //     if (this.connectorStatusCheckTimer) {
+    //       clearTimeout(this.connectorStatusCheckTimer);
+    //       this.connectorStatusCheckTimer = null;
+    //     }
 
-        // 清除2分钟超时定时器（如果有）
-        if (this.connectorStatusTimeoutTimer) {
-          clearTimeout(this.connectorStatusTimeoutTimer);
-          this.connectorStatusTimeoutTimer = null;
-        }
+    //     // 清除2分钟超时定时器（如果有）
+    //     if (this.connectorStatusTimeoutTimer) {
+    //       clearTimeout(this.connectorStatusTimeoutTimer);
+    //       this.connectorStatusTimeoutTimer = null;
+    //     }
 
-        // 重置过期状态
-        this.connectorStatusCheckTimerExpired = false;
+    //     // 重置过期状态
+    //     this.connectorStatusCheckTimerExpired = false;
 
-        // 只有在currentStep为2且connectionStatus为'insert-gun'状态下才启动检查
-        if (this.currentStep === 2 && this.connectionStatus === 'insert-gun') {
-          if (newStatus === 2) {
-            // 如果充电枪已连接，直接设置过期状态为false
-            this.connectorStatusCheckTimerExpired = false;
-          } else {
-            // 如果当前不是已连接状态（2），设置3秒后检查
-            this.connectorStatusCheckTimer = setTimeout(() => {
-              // 再次检查状态，确保用户没有在3秒内插入充电枪
-              if (this.connectorStatus !== 2 && this.currentStep === 2 && this.connectionStatus === 'insert-gun') {
-                this.connectorStatusCheckTimerExpired = true;
-                console.log('3秒检查期已过，充电枪仍未连接');
-              }
-            }, 3000);
-          }
-        }
-      },
-      immediate: true // 立即执行，确保初始状态正确
-    }
+    //     console.log('currentStep:', newStatus, this.currentStep, 'connectionStatus:', this.connectionStatus);
+
+    //     // 只有在currentStep为2且connectionStatus为'insert-gun'状态下才启动检查
+    //     if (this.currentStep === 2 && this.connectionStatus === 'insert-gun') {
+    //       if (newStatus === 2) {
+    //         // 如果充电枪已连接，直接设置过期状态为false
+    //         this.connectorStatusCheckTimerExpired = false;
+    //       } else {
+    //         // 如果当前不是已连接状态（2），设置3秒后检查
+    //         this.connectorStatusCheckTimer = setTimeout(() => {
+    //           // 再次检查状态，确保用户没有在3秒内插入充电枪
+    //           if (this.connectorStatus !== 2 && this.currentStep === 2 && this.connectionStatus === 'insert-gun') {
+    //             this.connectorStatusCheckTimerExpired = true;
+    //             console.log('3秒检查期已过，充电枪仍未连接');
+    //           }
+    //         }, 3000);
+    //       }
+    //     }
+    //   },
+    //   immediate: true // 立即执行，确保初始状态正确
+    // },
   },
 
   computed: {
@@ -831,14 +850,17 @@ export default {
 
     // 显示费用（充电过程中）
     displayCost() {
-      if (this.workStatus == 4) {
+      if (this.workStatus == 4 || this.workStatus == 14) {
         const currentCost = parseFloat(this.chargingData.cost) || 0;
-        if (this.selectedMode?.includes('coins') || (this.selectedMode === 'custom' && this.currentChargeParams.chargeMoney)) {
+        if (this.selectedMode?.includes('coins') || (this.selectedMode === 'custom' && this.currentChargeParams?.chargeMoney)) {
           let targetMoney = 0;
           if (this.selectedMode?.includes('coins')) {
             targetMoney = parseInt(this.selectedMode.replace('coins', ''));
+          } else if (this.currentChargeParams?.chargeMoney) {
+            targetMoney = this.currentChargeParams?.chargeMoney || this.customMoney;
           } else {
-            targetMoney = this.currentChargeParams.chargeMoney || this.customMoney;
+            // 如果currentChargeParams为null或没有chargeMoney，使用customMoney
+            targetMoney = this.customMoney || 0;
           }
           // 如果当前费用达到或超过目标金额，显示目标金额
           if (currentCost >= targetMoney) {
@@ -860,17 +882,38 @@ export default {
       if (this.chargingData.totalCost <= 0) {
         return '0.00';
       } else {
-        if (this.selectedMode?.includes('coins') || (this.selectedMode === 'custom' && this.currentChargeParams.chargeMoney)) {
+        // 计算实际费用
+        const actualCost = Math.min((this.chargingData.totalCost || 0), (this.userInfo.balance || 0));
+
+        // 检查是否为金额模式
+        if (this.selectedMode?.includes('coins') || (this.selectedMode === 'custom' && this.currentChargeParams?.chargeMoney)) {
+          // 获取设定金额
+          let targetMoney = 0;
           if (this.selectedMode?.includes('coins')) {
-            return parseInt(this.selectedMode.replace('coins', '')).toFixed(2);
+            targetMoney = parseInt(this.selectedMode.replace('coins', ''));
+          } else if (this.currentChargeParams?.chargeMoney) {
+            targetMoney = this.currentChargeParams?.chargeMoney || this.customMoney;
           } else {
-            return (this.currentChargeParams.chargeMoney || this.customMoney).toFixed(2);
+            // 如果currentChargeParams为null或没有chargeMoney，使用customMoney
+            targetMoney = this.customMoney || 0;
+          }
+
+          // 比较实际费用和设定金额
+          // 如果实际费用显著小于设定金额（小于90%），说明是提前结束，显示实际费用
+          if (actualCost < targetMoney * 0.9) {
+            return actualCost.toFixed(2);
+          } else {
+            // 否则显示设定金额
+            return targetMoney.toFixed(2);
           }
         } else {
-          return Math.min((this.chargingData.totalCost || 0), (this.userInfo.balance || 0)).toFixed(2);
+          // 非金额模式，直接显示实际费用
+          return actualCost.toFixed(2);
         }
       }
-    }
+    },
+
+
   },
 
   mounted() {
@@ -919,50 +962,63 @@ export default {
     this.isDischargeMode = query.type === 'discharge';
     console.log('放电模式:', this.isDischargeMode);
 
-    // 立即加载充电数据，确保尽快获取充电开始时间
-    // this.loadChargingData();
-    // 检查是否是扫码进入的场景（场景值1011、1047、1048、1049）
-    // const scanSceneValues = [1011, 1047, 1048, 1049]
-    // if ((options && options.scene && scanSceneValues.includes(parseInt(options.scene))) ||
-    //   query.q) { // 如果有q参数，也认为是扫码场景
-    //   console.log('检测到扫码进入场景，场景值:', options.scene)
+    // 如果是从放电设置页面跳转过来的，直接进入放电界面
+    if (this.isDischargeMode) {
+      console.log('从放电设置页面跳转过来，直接进入放电界面');
+      this.currentStep = 2; // 进入步骤2（充电/放电界面）
+      this.connectionStatus = 'connected'; // 设置为已连接状态
+      this.isCharging = true; // 设置为充电/放电中状态
+      this.startChargingTime = Date.now(); // 立即设置放电开始时间
+      // 启动放电时长更新定时器
+      this.startDurationUpdateTimer();
+      // 加载充电数据，确保显示最新状态
+      this.loadChargingData();
+    } else {
+      // 立即加载充电数据，确保尽快获取充电开始时间
+      // this.loadChargingData();
+      // 检查是否是扫码进入的场景（场景值1011、1047、1048、1049）
+      // const scanSceneValues = [1011, 1047, 1048, 1049]
+      // if ((options && options.scene && scanSceneValues.includes(parseInt(options.scene))) ||
+      //   query.q) { // 如果有q参数，也认为是扫码场景
+      //   console.log('检测到扫码进入场景，场景值:', options.scene)
 
-    //   // 尝试从不同位置获取qrId
-    //   let qrId = ''
+      //   // 尝试从不同位置获取qrId
+      //   let qrId = ''
 
-    //   // 方法1：直接从query中获取qrId
-    //   if (query && query.qrId) {
-    //     qrId = query.qrId
-    //   }
-    //   // 方法2：从query.q参数（URL编码）中解析qrId
-    //   else if (query && query.q) {
-    //     try {
-    //       // 解码URL
-    //       const decodedUrl = decodeURIComponent(query.q)
-    //       console.log('解码后的URL:', decodedUrl)
+      //   // 方法1：直接从query中获取qrId
+      //   if (query && query.qrId) {
+      //     qrId = query.qrId
+      //   }
+      //   // 方法2：从query.q参数（URL编码）中解析qrId
+      //   else if (query && query.q) {
+      //     try {
+      //       // 解码URL
+      //       const decodedUrl = decodeURIComponent(query.q)
+      //       console.log('解码后的URL:', decodedUrl)
 
-    //       // 使用自定义方法从URL中提取qrId参数
-    //       qrId = this.extractParamFromUrl(decodedUrl, 'qrId')
-    //       console.log('从URL中解析的qrId:', qrId)
-    //     } catch (error) {
-    //       console.error('解析URL参数失败:', error)
-    //     }
-    //   }
+      //       // 使用自定义方法从URL中提取qrId参数
+      //       qrId = this.extractParamFromUrl(decodedUrl, 'qrId')
+      //       console.log('从URL中解析的qrId:', qrId)
+      //     } catch (error) {
+      //       console.error('解析URL参数失败:', error)
+      //     }
+      //   }
 
-    //   // 如果获取到了qrId，保存到组件data中
-    //   if (qrId) {
-    //     // this.scanQrId = qrId
-    //     console.log('成功保存qrId到组件data:', qrId)
-    //     this.handleScanQrCode(qrId)
+      //   // 如果获取到了qrId，保存到组件data中
+      //   if (qrId) {
+      //     // this.scanQrId = qrId
+      //     console.log('成功保存qrId到组件data:', qrId)
+      //     this.handleScanQrCode(qrId)
 
-    //   } else {
-    //     console.warn('未能从扫码参数中提取qrId')
-    //   }
-    // } else {
-    //   console.log('未检测到扫码场景，直接初始化充电页')
+      //   } else {
+      //     console.warn('未能从扫码参数中提取qrId')
+      //   }
+      // } else {
+      //   console.log('未检测到扫码场景，直接初始化充电页')
 
-    // }
-    this.initchargingPileInfo(options)
+      // }
+      this.initchargingPileInfo(options)
+    }
 
     // 添加应用显示事件监听
     this.addAppShowListener();
@@ -1013,8 +1069,8 @@ export default {
 
         this.handleSettlement();
       }
-      // 当用户在步骤1、用户匹配且有充电中的订单时，提示并提供跳转
-      else if ((this.currentStep === 1 || (this.currentStep === 2 && this.isCharging === false)) && data.isCharging == 1 && data.userId && data.userId == this.userInfo?.userId) {
+      // 当用户在步骤1、用户匹配、充电桩编号匹配且有充电中的订单时，提示并提供跳转
+      else if ((this.currentStep === 1 || (this.currentStep === 2 && this.isCharging === false)) && isPileNoMatch && data.isCharging == 1 && data.userId && data.userId == this.userInfo?.userId) {
 
         console.log('检测到当前用户充电中', this.currentStep, this.isCharging);
         // 检查是否在短时间内已经显示过提示，避免重复提示
@@ -1091,59 +1147,146 @@ export default {
           console.log('获取充电记录成功:---------', chargeRes.data, chargeRes.data.chargingRecord && chargeRes.data.chargingRecord.endTime === '');
 
           // 检查是否有充电记录且endTime为空字符串
-          if (chargeRes.data.chargingRecord && chargeRes.data.chargingRecord.endTime === '') {
-            // 如果有开始时间，使用接口返回的开始时间作为充电时间
-            if (chargeRes.data.chargingRecord.startTime && !this.startChargingTime) {
-              // 显示检测到订单的提示
-              // if (chargeRes.data.chargingRecord.startTime) {
-              let startTimeStr = chargeRes.data.chargingRecord.startTime;
-              if (startTimeStr.includes('-')) {
-                startTimeStr = startTimeStr.replace(/-/g, '/');
+          // 先调用fetch3003EnergyData获取最新状态，确保数据没过期
+          const pileNo = this.scannedPileInfo?.chargingPile?.pileNo || chargeRes.data.chargingRecord?.pileNo;
+          if (pileNo) {
+            await this.fetch3003EnergyData(pileNo);
+          }
+
+          // 只有当workStatus为4（充电）或14（放电）时才判断endTime
+          if (this.workStatus === 4 || this.workStatus === 14) {
+            if (chargeRes.data.chargingRecord && chargeRes.data.chargingRecord.endTime === '') {
+              // 如果有开始时间，使用接口返回的开始时间作为充电时间
+              if (chargeRes.data.chargingRecord.startTime && !this.startChargingTime) {
+                // 显示检测到订单的提示
+                // if (chargeRes.data.chargingRecord.startTime) {
+                let startTimeStr = chargeRes.data.chargingRecord.startTime;
+                if (startTimeStr.includes('-')) {
+                  startTimeStr = startTimeStr.replace(/-/g, '/');
+                }
+                const startTime = new Date(startTimeStr).getTime();
+                // 无论当前是否有设置开始时间，都使用接口返回的真实开始时间来更新，确保刷新后充电时长计算正确
+                this.startChargingTime = startTime;
+                // 立即更新充电时长，避免刷新后显示0分钟
+                this.chargingData.duration = this.calculateChargingDuration();
+                // 启动充电时长更新定时器
+                this.startDurationUpdateTimer();
+
+                this.handleChargingRecordAndInitializeStation(chargeRes.data.chargingRecord, chargeRes.data.t3003Energy, chargeRes.data.consumptionElectricityPrices);
+
               }
-              const startTime = new Date(startTimeStr).getTime();
-              // 无论当前是否有设置开始时间，都使用接口返回的真实开始时间来更新，确保刷新后充电时长计算正确
-              this.startChargingTime = startTime;
-              // 立即更新充电时长，避免刷新后显示0分钟
-              this.chargingData.duration = this.calculateChargingDuration();
-
-              this.handleChargingRecordAndInitializeStation(chargeRes.data.chargingRecord, chargeRes.data.t3003Energy, chargeRes.data.consumptionElectricityPrices);
-
+            } else if (chargeRes.data.chargingRecord && chargeRes.data.chargingRecord.endTime !== '' && this.isCharging) {
+              // 如果有endTime且在充电中，跳转到结算页面
+              console.log('检测到已结束的充电订单，跳转到结算页面');
+              this.loadChargingRecord();
             }
-          } else if (chargeRes.data.chargingRecord && chargeRes.data.chargingRecord.endTime !== '' && this.isCharging) {
-            // 如果有endTime且在充电中，跳转到结算页面
-            console.log('检测到已结束的充电订单，跳转到结算页面');
-            this.loadChargingRecord();
+          } else {
+            this.scannedPileInfo && this.processScannedPileInfo(this.scannedPileInfo.qrId);
+            // 其他情况，正常处理
           }
         } else {
 
           // if (
           //   this.scannedPileInfo && this.scannedPileInfo.qrId === qrId) {
-          const scannedPileInfo = this.scannedPileInfo;
-          // 将信息合并并提交到Vuex store
-          const updatedPileInfo = {
-            ...scannedPileInfo,
-            type: 'DEFAULT',
-            name: scannedPileInfo.chargingPile.pileName,
-            timestamp: new Date().toISOString(),
-            pileNumber: scannedPileInfo.chargingPile.pileNo || qrId,
-            stationName: scannedPileInfo.chargingPile.pileName,
-            location: scannedPileInfo.chargingPile.locationDesc
-          };
-          this.$store.commit('$uStore', { name: 'scannedPileInfo', value: updatedPileInfo });
-
-          console.log('充电桩信息scannedPileInfo:', this.scannedPileInfo);
-          this.isScanned = true;
-          this.initSocketAfterGetStation();
-          // 处理谷平峰电价数据
-          if (this.scannedPileInfo.consumptionElectricityPrices && Array.isArray(this.scannedPileInfo.consumptionElectricityPrices)) {
-            this.updateCurrentPriceByTime();
-          }
-          this.currentStep = 2;
+          this.scannedPileInfo && this.processScannedPileInfo(this.scannedPileInfo.qrId);
 
         }
       } catch (error) {
         console.error('加载充电数据失败:', error);
       }
+    },
+
+    // 充电枪状态文本
+    getConnectorStatusText() {
+      const gunType = this.isDischargeMode ? '放电枪' : '充电枪';
+      if (this.connectorStatus === 2 && this.workStatus === 0) {
+        return `已插入${gunType}`;
+      } else if (this.connectorStatus === 2 && this.workStatus !== 0) {
+        return '充电桩数据异常,请稍后重试！';
+      } else if (this.connectorStatus === 4) {
+        return '请重新拔插枪';
+      } else if (this.connectorStatus === 0) {
+        return '按下插枪按钮';
+      } else if (this.connectorStatusCheckTimerExpired) {
+        return `${gunType}未插入，请检查${gunType}连接`;
+      } else {
+        return `${gunType}状态正在加载`;
+      }
+    },
+
+    // 充电枪状态是否正在加载
+    isConnectorStatusLoading() {
+      return !this.connectorStatusCheckTimerExpired && this.connectorStatus !== 2 && this.connectorStatus !== 0;
+    },
+
+    loadingConnectorStatus(newStatus) {
+
+      // console.log('充电枪状态:', newStatus);
+
+      // 清除之前的定时器（如果有）
+      // if (this.connectorStatusCheckTimer) {
+      //   clearTimeout(this.connectorStatusCheckTimer);
+      //   this.connectorStatusCheckTimer = null;
+      // }
+
+      // // 清除2分钟超时定时器（如果有）
+      // if (this.connectorStatusTimeoutTimer) {
+      //   clearTimeout(this.connectorStatusTimeoutTimer);
+      //   this.connectorStatusTimeoutTimer = null;
+      // }
+
+      // 重置过期状态
+      // this.connectorStatusCheckTimerExpired = false;
+
+      // console.log('currentStep:', newStatus, this.currentStep, 'connectionStatus:', this.connectionStatus);
+
+      // 只有在currentStep为2且connectionStatus为'insert-gun'状态下才启动检查
+      if (this.currentStep === 2 && this.connectionStatus === 'insert-gun') {
+        if (newStatus === 2) {
+          // 如果充电枪已连接，直接设置过期状态为false
+          this.connectorStatusCheckTimerExpired = false;
+        } else if (!this.initConnectorStatus) {
+
+          // this.connectorStatusCheckTimerExpired = true;
+          // 如果当前不是已连接状态（2），设置3秒后检查
+          this.connectorStatusCheckTimer =
+            setTimeout(() => {
+              // 再次检查状态，确保用户没有在3秒内插入充电枪
+              if (newStatus !== 2 && !this.initConnectorStatus) {
+                this.connectorStatusCheckTimerExpired = true;
+                this.initConnectorStatus = true;
+                console.log('3秒检查期已过，充电枪仍未连接');
+              }
+            }, 3000);
+        }
+      }
+
+    },
+
+    // 处理扫描到的充电桩信息
+    processScannedPileInfo(qrId) {
+
+      const scannedPileInfo = this.scannedPileInfo;
+      // 将信息合并并提交到Vuex store
+      const updatedPileInfo = {
+        ...scannedPileInfo,
+        type: 'DEFAULT',
+        name: scannedPileInfo.chargingPile.pileName,
+        timestamp: new Date().toISOString(),
+        pileNumber: scannedPileInfo.chargingPile.pileNo || qrId,
+        stationName: scannedPileInfo.chargingPile.pileName,
+        location: scannedPileInfo.chargingPile.locationDesc
+      };
+      this.$store.commit('$uStore', { name: 'scannedPileInfo', value: updatedPileInfo });
+
+      console.log('充电桩信息scannedPileInfo:', this.scannedPileInfo);
+      this.isScanned = true;
+      this.initSocketAfterGetStation();
+      // 处理谷平峰电价数据
+      if (this.scannedPileInfo.consumptionElectricityPrices && Array.isArray(this.scannedPileInfo.consumptionElectricityPrices)) {
+        this.updateCurrentPriceByTime();
+      }
+      this.currentStep = 2;
     },
 
     async fetch3003EnergyData(pileNo) {
@@ -1335,12 +1478,12 @@ export default {
       // 处理URL参数
       // if (options) {
       //   // 步骤参数处理
-      //   // if (options.step) {
-      //   //   const step = Number(options.step);
-      //   //   if (!isNaN(step) && step >= 1 && step <= this.steps.length) {
-      //   //     this.currentStep = step;
-      //   //   }
-      //   // }
+      //   if (options.step) {
+      //     const step = Number(options.step);
+      //     if (!isNaN(step) && step >= 1 && step <= this.steps.length) {
+      //       this.currentStep = step;
+      //     }
+      //   }
 
       //   // 充电桩ID处理
       //   if (options.pileId || options.qrId) {
@@ -1379,7 +1522,7 @@ export default {
       //       });
       //     } else {
       //       console.log('this.handleScanQrCode未从store中获取到充电桩信息，尝试从接口获取')
-      //       // this.handleScanQrCode(qrId)
+      //       this.handleScanQrCode(qrId)
       //     }
       //   }
       // }
@@ -1665,6 +1808,8 @@ export default {
         // 初始化Socket连接
         this.initSocketAfterGetStation();
 
+        // 根据orderType设置放电模式
+        this.isDischargeMode = chargingRecord.orderType === 1;
 
         if (consumptionElectricityPrices && Array.isArray(consumptionElectricityPrices)) {
           this.updateCurrentPriceByTime();
@@ -1715,9 +1860,6 @@ export default {
           }
 
           console.log('更新充电数据:', this.connectorStatus, this.currentPrice, this.workStatus, this.chargingData);
-
-          // 直接调用syncPageStatusByEnergyData处理状态同步
-          // this.syncPageStatusByEnergyData(energyData);
         }
 
         // 跳转到充电中页面
@@ -1894,6 +2036,8 @@ export default {
                 console.log('获取当前充电记录', chargeRes)
                 if (chargeRes && chargeRes.status === 200 && chargeRes.data && chargeRes.data.chargingRecord && chargeRes.data.chargingRecord.endTime === '') {
                   console.log('获取当前充电记录成功:', chargeRes.data);
+                  // 根据orderType设置放电模式
+                  this.isDischargeMode = chargeRes.data.chargingRecord.orderType === 1;
                   this.chargingData = {
                     ...this.chargingData,
                     chargedKwh: chargeRes.data.chargedKwh || this.chargingData.power,
@@ -1907,10 +2051,53 @@ export default {
                   this.connectionStatus = 'connected';
                   this.isCharging = true;
                   this.startChargingTime = chargeRes.data.startTime ? new Date(chargeRes.data.startTime).getTime() : Date.now();
+                  // 启动充电时长更新定时器
+                  this.startDurationUpdateTimer();
                   this.$store.dispatch('device/setUnpaidChargingRecord', this.chargingData);
                 }
               }).catch(error => {
                 console.error('获取当前充电记录失败:', error);
+              });
+              if (this.chargingData.powerValue > 0 && this.chargingData.voltage > 0) {
+                this.startCountdownTimer();
+              }
+            }
+            this.updateChargingDataFromRealDevice();
+
+            // 启动倒计时定时器
+
+            break;
+
+          // 状态14：放电中→步骤2+放电UI+实时更新数据
+          case 14:
+
+            if (this.currentStep == 3) break;
+            if (!this.startChargingTime) {
+              getNowChargingRecordByUserId(this.userInfo.userId).then(chargeRes => {
+                console.log('获取当前放电记录', chargeRes)
+                if (chargeRes && chargeRes.status === 200 && chargeRes.data && chargeRes.data.chargingRecord && chargeRes.data.chargingRecord.endTime === '') {
+                  console.log('获取当前放电记录成功:', chargeRes.data);
+                  // 根据orderType设置放电模式
+                  this.isDischargeMode = chargeRes.data.chargingRecord.orderType === 1;
+                  this.chargingData = {
+                    ...this.chargingData,
+                    chargedKwh: chargeRes.data.chargedKwh || this.chargingData.power,
+                    duration: this.formatDurationInMinutes(chargeRes.data.durationMinute || 0, chargeRes.data.durationSecond || 0) || this.chargingData.duration,
+                    durationMinute: chargeRes.data.durationMinute || 0,
+                    durationSecond: chargeRes.data.durationSecond || 0,
+                    totalCost: chargeRes.data.totalCost || this.chargingData.totalCost,
+                    recordId: chargeRes.data.id
+                  };
+                  this.currentStep = 2;
+                  this.connectionStatus = 'connected';
+                  this.isCharging = true;
+                  this.startChargingTime = chargeRes.data.startTime ? new Date(chargeRes.data.startTime).getTime() : Date.now();
+                  // 启动放电时长更新定时器
+                  this.startDurationUpdateTimer();
+                  this.$store.dispatch('device/setUnpaidChargingRecord', this.chargingData);
+                }
+              }).catch(error => {
+                console.error('获取当前放电记录失败:', error);
               });
               if (this.chargingData.powerValue > 0 && this.chargingData.voltage > 0) {
                 this.startCountdownTimer();
@@ -1930,13 +2117,22 @@ export default {
               this.stopCharging();
             }
             break;
+
+          // 状态15：正常结束放电→步骤3+结算UI
+          case 15:
+            console.log("状态15", energyData)
+            if (this.isCharging && this.currentStep === 2) {
+              this.stopCharging();
+            }
+            break;
+
           // 状态0-3：充电准备中→步骤2+待充电UI
           case 0:
           case 1:
           case 2:
           case 3:
             // 记录当前状态
-            console.log(this.lastWorkStatus, workStatus);
+            console.log(this.lastWorkStatus, workStatus, this.deviceLists, this.connectorStatus, "状态变化this.lastWorkStatus");
 
             // 只有在currentStep为2且isCharging为true时才进行状态监测
             if (this.currentStep === 2 && this.isCharging) {
@@ -1974,6 +2170,50 @@ export default {
             }
             break;
 
+          // 状态10-13：放电准备中→步骤2+待放电UI
+          case 10:
+          case 11:
+          case 12:
+          case 13:
+            // 记录当前状态
+            console.log(this.lastWorkStatus, workStatus, this.deviceLists, this.connectorStatus, "状态变化this.lastWorkStatus");
+
+            // 只有在currentStep为2且isCharging为true时才进行状态监测
+            if (this.currentStep === 2 && this.isCharging) {
+              // 检查状态是否长时间未变化
+              if (this.lastWorkStatus === workStatus) {
+                this.workStatusStableCount++;
+                console.log(`状态${workStatus}已持续${this.workStatusStableCount}次检测`);
+
+                // 如果状态稳定时间超过阈值，认为异常
+                if (this.workStatusStableCount * 1000 > this.maxStableStatusTime) { // 假设每10秒检测一次
+                  console.error(`状态${workStatus}长时间未变化，认为异常`);
+                  this.showChargingErrorPopupFn(
+                    "device_error",
+                    `充电桩状态长时间未变化（状态${workStatus}），请检查设备状况，已暂停放电`
+                  );
+                  // 清除定时器
+                  if (this.workStatusCheckTimer) {
+                    clearTimeout(this.workStatusCheckTimer);
+                    this.workStatusCheckTimer = null;
+                  }
+                  return;
+                }
+              } else {
+                console.log(`状2222态${workStatus}：${workStatus === 11 ? '低压辅助上电' : workStatus === 12 ? '放电握手' : '放电参数配置'}`);
+                // 状态变化，重置计数器
+                this.lastWorkStatus = workStatus;
+                this.workStatusStableCount = 1;
+              }
+            } else {
+              // 不在监测条件内时，清除定时器
+              if (this.workStatusCheckTimer) {
+                clearTimeout(this.workStatusCheckTimer);
+                this.workStatusCheckTimer = null;
+              }
+            }
+            break;
+
           // 状态0：待机→仅在当前不是充电状态时才重置
           // case 0:
           //   console.log('状态0：待机', this.currentStep, this.isCharging);
@@ -1988,6 +2228,17 @@ export default {
             console.log('状态7：充电中断要求');
             this.showChargingErrorPopupFn("charge_interrupt", "处理设备数据失败，请重试");
             break;
+
+          // 状态16/17：放电超时/中断→保持在步骤2，设置为非充电状态
+          case 16:
+            console.log('状态16：通讯超时');
+            this.showChargingErrorPopupFn("network_error", "处理设备数据失败，请重试");
+            break;
+          case 17:
+            console.log('状态17：放电中断要求');
+            this.showChargingErrorPopupFn("charge_interrupt", "处理设备数据失败，请重试");
+            break;
+
           // 状态8：充电错误→保持在步骤2，设置为非充电状态
           case 8:
             this.showChargingErrorPopupFn(
@@ -1995,6 +2246,15 @@ export default {
               `充电桩内部故障（错误码：8），已暂停充电，当前充电度数：${energyData.dcChargeAmount || 0}kWh`
             );
             console.log('状态8：充电错误阶段');
+            break;
+
+          // 状态18：放电错误→保持在步骤2，设置为非充电状态
+          case 18:
+            this.showChargingErrorPopupFn(
+              "device_error",
+              `充电桩内部故障（错误码：18），已暂停放电，当前放电度数：${energyData.dcChargeAmount || 0}kWh`
+            );
+            console.log('状态18：放电错误阶段');
             break;
 
           // 未知状态：不自动重置，仅显示提示
@@ -2060,6 +2320,31 @@ export default {
       console.log('处理结算逻辑------------------------------------------------------------------------');
       this.clearChargingTimer();
       this.loadChargingRecord();
+    },
+
+    /**
+     * 开始充电时长更新定时器
+     */
+    startDurationUpdateTimer() {
+      if (this.durationUpdateTimer) return;
+
+      // 立即更新一次
+      this.chargingData.duration = this.calculateChargingDuration();
+
+      // 每秒更新一次充电时长
+      this.durationUpdateTimer = setInterval(() => {
+        this.chargingData.duration = this.calculateChargingDuration();
+      }, 1000);
+    },
+
+    /**
+     * 停止充电时长更新定时器
+     */
+    stopDurationUpdateTimer() {
+      if (this.durationUpdateTimer) {
+        clearInterval(this.durationUpdateTimer);
+        this.durationUpdateTimer = null;
+      }
     },
 
     // 启动倒计时定时器
@@ -2328,7 +2613,7 @@ export default {
         // 使用实际费用数据
         const currentCost = parseFloat(this.chargingData.cost) || 0;
 
-        console.log(targetMoney, currentCost, this.chargingData.power)
+        // console.log(targetMoney, currentCost, this.chargingData.power)
 
         // 如果已消耗金额达到或超过目标金额的99%，认为接近目标
         isCostReached = targetMoney > 0 && currentCost >= targetMoney * 0.99;
@@ -2398,7 +2683,7 @@ export default {
 
       // console.log("-------------------------------", energyData)
 
-      if (this.isStoppingCharging || (this.workStatus == 5)) return
+      if (this.isStoppingCharging || (this.workStatus == 5 || this.workStatus == 15)) return
 
       // 只有充满模式才采用设备返回的remainingDuration
       const chargeParams = this.currentChargeParams || {};
@@ -2414,7 +2699,7 @@ export default {
         // 自定义模式下，不更新this.remainingSeconds，保持本地计算的剩余时长
         // console.log('自定义模式，保持本地计算的剩余时长');
       }
-      this.chargingData.duration = this.calculateChargingDuration()
+      // 充电时长由定时器自动更新，不再在这里计算
       if (energyData.connectorStatus == '--') return
       // 实时显示车辆剩余电量
       this.batteryLevel = energyData.batteryLevel !== undefined ? energyData.batteryLevel : '--';
@@ -2497,7 +2782,7 @@ export default {
         // 增加更多充电停止的判断条件
         const isStopped =
           this.isStoppingCharging ||
-          this.workStatus == 5 ||
+          this.workStatus == 5 || this.workStatus == 15 ||
           this.currentStep == 3 || // 结算页面
           !this.isCharging ||
           this.chargingData?.status === 'stopped' ||
@@ -2821,25 +3106,29 @@ export default {
     },
 
     /**
+     * 格式化数字为两位数
+     * @param {number} num - 要格式化的数字
+     * @returns {string} 格式化后的字符串
+     */
+    formatNumber(num) {
+      if (num === undefined || num === null) return '00';
+      return String(num).padStart(2, '0');
+    },
+
+    /**
      * 计算充电时长
      * @returns {string} 格式化后的时长（HH:MM:SS）
      */
     calculateChargingDuration() {
-      // console.log(this.startChargingTime, new Date().getTime(), this.isCharging, "----------09099")
       // 优化：只要有有效充电开始时间就计算充电时长，不完全依赖isCharging状态
       if (!this.startChargingTime) return '--:--:--';
       try {
         const seconds = Math.floor((Date.now() - this.startChargingTime) / 1000);
         // 确保秒数不为负数
         if (seconds < 0) return '00:00:00';
-        const format = (num) => {
-          if (num === undefined || num === null) return '00';
-          return String(num).padStart(2, '0');
-        };
-        const hours = format(Math.floor(seconds / 3600));
-        const mins = format(Math.floor((seconds % 3600) / 60));
-        const secs = format(seconds % 60);
-        // console.log(`${hours}:${mins}:${secs}`)
+        const hours = this.formatNumber(Math.floor(seconds / 3600));
+        const mins = this.formatNumber(Math.floor((seconds % 3600) / 60));
+        const secs = this.formatNumber(seconds % 60);
         return `${hours}:${mins}:${secs}`;
       } catch (error) {
         console.error('计算充电时长出错:', error);
@@ -3427,7 +3716,7 @@ export default {
         return;
       }
 
-      if (device.energyData.workStatus > 0) {
+      if (device.energyData.workStatus > 0 && device.energyData.workStatus < 19) {
         uni.showToast({
           title: '当前桩不可使用，请稍后使用',
           icon: 'none',
@@ -3439,17 +3728,20 @@ export default {
       // 显示等待弹窗，提示正在等待设备状态更新
       // 创建一个不能人为关闭的弹窗
       uni.showLoading({
-        title: '正在开启充电...',
+        title: `正在开启${this.isDischargeMode ? '放电' : '充电'}...`,
         mask: true // 设置mask为true，用户无法点击其他区域关闭弹窗
       });
 
-      quickControl(device.barCode, device.address, 1, 0, this.userInfo?.userId, chargeParams).then(res => {
+      // 操作类型：1 表示开始充电，2 表示开始放电
+      const operationType = this.isDischargeMode ? 2 : 1;
+
+      quickControl(device.barCode, device.address, operationType, 0, this.userInfo?.userId, chargeParams).then(res => {
         // 无论成功失败都关闭loading弹窗
         uni.hideLoading();
         if (res && res.status === 200) {
           // 显示成功提示
           uni.showToast({
-            title: '开始充电',
+            title: `开始${this.isDischargeMode ? '放电' : '充电'}`,
             icon: 'success',
             duration: 2000
           });
@@ -3459,6 +3751,8 @@ export default {
           this.isCharging = true;
           this.connectionStatus = 'connected';
           this.startChargingTime = Date.now();
+          // 启动充电时长更新定时器
+          this.startDurationUpdateTimer();
           this.updateChargingDataFromRealDevice();
           console.log('开始充电指令下发成功', this.isCharging, this.currentStep, this.isStartCommandSent);
         } else {
@@ -3532,15 +3826,25 @@ export default {
     getWorkStatusText() {
       if (this.workStatus !== undefined) {
         const statusMap = {
-          0: this.isDischargeMode ? '放电参数配置中...' : '充电参数配置中...',
-          1: this.isDischargeMode ? '放电参数配置中...' : '充电参数配置中...',
-          2: this.isDischargeMode ? '放电参数配置中...' : '充电参数配置中...',
-          3: this.isDischargeMode ? '放电参数配置中...' : '充电参数配置中...',
-          4: this.isDischargeMode ? '放电中' : '充电中',
-          5: this.isDischargeMode ? '放电结束中...' : '充电结束中...',
-          6: this.isDischargeMode ? '通讯超时（已暂停）' : '通讯超时（已暂停）',
-          7: this.isDischargeMode ? '放电中断（已暂停）' : '充电中断（已暂停）',
-          8: this.isDischargeMode ? '放电故障（已暂停）' : '充电故障（已暂停）'
+          0: '充电参数配置中...',
+          1: '充电参数配置中...',
+          2: '充电参数配置中...',
+          3: '充电参数配置中...',
+          4: '充电中',
+          5: '充电结束中...',
+          6: '通讯超时（已暂停）',
+          7: '充电中断（已暂停）',
+          8: '充电故障（已暂停）',
+          // 放电状态 (10-18)
+          10: '放电参数配置中...',
+          11: '放电参数配置中...',
+          12: '放电参数配置中...',
+          13: '放电参数配置中...',
+          14: '放电中',
+          15: '放电结束中...',
+          16: '通讯超时（已暂停）',
+          17: '放电中断（已暂停）',
+          18: '放电故障（已暂停）'
         };
         return statusMap[this.workStatus] || '未连接';
       }
@@ -3610,6 +3914,8 @@ export default {
         clearInterval(this.chargingTimer);
         this.chargingTimer = null;
       }
+      // 停止充电时长更新定时器
+      this.stopDurationUpdateTimer();
 
       // 显示等待弹窗，提示正在等待设备状态更新
       // 创建一个不能人为关闭的弹窗
@@ -3712,7 +4018,7 @@ export default {
 
         // 显示成功提示并跳转到结算页面
         uni.showToast({
-          title: '充电已完成',
+          title: `${this.isDischargeMode ? '放电' : '充电'}已完成`,
           icon: 'success',
           duration: 1500,
           mask: true,
